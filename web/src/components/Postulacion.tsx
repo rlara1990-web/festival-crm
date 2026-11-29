@@ -1,9 +1,9 @@
 // Postulación al festival (formulario de food vendors): preguntas y respuestas que Rodrigo y Zac
-// van completando en varios días. Claude las pre-rellena desde el banco de respuestas (Ask Claude).
+// van completando en varios días. Claude las pre-rellena a partir de postulaciones anteriores (Ask Claude).
 import { useCallback, useEffect, useState } from 'react';
 import type { Api } from '../data/api.ts';
-import type { Comentario, Edicion, EntradaBanco, Festival, Postulacion, RespuestaPost } from '../types.ts';
-import { estadoTrasEditar, progreso, sugerencias } from '../../../src/shared/postulaciones.ts';
+import type { Comentario, Edicion, Festival, Postulacion, RespuestaPost } from '../types.ts';
+import { estadoTrasEditar, progreso } from '../../../src/shared/postulaciones.ts';
 import { fechaTexto } from '../labels.ts';
 import { ComentariosCtx, Nota, type CtxComentarios } from './Notas.tsx';
 import { Enlace, Seccion, hoy, vacio } from './ui.tsx';
@@ -16,7 +16,6 @@ export function SeccionPostulacion({ api, f, e, alCambiarEdicion }: {
 }) {
   const [post, setPost] = useState<Postulacion | null | undefined>(undefined);
   const [rs, setRs] = useState<RespuestaPost[]>([]);
-  const [banco, setBanco] = useState<EntradaBanco[]>([]);
   const [coms, setComs] = useState<Comentario[]>([]);
   const [error, setError] = useState<string | null>(null);
   const [aviso, setAviso] = useState<string | null>(null);
@@ -24,10 +23,10 @@ export function SeccionPostulacion({ api, f, e, alCambiarEdicion }: {
 
   const cargar = useCallback(async () => {
     const p = await api.postulacion(e.id);
-    const [r, b] = await Promise.all([p ? api.respuestas(p.id) : Promise.resolve([]), api.banco()]);
+    const r = p ? await api.respuestas(p.id) : [];
     // Los comentarios de las respuestas se cargan aquí (la ficha solo carga los del festival y la temporada)
     const c = r.length ? await api.comentarios(r.map((x) => x.id)) : [];
-    setPost(p); setRs(r); setBanco(b); setComs(c);
+    setPost(p); setRs(r); setComs(c);
   }, [api, e.id]);
   useEffect(() => { cargar().catch((x: Error) => setError(x.message)); }, [cargar]);
 
@@ -47,7 +46,7 @@ export function SeccionPostulacion({ api, f, e, alCambiarEdicion }: {
   const prog = progreso(rs);
   const pedirAClaude = () => hacer(() => api.crearSolicitud({
     tipo: 'preparar_postulacion', festival_id: f.id, edicion_id: e.id,
-    detalle: `Read the application form${post.formulario_url ? ` (${post.formulario_url})` : ''}, add its questions and pre-fill the answers from the answer bank.`,
+    detalle: `Read the application form${post.formulario_url ? ` (${post.formulario_url})` : ''}, add its questions and pre-fill the answers from our previous applications.`,
   }), 'Sent. Claude will pre-fill it at the next check.');
 
   async function copiarTodo() {
@@ -78,7 +77,7 @@ export function SeccionPostulacion({ api, f, e, alCambiarEdicion }: {
       {aviso && <p className="ok">{aviso}</p>}
       {error && <p className="error">{error}</p>}
       <ol className="preguntas">
-        {rs.map((r) => <Pregunta key={r.id} api={api} r={r} banco={banco} hacer={hacer} ocupado={ocupado} />)}
+        {rs.map((r) => <Pregunta key={r.id} api={api} r={r} hacer={hacer} ocupado={ocupado} />)}
       </ol>
       {post.estado === 'preparando' && <NuevaPregunta api={api} post={post} orden={(rs.at(-1)?.orden ?? 0) + 1} hacer={hacer} ocupado={ocupado} />}
     </Seccion>
@@ -97,12 +96,12 @@ function Empezar({ api, f, e, hacer, ocupado }: { api: Api; f: Festival; e: Edic
       <p className="tenue ancho">When the festival opens its food vendor form, start the application here. Questions and answers are saved as you go, so you can work on it over several days.</p>
       <label>Application form link<input value={url} onChange={(x) => setUrl(x.target.value)} placeholder="https://…" /></label>
       <label>Deadline<input type="date" value={limite} onChange={(x) => setLimite(x.target.value)} /></label>
-      <label className="check ancho"><input type="checkbox" checked={conClaude} onChange={(x) => setConClaude(x.target.checked)} />Ask Claude to read the form and pre-fill the answers</label>
+      <label className="check ancho"><input type="checkbox" checked={conClaude} onChange={(x) => setConClaude(x.target.checked)} />Ask Claude to read the form and pre-fill the answers from our previous applications</label>
       <div className="ancho acciones">
         <button disabled={ocupado} onClick={() => hacer(async () => {
           await api.crearPostulacion({ edicion_id: e.id, festival_id: f.id, formulario_url: vacio(url), fecha_limite: vacio(limite) });
           if (conClaude) await api.crearSolicitud({ tipo: 'preparar_postulacion', festival_id: f.id, edicion_id: e.id,
-            detalle: `Read the application form${vacio(url) ? ` (${url.trim()})` : ''}, add its questions and pre-fill the answers from the answer bank.` });
+            detalle: `Read the application form${vacio(url) ? ` (${url.trim()})` : ''}, add its questions and pre-fill the answers from our previous applications.` });
         }, conClaude ? 'Application started. Claude will pre-fill it at the next check.' : 'Application started')}>Start application</button>
       </div>
     </div>
@@ -175,12 +174,11 @@ function Cabecera({ api, post, e, hacer, ocupado, alCambiarEdicion }: {
   );
 }
 
-function Pregunta({ api, r, banco, hacer, ocupado }: { api: Api; r: RespuestaPost; banco: EntradaBanco[]; hacer: Hacer; ocupado: boolean }) {
+function Pregunta({ api, r, hacer, ocupado }: { api: Api; r: RespuestaPost; hacer: Hacer; ocupado: boolean }) {
   const [texto, setTexto] = useState(r.respuesta ?? '');
   const [guardado, setGuardado] = useState<'si' | 'guardando' | 'no'>('si');
   useEffect(() => { setTexto(r.respuesta ?? ''); setGuardado('si'); }, [r.respuesta, r.actualizado_en]);
   const cambiado = texto !== (r.respuesta ?? '');
-  const sugeridas = !texto.trim() ? sugerencias(r.pregunta, banco) : [];
 
   async function guardar() {
     if (!cambiado) return;
@@ -197,12 +195,6 @@ function Pregunta({ api, r, banco, hacer, ocupado }: { api: Api; r: RespuestaPos
       </div>
       {r.ayuda && <div className="tenue">{r.ayuda}</div>}
       <textarea value={texto} onChange={(x) => { setTexto(x.target.value); setGuardado('no'); }} onBlur={guardar} rows={Math.min(12, Math.max(3, texto.split('\n').length + 1))} />
-      {sugeridas.length > 0 && (
-        <div className="sugerencias">From the answer bank: {sugeridas.map((b) => (
-          <button key={b.id} className="btn-sec chico" title={b.respuesta} disabled={ocupado}
-            onClick={() => hacer(() => api.actualizarRespuesta(r.id, { respuesta: b.respuesta, estado: 'borrador', banco_id: b.id }))}>{b.tema}</button>
-        ))}</div>
-      )}
       <div className="pregunta-pie">
         <span className="tenue">
           {guardado === 'guardando' ? 'Saving…' : cambiado ? 'Not saved yet (click outside to save)' : `${r.estado === 'revisada' ? 'Reviewed' : r.estado === 'borrador' ? 'Draft' : 'Empty'} · edited ${hora(r.actualizado_en)}`}
@@ -210,18 +202,6 @@ function Pregunta({ api, r, banco, hacer, ocupado }: { api: Api; r: RespuestaPos
         <div className="acciones">
           {r.estado === 'borrador' && !cambiado && <button className="chico" disabled={ocupado} onClick={() => hacer(() => api.actualizarRespuesta(r.id, { estado: 'revisada' }))}>Mark reviewed</button>}
           {r.estado === 'revisada' && <button className="btn-sec chico" disabled={ocupado} onClick={() => hacer(() => api.actualizarRespuesta(r.id, { estado: 'borrador' }))}>Back to draft</button>}
-          {texto.trim() && !cambiado && <button className="btn-sec chico" disabled={ocupado} onClick={() => {
-            const tema = prompt('Topic for the answer bank (e.g. Concept, Menu & prices, Power)', banco.find((b) => b.id === r.banco_id)?.tema ?? '');
-            if (tema?.trim()) void hacer(async () => {
-              const existente = banco.find((b) => b.id === r.banco_id) ?? banco.find((b) => b.tema.trim().toLowerCase() === tema.trim().toLowerCase());
-              if (existente && confirm(`Update the bank answer "${existente.tema}" with this text? (Cancel = save as a new entry)`)) {
-                await api.actualizarEntradaBanco(existente.id, { respuesta: texto.trim(), tema: tema.trim() });
-              } else {
-                const nuevo = await api.crearEntradaBanco({ tema: tema.trim(), pregunta: r.pregunta, respuesta: texto.trim(), idioma: 'en', notas: null });
-                await api.actualizarRespuesta(r.id, { banco_id: nuevo });
-              }
-            }, 'Saved to the answer bank');
-          }}>Save to bank</button>}
           <button className="btn-sec chico" disabled={ocupado} onClick={() => { if (confirm('Delete this question?')) void hacer(() => api.borrarRespuesta(r.id)); }}>Delete</button>
         </div>
       </div>

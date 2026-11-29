@@ -248,8 +248,5 @@ button.enlace:hover { text-decoration: underline; }
 .pregunta-cab b::before { content: counter(q) ". "; color: var(--tenue); }
 .pregunta textarea { width: 100%; font: inherit; resize: vertical; }
 .pregunta-pie { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
-.sugerencias { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; font-size: 13px; color: var(--tenue); }
 .nueva-pregunta { display: flex; gap: 8px; margin-top: 12px; }
 .nueva-pregunta input { flex: 1; min-width: 0; }
-.banco { display: flex; flex-direction: column; gap: 12px; margin-top: 12px; }
-.entrada-banco p { margin: 4px 0; }
