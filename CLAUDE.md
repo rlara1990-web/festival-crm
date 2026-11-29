@@ -154,7 +154,7 @@ El archivo `data/festivals_2026_original.csv` es la lista original del año pasa
 - Los borradores de recontacto se preparan solo cuando Rodrigo o Zac lo piden, no automáticamente.
 
 ## Pendiente de decidir
-- Nada por ahora.
+- Activar el agente al momento (29/11/2026, idea de Rodrigo, aplazada): que un pedido nuevo en el CRM ("Ask Claude", "Start application") despierte a Claude sin esperar a la revisión de las 9:39 / 14:39 / 17:39. Opciones: webhook de Supabase que dispare la tarea programada (no está claro que claude.ai lo permita de forma segura) o un agente propio con la API de Anthropic (pago por uso aparte, acceso a Outlook por otra vía, un par de días de trabajo). Decidir tras unas semanas de uso real; mientras tanto, "Run now" en la tarea programada para lo urgente.
 
 ## Preferencias de trabajo
 - Antes de cambiar la estructura de datos, explicar el cambio y su motivo.
