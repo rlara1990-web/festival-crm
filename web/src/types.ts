@@ -186,14 +186,3 @@ export interface RespuestaPost {
   banco_id: string | null;
   actualizado_en: string;
 }
-
-/** Respuesta reutilizable entre formularios */
-export interface EntradaBanco {
-  id: string;
-  tema: string;
-  pregunta: string;
-  respuesta: string;
-  idioma: 'en' | 'pt' | 'es';
-  notas: string | null;
-  actualizado_en: string;
-}

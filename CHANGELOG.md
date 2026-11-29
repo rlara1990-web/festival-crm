@@ -1,5 +1,12 @@
 # Registro de cambios
 
+## 2026-11-29 (postulaciones sin banco de respuestas)
+
+### Cambiado
+- Se quita el banco de respuestas de la web (pestaña Answers, "Save to bank" y sugerencias): resultaba enredado. Cada festival tiene su postulación y Claude reutiliza las respuestas de postulaciones anteriores al pre-rellenar una nueva. La tabla `banco_respuestas` queda en la base como referencia (sin cambios de estructura).
+- La postulación a Boom 2027 se guarda como una postulación más (enviada, 38 respuestas del correo de confirmación).
+- Procedimiento de revisión actualizado para `preparar_postulacion`.
+
 ## 2026-11-28 (postulaciones y banco de respuestas)
 
 ### Añadido
