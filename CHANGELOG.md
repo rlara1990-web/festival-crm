@@ -4,6 +4,7 @@
 
 ### Datos
 - 15 propuestas para los 20 portugueses con mejor puntuación: fechas 2027 de FMM Sines y MOGA, acampada (FMM, Neopop, Basilar sí; Sintra, MIL, Sónar, Brunch Electronik no), público de Neopop (mixto) y Andanças sin edición en 2027.
+- Temporada 2027 de Andanças marcada como Descartado (decisión de Rodrigo), con comentario sobre el estado.
 
 ## 2026-11-30 (público y aforo de nuestros festivales)
 
