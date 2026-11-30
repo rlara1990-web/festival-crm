@@ -98,7 +98,7 @@ Público de los festivales donde estuvimos (Rodrigo, 30/11/2026; propuestas en `
 - NOS Primavera Sound: mayoría portuguesa, más sofisticado y de más edad, foodie. Sin acampada. Unas 40.000 por día.
 - Paredes de Coura: el más joven (universitario portugués, de izquierda), consciente de lo que come, valora lo vegetariano. Unas 30.000–40.000 por día.
 - Vilar de Mouros (contraste): público mayor, menos sofisticado, más familiar, rock / pop punk.
-Lección: "joven local" no es malo en sí (Paredes es joven y local y fue de los mejores); lo que no funciona es la fiesta de playa (Somnii) y el público poco interesado en la comida (Vilar).
+Lección: "joven local" no es malo en sí (Paredes es joven y local y fue de los mejores; se marca "mixto" para no penalizarlo, decisión de Rodrigo); lo que no funciona es la fiesta de playa (Somnii) y el público poco interesado en la comida (Vilar).
 Señales de mal ajuste (Rodrigo, 27/11/2026), para evaluar festivales parecidos al proponer o comentar:
 - RFM Somnii: en realidad era una fiesta electrónica de playa con público joven local, no un festival. Malas ventas y operación tediosa.
 - Vilar de Mouros: público de rock / pop punk que no encaja con nuestra comida.
