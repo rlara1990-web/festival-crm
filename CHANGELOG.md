@@ -1,5 +1,10 @@
 # Registro de cambios
 
+## 2026-11-30 (aforo al aceptar propuestas)
+
+### Corregido
+- Aceptar un aforo mínimo o máximo que dejaba el par al revés (p. ej. máximo 40.000 con mínimo 100.000 de la carga inicial) fallaba con `ediciones_check1`. Ahora el otro extremo se iguala al valor aceptado y se lee la edición actual antes de escribir. Pruebas en `tests/aceptar-propuesta.test.ts`.
+
 ## 2026-11-30 (lote 9: público, acampada y fechas)
 
 ### Datos

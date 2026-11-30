@@ -36,7 +36,7 @@ export async function aceptarPropuesta(api: Api, p: Propuesta, ediciones: Edicio
     if (p.tabla === 'festivales') {
       await api.actualizarFestival(p.registro_id, { [p.campo!]: p.valor_propuesto });
     } else if (p.tabla === 'ediciones') {
-      await api.actualizarEdicion(p.registro_id, { [p.campo!]: p.valor_propuesto });
+      await api.actualizarEdicion(p.registro_id, await cambiosEdicion(api, p, festivalId));
     } else if (p.tabla === 'contactos') {
       const c = p.valor_propuesto as ContactoPropuesto;
       const existentes = await api.contactos({ festival_id: festivalId });
@@ -54,6 +54,22 @@ export async function aceptarPropuesta(api: Api, p: Propuesta, ediciones: Edicio
   }
   await api.resolverPropuesta(p.id, 'aceptada');
   await recalcularFestival(api, festivalId);
+}
+
+/**
+ * Cambios a escribir en la edición. El aforo tiene que cumplir min ≤ max (restricción de la base):
+ * si el valor aceptado dejaría el par al revés (p. ej. max 40.000 con min 100.000 de la carga inicial),
+ * el otro extremo se iguala al nuevo valor. Se lee la edición actual porque la lista de la página
+ * puede estar desfasada si se acepta el otro extremo justo antes.
+ */
+async function cambiosEdicion(api: Api, p: Propuesta, festivalId: string): Promise<Partial<Edicion>> {
+  const cambios: Partial<Edicion> = { [p.campo!]: p.valor_propuesto };
+  if (p.campo !== 'aforo_min' && p.campo !== 'aforo_max') return cambios;
+  const valor = p.valor_propuesto as number;
+  const actual = (await api.ediciones(festivalId)).find((e) => e.id === p.registro_id);
+  if (p.campo === 'aforo_max' && actual?.aforo_min != null && actual.aforo_min > valor) cambios.aforo_min = valor;
+  if (p.campo === 'aforo_min' && actual?.aforo_max != null && actual.aforo_max < valor) cambios.aforo_max = valor;
+  return cambios;
 }
 
 /** Temporada objetivo de los festivales nuevos */
