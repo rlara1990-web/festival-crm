@@ -93,6 +93,12 @@ Motivo del neutro (24/11/2026): repartiendo el peso, festivales con pocos datos 
 
 Criterio de géneros (acordado el 27/11/2026): **world** = festival con mezcla de músicas tradicionales o de raíz de muchas partes del mundo y sus fusiones (p. ej. FMM Sines, Festival MED, Andanças); **latino**, **afrobeat** o **cultural** = festival centrado en una sola escena (p. ej. Afronation es afrobeat, no world).
 Referencias de Rodrigo: Waking Life y Paredes de Coura (música con acampada) fueron los mejores; Basilar es pequeño pero internacional y bien curado como Waking Life.
+Público de los festivales donde estuvimos (Rodrigo, 30/11/2026; propuestas en `notas_publico`):
+- Waking Life: muy internacional y joven (mucho berlinés), consciente de lo que come, foodie. Unas 15.000 personas por día.
+- NOS Primavera Sound: mayoría portuguesa, más sofisticado y de más edad, foodie. Sin acampada. Unas 40.000 por día.
+- Paredes de Coura: el más joven (universitario portugués, de izquierda), consciente de lo que come, valora lo vegetariano. Unas 30.000–40.000 por día.
+- Vilar de Mouros (contraste): público mayor, menos sofisticado, más familiar, rock / pop punk.
+Lección: "joven local" no es malo en sí (Paredes es joven y local y fue de los mejores); lo que no funciona es la fiesta de playa (Somnii) y el público poco interesado en la comida (Vilar).
 Señales de mal ajuste (Rodrigo, 27/11/2026), para evaluar festivales parecidos al proponer o comentar:
 - RFM Somnii: en realidad era una fiesta electrónica de playa con público joven local, no un festival. Malas ventas y operación tediosa.
 - Vilar de Mouros: público de rock / pop punk que no encaja con nuestra comida.
