@@ -93,6 +93,12 @@ Motivo del neutro (24/11/2026): repartiendo el peso, festivales con pocos datos 
 
 Criterio de géneros (acordado el 27/11/2026): **world** = festival con mezcla de músicas tradicionales o de raíz de muchas partes del mundo y sus fusiones (p. ej. FMM Sines, Festival MED, Andanças); **latino**, **afrobeat** o **cultural** = festival centrado en una sola escena (p. ej. Afronation es afrobeat, no world).
 Referencias de Rodrigo: Waking Life y Paredes de Coura (música con acampada) fueron los mejores; Basilar es pequeño pero internacional y bien curado como Waking Life.
+Público de los festivales donde estuvimos (Rodrigo, 30/11/2026; propuestas en `notas_publico`):
+- Waking Life: muy internacional y joven (mucho berlinés), consciente de lo que come, foodie. Unas 15.000 personas por día.
+- NOS Primavera Sound: mayoría portuguesa, más sofisticado y de más edad, foodie. Sin acampada. Unas 40.000 por día.
+- Paredes de Coura: el más joven (universitario portugués, de izquierda), consciente de lo que come, valora lo vegetariano. Unas 30.000–40.000 por día.
+- Vilar de Mouros (contraste): público mayor, menos sofisticado, más familiar, rock / pop punk.
+Lección: "joven local" no es malo en sí (Paredes es joven y local y fue de los mejores; se marca "mixto" para no penalizarlo, decisión de Rodrigo); lo que no funciona es la fiesta de playa (Somnii) y el público poco interesado en la comida (Vilar).
 Señales de mal ajuste (Rodrigo, 27/11/2026), para evaluar festivales parecidos al proponer o comentar:
 - RFM Somnii: en realidad era una fiesta electrónica de playa con público joven local, no un festival. Malas ventas y operación tediosa.
 - Vilar de Mouros: público de rock / pop punk que no encaja con nuestra comida.
@@ -135,6 +141,9 @@ El archivo `data/festivals_2026_original.csv` es la lista original del año pasa
 
 - Contactos de los 14 aceptados (`data/propuestas/lote-07-contactos.json`, 27/11/2026): 10 contactos para 9 eventos, cargados directamente en Supabase (el generador solo conoce los festivales del CSV). Sin contacto público: Festival MED (lo organiza la Câmara de Loulé), Web Summit (vendedores elegidos vía su partner hub), Iminente, Festival da Comida Continente y O Sol da Caparica.
 - Contactos de festivales portugueses de la lista (`data/propuestas/lote-08-contactos.json`, 30/11/2026): 7 contactos (Coala, FMM Sines, Out Fest, Festival Vapor, Avante, Sudoeste vía su promotora, Kalorama con fuente débil) y el formulario de vendedores de Afronation. Sin correo público: ZNA Gathering, Festival de Sintra, MIL, Yard (solo formulario web), Festival F, Guimarães Jazz (solo teléfono del CCVF), DHB Portugal.
+
+## Vigilancia semanal de convocatorias (30/11/2026)
+- Tarea programada los lunes a partir del 07/12/2026 (procedimiento en `docs/vigilancia-convocatorias.md`): revisa las páginas de vendedores de los festivales con puntuación ≥ 55 o convocatoria conocida, deja propuestas con fechas y enlaces y avisa al móvil de las convocatorias abiertas. Petición de Rodrigo: no perder ninguna convocatoria.
 
 ## Etapas
 1. Base: modelo v2, carga de datos, CRM web (login, lista con filtros, ficha, comentarios, propuestas, documentos), hosting.

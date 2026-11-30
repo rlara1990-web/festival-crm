@@ -1,5 +1,15 @@
 # Registro de cambios
 
+## 2026-11-30 (público y aforo de nuestros festivales)
+
+### Datos
+- Propuestas con lo que contó Rodrigo: aforo diario de Waking Life, NOS Primavera Sound y Paredes de Coura (antes figuraba el total), perfil de público de Waking Life (turista internacional), Primavera y Paredes (mixto), acampada de Primavera (no) y notas de público de los tres y de Vilar de Mouros. Resumen en CLAUDE.md.
+
+## 2026-11-30 (vigilancia de convocatorias)
+
+### Añadido
+- `docs/vigilancia-convocatorias.md`: procedimiento de la revisión semanal de convocatorias (lunes, desde el 07/12/2026).
+
 ## 2026-11-30 (pantalla This week y avisos de plazos)
 
 ### Añadido
