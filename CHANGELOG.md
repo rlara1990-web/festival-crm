@@ -1,5 +1,16 @@
 # Registro de cambios
 
+## 2026-11-30 (pantalla This week y avisos de plazos)
+
+### Añadido
+- Pantalla "This week" (inicio del CRM): plazos de convocatorias en los próximos 14 días con el progreso de la postulación, aperturas de convocatoria, recontactos por enviar, respuestas por confirmar, próximas acciones, experiencias sin valorar y postulaciones en curso; contadores de Review, pedidos a Claude y vencidos. Lógica en `src/shared/semana.ts` con pruebas.
+- Procedimiento de revisión: en la de las 9:39, avisos de plazos (los de 7 días o menos, al principio del informe para la notificación).
+
+## 2026-11-30 (contactos, tanda 2)
+
+### Añadido
+- `data/propuestas/lote-08-contactos.json`: 7 contactos propuestos para festivales portugueses de la lista, y método y notas de la convocatoria de Afronation (formulario).
+
 ## 2026-11-29 (postulaciones sin banco de respuestas)
 
 ### Cambiado

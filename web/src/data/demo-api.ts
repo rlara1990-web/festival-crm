@@ -2,7 +2,7 @@
 // no se incluye en la web publicada. Imita el trigger de estado de las interacciones.
 import type { PuntuacionConfig } from '../../../src/scoring/score.ts';
 import type { Api } from './api.ts';
-import type { Comentario, Contacto, Documento, Edicion, Festival, Interaccion, Organizacion, Postulacion, Propuesta, RespuestaPost, Solicitud, Vinculo } from '../types.ts';
+import type { Comentario, Contacto, Documento, Edicion, Festival, Interaccion, Organizacion, Postulacion, PostulacionResumen, Propuesta, RespuestaPost, Solicitud, Vinculo } from '../types.ts';
 import { rutaDocumento } from './documentos.ts';
 
 interface DatosDemo {
@@ -69,6 +69,10 @@ export async function crearApiDemo(): Promise<Api> {
         tamano_bytes: archivo.size, festival_id: datos.festival_id, creado_en: ahora() });
     },
     async postulacion(e) { return postulaciones.find((p) => p.edicion_id === e) ?? null; },
+    async postulaciones(): Promise<PostulacionResumen[]> {
+      return postulaciones.map((p) => ({ ...p, respuestas: respuestas.filter((r) => r.postulacion_id === p.id).map((r) => ({ estado: r.estado })) }));
+    },
+    async solicitudesPendientes() { return solicitudes.filter((x) => x.estado === 'pendiente' || x.estado === 'en_proceso'); },
     async respuestas(p) { return respuestas.filter((r) => r.postulacion_id === p).sort((a, b) => a.orden - b.orden); },
     async crearPostulacion(fila) {
       const nueva: Postulacion = { estado: 'preparando', enviada_en: null, decision_esperada: null, notas: null, actualizado_en: ahora(), ...fila, id: id() };

@@ -31,7 +31,7 @@ Idiomas:
 
 ## Workflow
 1. Completar datos: Claude busca y deja propuestas; se aprueban o rechazan en el CRM.
-2. Priorizar: lista con búsqueda, orden y filtros por cualquier campo.
+2. Priorizar: lista con búsqueda, orden y filtros por cualquier campo. La web abre en "This week" (30/11/2026): plazos de convocatorias a 14 días, aperturas, recontactos por enviar, respuestas por confirmar, próximas acciones, experiencias sin valorar y postulaciones en curso (`src/shared/semana.ts`). La revisión de las 9:39 avisa de lo mismo.
 3. Preparar correo: Claude redacta un borrador personalizado por festival (idioma del país, algo propio del festival) a partir del mensaje base, y lo deja en Borradores de Outlook. No hay plantillas fijas.
 4. Envío: Rodrigo o Zac editan y envían desde Outlook (cualquier dispositivo).
 5. Detección: Claude revisa Outlook (Enviados y Bandeja de entrada) a las 10:00, 15:00 y 18:00 (hora de Lisboa). Reconoce los correos por la dirección del contacto del festival y el identificador del hilo de Outlook.
@@ -134,6 +134,7 @@ El archivo `data/festivals_2026_original.csv` es la lista original del año pasa
 - Lote nuevos-01 (27/11/2026): 14 eventos en Portugal (Andanças, Festival MED, Web Summit, Sónar Lisboa, Mercado Medieval de Óbidos, Viagem Medieval, Ageas Cooljazz, Sumol Summer Fest, Iminente, Out Jazz, Festival da Comida Continente, O Sol da Caparica, Brunch Electronik, MotoGP Portimão). Descartados: Bons Sons (bienal, próxima 2028), Super Bock Super Rock (ya no es festival de verano), Comic Con (sin edición en 2027), Milhões de Festa y Festival Forte (sin ediciones recientes).
 
 - Contactos de los 14 aceptados (`data/propuestas/lote-07-contactos.json`, 27/11/2026): 10 contactos para 9 eventos, cargados directamente en Supabase (el generador solo conoce los festivales del CSV). Sin contacto público: Festival MED (lo organiza la Câmara de Loulé), Web Summit (vendedores elegidos vía su partner hub), Iminente, Festival da Comida Continente y O Sol da Caparica.
+- Contactos de festivales portugueses de la lista (`data/propuestas/lote-08-contactos.json`, 30/11/2026): 7 contactos (Coala, FMM Sines, Out Fest, Festival Vapor, Avante, Sudoeste vía su promotora, Kalorama con fuente débil) y el formulario de vendedores de Afronation. Sin correo público: ZNA Gathering, Festival de Sintra, MIL, Yard (solo formulario web), Festival F, Guimarães Jazz (solo teléfono del CCVF), DHB Portugal.
 
 ## Etapas
 1. Base: modelo v2, carga de datos, CRM web (login, lista con filtros, ficha, comentarios, propuestas, documentos), hosting.
@@ -154,7 +155,7 @@ El archivo `data/festivals_2026_original.csv` es la lista original del año pasa
 - Los borradores de recontacto se preparan solo cuando Rodrigo o Zac lo piden, no automáticamente.
 
 ## Pendiente de decidir
-- Nada por ahora.
+- Activar el agente al momento (29/11/2026, idea de Rodrigo, aplazada): que un pedido nuevo en el CRM ("Ask Claude", "Start application") despierte a Claude sin esperar a la revisión de las 9:39 / 14:39 / 17:39. Opciones: webhook de Supabase que dispare la tarea programada (no está claro que claude.ai lo permita de forma segura) o un agente propio con la API de Anthropic (pago por uso aparte, acceso a Outlook por otra vía, un par de días de trabajo). Decidir tras unas semanas de uso real; mientras tanto, "Run now" en la tarea programada para lo urgente.
 
 ## Preferencias de trabajo
 - Antes de cambiar la estructura de datos, explicar el cambio y su motivo.

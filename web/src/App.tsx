@@ -7,12 +7,13 @@ import { Organizaciones } from './pages/Organizaciones.tsx';
 import { Organizacion } from './pages/Organizacion.tsx';
 import { Propuestas } from './pages/Propuestas.tsx';
 import { Documentos } from './pages/Documentos.tsx';
+import { Semana } from './pages/Semana.tsx';
 
 /** Rutas con hash (#/ y #/festival/<id>): funcionan en hosting estático sin configuración. */
 function useRuta(): string {
-  const [ruta, setRuta] = useState(location.hash.slice(1) || '/');
+  const [ruta, setRuta] = useState(location.hash.slice(1) || '/semana');
   useEffect(() => {
-    const f = () => setRuta(location.hash.slice(1) || '/');
+    const f = () => setRuta(location.hash.slice(1) || '/semana');
     addEventListener('hashchange', f);
     return () => removeEventListener('hashchange', f);
   }, []);
@@ -43,13 +44,15 @@ export function App() {
   const enOrgs = ruta.startsWith('/organizacion');
   const enRevision = ruta === '/propuestas';
   const enDocs = ruta === '/documentos';
+  const enSemana = ruta === '/semana';
   return (
     <div className="app">
       <header className="barra">
         <div className="barra-izq">
-          <a href="#/" className="marca">Moche Verde <span>Festival CRM</span></a>
+          <a href="#/semana" className="marca">Moche Verde <span>Festival CRM</span></a>
           <nav>
-            <a href="#/" className={!enOrgs && !enRevision && !enDocs ? 'activo' : ''}>Festivals</a>
+            <a href="#/semana" className={enSemana ? 'activo' : ''}>This week</a>
+            <a href="#/" className={!enOrgs && !enRevision && !enDocs && !enSemana ? 'activo' : ''}>Festivals</a>
             <a href="#/organizaciones" className={enOrgs ? 'activo' : ''}>Organisations</a>
             <a href="#/documentos" className={enDocs ? 'activo' : ''}>Documents</a>
             <a href="#/propuestas" className={enRevision ? 'activo' : ''}>Review{pendientes > 0 && <span className="contador">{pendientes}</span>}</a>
@@ -63,6 +66,7 @@ export function App() {
       <main>{ficha ? <Ficha key={ficha[1]} api={api} id={ficha[1]!} />
         : org ? <Organizacion key={org[1]} api={api} id={org[1]!} />
         : ruta === '/organizaciones' ? <Organizaciones api={api} />
+        : enSemana ? <Semana api={api} />
         : enDocs ? <Documentos api={api} />
         : enRevision ? <Propuestas api={api} alCambiar={contarPendientes} />
         : <Lista api={api} />}</main>
