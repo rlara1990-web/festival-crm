@@ -1,0 +1,8 @@
+[
+  { "festival": "Andanças", "registro_id": "21a7cbcf-246a-468b-bb5f-2471e273e4ae", "tabla": "ediciones", "campo": "fechas_texto", "valor": "No edition in 2027 (biennial; next edition not announced)",
+    "fuente_url": "https://www.andancas.net/site/2026/06/17/festival-andancas-adia-a-edicao-de-2027/", "motivo": "Official announcement (17/06/2026): Andanças will not take place in 2027, extending the break already planned for 2026; the organiser PédeXumbo is focusing on Évora European Capital of Culture 2027. Consider discarding the 2027 season." },
+  { "festival": "Sónar Lisboa", "registro_id": "ff36198b-cb47-4cf4-96ef-22aa88da57e1", "tabla": "festivales", "campo": "acampada", "valor": false,
+    "fuente_url": "https://echoboomer.pt/sonar-lisboa-nao-se-realiza-em-2026-e-volta-em-2027/", "motivo": "Urban festival in Lisbon venues (21,000 people from 59+ countries in 2025); no camping (inferred from the format). No 2026 edition; returns in 2027, possibly late April/early May, dates not announced." },
+  { "festival": "Brunch Electronik Lisboa", "registro_id": "eb2bfa62-34f4-4efd-ac28-d591f8304400", "tabla": "festivales", "campo": "acampada", "valor": false,
+    "fuente_url": "https://brunchelectronik.com/", "motivo": "Daytime Sunday events in Tapada da Ajuda, Lisbon; no camping (inferred from the format)." }
+]

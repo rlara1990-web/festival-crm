@@ -132,6 +132,7 @@ El archivo `data/festivals_2026_original.csv` es la lista original del año pasa
 - Lote 4 (27/11/2026): 10 festivales portugueses (Insomnia, Boom, Him Dub, Lisb-On, Elétrico, Vinculum, Yard, Jardins do Marquês, Afronation; Sacred Soul sin resultados), 36 propuestas.
 - Lote 5 (27/11/2026): 10 festivales portugueses más (Kalorama, Coala, Sudoeste, Festival F, Mares Vivas, Rock in Rio, North, Avante, Guimarães Jazz, OperaFest), 26 propuestas. Rock in Rio no tiene edición en 2027 (siguiente en 2028); Marés Vivas pasó a Matosinhos como MEO Marés; Sudoeste sin confirmar.
 - Lote 6 (27/11/2026): Sonic Blast, Out Fest, Festival Vapor, DHB Portugal, 15 propuestas. Con esto, todos los portugueses de la lista están investigados (salvo Somnii y Vilar de Mouros, por decisión de Rodrigo). España queda para más adelante (8 festivales sin investigar).
+- Lote 9 (30/11/2026): público, acampada y fechas 2027 de los 20 portugueses mejor puntuados, 15 propuestas (`lote-09.json` con el generador; `lote-09-nuevos.json` para Andanças, Sónar y Brunch, cargado directamente). Andanças no tiene edición en 2027. FMM Sines 2027: 16–24 julio (oficial). MOGA 2027: 2–6 junio (fuente secundaria). Sin datos de público para ZNA, Him Dub, Insomnia, Suncébeat, Sintra, MIL y MOGA (cifra de 60 % de extranjeros sin fuente verificable); sin fechas 2027 para ZNA, Basilar, Sónar, Sintra, MIL, Brunch y DHB.
 - No poner datos de Moche Verde (correo, teléfono) en las peticiones a webs externas: usar una identificación genérica.
 
 ## Nuevos festivales y eventos (etapa 4)
