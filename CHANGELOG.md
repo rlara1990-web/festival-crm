@@ -1,5 +1,10 @@
 # Registro de cambios
 
+## 2026-11-30 (vigilancia de convocatorias)
+
+### Añadido
+- `docs/vigilancia-convocatorias.md`: procedimiento de la revisión semanal de convocatorias (lunes, desde el 07/12/2026).
+
 ## 2026-11-30 (pantalla This week y avisos de plazos)
 
 ### Añadido
