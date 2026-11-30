@@ -134,6 +134,7 @@ El archivo `data/festivals_2026_original.csv` es la lista original del año pasa
 - Lote nuevos-01 (27/11/2026): 14 eventos en Portugal (Andanças, Festival MED, Web Summit, Sónar Lisboa, Mercado Medieval de Óbidos, Viagem Medieval, Ageas Cooljazz, Sumol Summer Fest, Iminente, Out Jazz, Festival da Comida Continente, O Sol da Caparica, Brunch Electronik, MotoGP Portimão). Descartados: Bons Sons (bienal, próxima 2028), Super Bock Super Rock (ya no es festival de verano), Comic Con (sin edición en 2027), Milhões de Festa y Festival Forte (sin ediciones recientes).
 
 - Contactos de los 14 aceptados (`data/propuestas/lote-07-contactos.json`, 27/11/2026): 10 contactos para 9 eventos, cargados directamente en Supabase (el generador solo conoce los festivales del CSV). Sin contacto público: Festival MED (lo organiza la Câmara de Loulé), Web Summit (vendedores elegidos vía su partner hub), Iminente, Festival da Comida Continente y O Sol da Caparica.
+- Contactos de festivales portugueses de la lista (`data/propuestas/lote-08-contactos.json`, 30/11/2026): 7 contactos (Coala, FMM Sines, Out Fest, Festival Vapor, Avante, Sudoeste vía su promotora, Kalorama con fuente débil) y el formulario de vendedores de Afronation. Sin correo público: ZNA Gathering, Festival de Sintra, MIL, Yard (solo formulario web), Festival F, Guimarães Jazz (solo teléfono del CCVF), DHB Portugal.
 
 ## Etapas
 1. Base: modelo v2, carga de datos, CRM web (login, lista con filtros, ficha, comentarios, propuestas, documentos), hosting.

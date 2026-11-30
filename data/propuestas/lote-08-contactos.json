@@ -1,0 +1,9 @@
+[
+  { "festival": "Coala Festival", "valor": { "email": "geral@coalafestival.pt", "rol": "General" }, "fuente_url": "https://coalafestival.pt/" },
+  { "festival": "FMM Sines", "valor": { "email": "ci@mun-sines.pt", "rol": "Sines municipality (organiser)" }, "fuente_url": "https://www.fmmsines.pt/" },
+  { "festival": "Barreiro International Music Festival Out Fest", "valor": { "email": "outfest@outra.pt", "nombre": "OUT.RA", "rol": "Organiser" }, "fuente_url": "https://outfest.pt/eng/info/" },
+  { "festival": "Festival Vapor", "valor": { "email": "museu@fmnf.pt", "rol": "Museu Nacional Ferroviário (co-organiser)" }, "fuente_url": "https://festivalvapor.entroncamento.pt/" },
+  { "festival": "Avante Festival", "valor": { "email": "geral@festadoavante.pcp.pt", "rol": "General" }, "fuente_url": "https://www.festadoavante.pcp.pt/" },
+  { "festival": "Sudoeste", "valor": { "email": "musicanocoracao@mnc.pt", "nombre": "Música no Coração", "rol": "Promoter" }, "fuente_url": "https://www.noticiasaominuto.com/cultura/2996460/luis-montez-fala-em-bons-contactos-para-regresso-do-sudoeste-em-2027", "nota": "Secondary link" },
+  { "festival": "Kalorama", "valor": { "email": "hello@kalorama.pt", "rol": "Organiser (unverified)" }, "fuente_url": "https://portaldaqueixa.com/brands/kalorama/about", "nota": "Weak source" }
+]

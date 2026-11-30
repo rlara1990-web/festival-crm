@@ -1,5 +1,10 @@
 # Registro de cambios
 
+## 2026-11-30 (contactos, tanda 2)
+
+### Añadido
+- `data/propuestas/lote-08-contactos.json`: 7 contactos propuestos para festivales portugueses de la lista, y método y notas de la convocatoria de Afronation (formulario).
+
 ## 2026-11-29 (postulaciones sin banco de respuestas)
 
 ### Cambiado
