@@ -186,3 +186,6 @@ export interface RespuestaPost {
   banco_id: string | null;
   actualizado_en: string;
 }
+
+/** Postulación con el estado de sus respuestas (para el resumen de la semana) */
+export interface PostulacionResumen extends Postulacion { respuestas: { estado: RespuestaPost['estado'] }[] }

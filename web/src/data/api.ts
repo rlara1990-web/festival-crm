@@ -1,6 +1,6 @@
 // Capa de datos. Hay dos implementaciones: Supabase (real) y demo (solo en desarrollo).
 import type { PuntuacionConfig } from '../../../src/scoring/score.ts';
-import type { Comentario, Contacto, Documento, Edicion, Festival, Interaccion, Organizacion, Postulacion, Propuesta, RespuestaPost, Solicitud, Vinculo } from '../types.ts';
+import type { Comentario, Contacto, Documento, Edicion, Festival, Interaccion, Organizacion, Postulacion, PostulacionResumen, Propuesta, RespuestaPost, Solicitud, Vinculo } from '../types.ts';
 
 export interface Filtro { festival_id?: string; organizacion_id?: string }
 
@@ -27,6 +27,10 @@ export interface Api {
   enlaceDocumento(d: Documento): Promise<string>;
   postulacion(edicionId: string): Promise<Postulacion | null>;
   respuestas(postulacionId: string): Promise<RespuestaPost[]>;
+  /** Todas las postulaciones con el estado de sus respuestas */
+  postulaciones(): Promise<PostulacionResumen[]>;
+  /** Pedidos a Claude aún sin procesar (todos los festivales) */
+  solicitudesPendientes(): Promise<Solicitud[]>;
   /** ¿Ya existe esta fuente? (para no duplicar al reintentar) */
   existeFuente(fila: { tabla: string; registro_id: string; campo: string | null; valor: string }): Promise<boolean>;
 

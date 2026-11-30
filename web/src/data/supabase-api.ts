@@ -1,7 +1,7 @@
 import { createClient } from '@supabase/supabase-js';
 import type { PuntuacionConfig } from '../../../src/scoring/score.ts';
 import type { Api, Filtro } from './api.ts';
-import type { Comentario, Contacto, Documento, Edicion, Festival, Interaccion, Organizacion, Postulacion, Propuesta, RespuestaPost, Solicitud, Vinculo } from '../types.ts';
+import type { Comentario, Contacto, Documento, Edicion, Festival, Interaccion, Organizacion, Postulacion, PostulacionResumen, Propuesta, RespuestaPost, Solicitud, Vinculo } from '../types.ts';
 import { rutaDocumento } from './documentos.ts';
 
 // Clave publicable: pensada para el navegador. La seguridad la dan las políticas RLS
@@ -158,6 +158,12 @@ export function crearApiSupabase(): Api {
     },
     async postulacion(edicionId) {
       return comprobar(await db.from('postulaciones').select('*').eq('edicion_id', edicionId).maybeSingle()) as Postulacion | null;
+    },
+    async postulaciones() {
+      return comprobar(await db.from('postulaciones').select('*, respuestas:postulacion_respuestas(estado)')) as PostulacionResumen[];
+    },
+    async solicitudesPendientes() {
+      return comprobar(await db.from('solicitudes').select('*').in('estado', ['pendiente', 'en_proceso']).order('creado_en')) as Solicitud[];
     },
     async respuestas(postulacionId) {
       return comprobar(await db.from('postulacion_respuestas').select('*').eq('postulacion_id', postulacionId).order('orden')) as RespuestaPost[];
