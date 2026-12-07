@@ -1,5 +1,10 @@
 # Registro de cambios
 
+## 2026-12-07 (recopilación mensual)
+
+### Añadido
+- Tarea programada mensual de recopilación de datos (`docs/recopilacion-datos.md`), día 3 de cada mes.
+
 ## 2026-11-30 (aforo al aceptar propuestas)
 
 ### Corregido
