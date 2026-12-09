@@ -4,6 +4,8 @@ Tarea programada de los lunes (a partir del 07/12/2026). Objetivo: que no se esc
 Proyecto Supabase `mabgenlzxpefappjlmgd`. Reglas generales en CLAUDE.md (no escribir datos de festivales directamente: propuestas con fuente; textos en inglés; sin datos de Moche Verde en las peticiones a webs externas).
 
 ## Qué festivales
+> **Solo Portugal** (decisión de Rodrigo, 09/12/2026): España queda en pausa en todas las tareas automáticas. Los festivales españoles siguen en el CRM, pero no se revisan ni se proponen nuevos hasta que Rodrigo lo reactive.
+
 Temporada objetivo (año más alto) de festivales dentro de alcance cuyo estado no sea `descartado`, `rechazado`, `aceptado` ni `convocatoria_enviada`, y que cumplan una de estas condiciones:
 - puntuación de 55 o más;
 - `conv_url` conocida;
@@ -14,7 +16,7 @@ Excluir RFM Somnii y Vilar de Mouros (decisión de Rodrigo). Ordenar por puntuac
 select f.id, f.nombre, f.pais, f.web_url, f.instagram_url, e.id as edicion_id, e.puntuacion, e.estado,
        e.conv_url, e.conv_apertura, e.conv_cierre, e.conv_metodo, e.conv_revisado_en
 from festivales f join lateral (select * from ediciones where festival_id = f.id order by anio desc limit 1) e on true
-where not f.fuera_de_alcance and e.estado not in ('descartado','rechazado','aceptado','convocatoria_enviada')
+where not f.fuera_de_alcance and f.pais = 'PT' and e.estado not in ('descartado','rechazado','aceptado','convocatoria_enviada')
   and f.nombre not in ('RFM Somnii','Vilar de Mouros')
   and (e.puntuacion >= 55 or e.conv_url is not null or exists (select 1 from postulaciones p where p.edicion_id = e.id and p.estado = 'preparando'))
 order by e.puntuacion desc nulls last;

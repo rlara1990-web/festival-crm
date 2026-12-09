@@ -1,5 +1,10 @@
 # Registro de cambios
 
+## 2026-12-09 (España en pausa)
+
+### Cambiado
+- Las tareas automáticas de vigilancia de convocatorias y de recopilación de datos y festivales nuevos solo trabajan con Portugal (decisión de Rodrigo). La revisión de Outlook no cambia.
+
 ## 2026-12-09 (recopilación semanal y festivales nuevos)
 
 ### Cambiado

@@ -20,7 +20,7 @@ Idiomas:
 - Aplicación web con base de datos en Supabase, proyecto `festival-crm` (ref `mabgenlzxpefappjlmgd`, eu-west-1), separado del ERP.
 - La web se aloja en la nube (no depende de ningún PC encendido). Hosting: GitHub Pages en crm.mocheverde.com (como el ERP en admin.mocheverde.com), dominio en GoDaddy. Publicación automática desde la rama main (`.github/workflows/publicar.yml`).
 - Repositorio público (decisión de Rodrigo, 24/11/2026, para usar GitHub Pages como el ERP). Los datos operativos viven en Supabase, protegidos por login; no guardar en el repositorio secretos ni datos que no deban ser públicos. Este archivo es la fuente de contexto para cualquier sesión de Claude Code.
-- Alcance: Portugal y España. Festivales de música y también otros eventos (p. ej. Web Summit). Fuera de PT/ES se marca `fuera_de_alcance` (desmarcable).
+- Alcance: Portugal y España. **España en pausa desde el 09/12/2026** (decisión de Rodrigo): las tareas automáticas (vigilancia de convocatorias, recopilación de datos y festivales nuevos) solo trabajan con Portugal hasta nuevo aviso; los festivales españoles siguen en el CRM. La revisión de Outlook sigue registrando correos y respuestas de cualquier festival. Festivales de música y también otros eventos (p. ej. Web Summit). Fuera de PT/ES se marca `fuera_de_alcance` (desmarcable).
 - Nada se envía sin confirmación explícita. Claude prepara borradores en Outlook; Rodrigo o Zac los revisan y envían.
 - Ventas y márgenes viven en el ERP, no en el CRM. El CRM solo guarda la experiencia (clasificación) y comentarios.
 - La clasificación de experiencia la ponen solo Rodrigo o Zac. Claude nunca la propone ni la modifica.
@@ -144,10 +144,10 @@ El archivo `data/festivals_2026_original.csv` es la lista original del año pasa
 - Contactos de festivales portugueses de la lista (`data/propuestas/lote-08-contactos.json`, 30/11/2026): 7 contactos (Coala, FMM Sines, Out Fest, Festival Vapor, Avante, Sudoeste vía su promotora, Kalorama con fuente débil) y el formulario de vendedores de Afronation. Sin correo público: ZNA Gathering, Festival de Sintra, MIL, Yard (solo formulario web), Festival F, Guimarães Jazz (solo teléfono del CCVF), DHB Portugal.
 
 ## Vigilancia semanal de convocatorias (30/11/2026)
-- Tarea programada los lunes a partir del 07/12/2026 (procedimiento en `docs/vigilancia-convocatorias.md`): revisa las páginas de vendedores de los festivales con puntuación ≥ 55 o convocatoria conocida, deja propuestas con fechas y enlaces y avisa al móvil de las convocatorias abiertas. Petición de Rodrigo: no perder ninguna convocatoria.
+- Tarea programada los lunes a partir del 07/12/2026 (procedimiento en `docs/vigilancia-convocatorias.md`): revisa las páginas de vendedores de los festivales portugueses (España en pausa desde el 09/12/2026) con puntuación ≥ 55 o convocatoria conocida, deja propuestas con fechas y enlaces y avisa al móvil de las convocatorias abiertas. Petición de Rodrigo: no perder ninguna convocatoria.
 
 ## Recopilación semanal de datos y festivales nuevos (07/12/2026, semanal desde el 09/12/2026)
-- Tarea programada los jueves a las 11:43 a partir del 10/12/2026 (procedimiento en `docs/recopilacion-datos.md`): hasta 10 festivales con puntuación ≥ 55 y campos vacíos (web, ciudad, géneros, público, acampada, fechas, duración, aforo), sin propuestas en los últimos 60 días, y hasta 5 festivales o eventos nuevos en PT/ES (prioridad España), sin repetir los existentes ni los ya propuestos o rechazados. Deja propuestas con fuente directamente en Supabase. 52 festivales cumplían la condición al crearla.
+- Tarea programada los jueves a las 11:43 a partir del 10/12/2026 (procedimiento en `docs/recopilacion-datos.md`): hasta 10 festivales con puntuación ≥ 55 y campos vacíos (web, ciudad, géneros, público, acampada, fechas, duración, aforo), sin propuestas en los últimos 60 días, y hasta 5 festivales o eventos nuevos en Portugal (España en pausa), sin repetir los existentes ni los ya propuestos o rechazados. Deja propuestas con fuente directamente en Supabase. 52 festivales cumplían la condición al crearla.
 
 ## Etapas
 1. Base: modelo v2, carga de datos, CRM web (login, lista con filtros, ficha, comentarios, propuestas, documentos), hosting.
