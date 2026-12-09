@@ -1,5 +1,21 @@
 # Registro de cambios
 
+## 2026-12-07 (recopilación mensual)
+
+### Añadido
+- Tarea programada mensual de recopilación de datos (`docs/recopilacion-datos.md`), día 3 de cada mes.
+
+## 2026-11-30 (aforo al aceptar propuestas)
+
+### Corregido
+- Aceptar un aforo mínimo o máximo que dejaba el par al revés (p. ej. máximo 40.000 con mínimo 100.000 de la carga inicial) fallaba con `ediciones_check1`. Ahora el otro extremo se iguala al valor aceptado y se lee la edición actual antes de escribir. Pruebas en `tests/aceptar-propuesta.test.ts`.
+
+## 2026-11-30 (lote 9: público, acampada y fechas)
+
+### Datos
+- 15 propuestas para los 20 portugueses con mejor puntuación: fechas 2027 de FMM Sines y MOGA, acampada (FMM, Neopop, Basilar sí; Sintra, MIL, Sónar, Brunch Electronik no), público de Neopop (mixto) y Andanças sin edición en 2027.
+- Temporada 2027 de Andanças marcada como Descartado (decisión de Rodrigo), con comentario sobre el estado.
+
 ## 2026-11-30 (público y aforo de nuestros festivales)
 
 ### Datos

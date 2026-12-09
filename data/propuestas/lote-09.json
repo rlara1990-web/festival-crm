@@ -1,0 +1,30 @@
+[
+  { "festival": "FMM Sines", "tabla": "ediciones", "campo": "fecha_inicio", "valor": "2027-07-16",
+    "fuente_url": "https://www.fmmsines.pt/pages/956?news_id=5317", "motivo": "Official site: 'FMM Sines 2027 will run 16–24 July', slightly earlier than usual because Sines hosts the Tall Ships Race (29 Jul–1 Aug). Replaces the pending 'Late July (TBC)' text proposal." },
+  { "festival": "FMM Sines", "tabla": "ediciones", "campo": "fecha_fin", "valor": "2027-07-24",
+    "fuente_url": "https://www.fmmsines.pt/pages/956?news_id=5317", "motivo": "End date 24 July 2027 (official site)." },
+  { "festival": "FMM Sines", "tabla": "ediciones", "campo": "duracion_dias", "valor": 9,
+    "fuente_url": "https://www.fmmsines.pt/pages/956?news_id=5317", "motivo": "16–24 July 2027 = 9 days (Porto Covo first, then Sines)." },
+  { "festival": "FMM Sines", "tabla": "festivales", "campo": "acampada", "valor": true,
+    "fuente_url": "https://www.fmmsines.pt/pages/956?news_id=5232", "motivo": "Official 2026 wrap-up: there is an 'occasional camping area' next to the Pavilhão Multiusos, to be enlarged in 2027 (they are trying to reduce wild camping)." },
+
+  { "festival": "Moga Culture", "tabla": "ediciones", "campo": "fecha_inicio", "valor": "2027-06-02",
+    "fuente_url": "https://echoboomer.pt/moga-caparica-regressa-junho-2027/", "motivo": "MOGA Caparica 2027 confirmed for 2–6 June (2026 edition: 30,000+ attendees over five days). Secondary source (music press); the official site shows 'MOGA Caparica 2027' without dates. Beach electronic festival: check against the RFM Somnii lesson, although it is boutique and international." },
+  { "festival": "Moga Culture", "tabla": "ediciones", "campo": "fecha_fin", "valor": "2027-06-06",
+    "fuente_url": "https://echoboomer.pt/moga-caparica-regressa-junho-2027/", "motivo": "End date 6 June 2027. Secondary source." },
+  { "festival": "Moga Culture", "tabla": "ediciones", "campo": "duracion_dias", "valor": 5,
+    "fuente_url": "https://echoboomer.pt/moga-caparica-regressa-junho-2027/", "motivo": "2–6 June 2027 = 5 days (as in 2026)." },
+
+  { "festival": "Neopop", "tabla": "festivales", "campo": "acampada", "valor": true,
+    "fuente_url": "https://www.nit.pt/cultura/musica/neopop-guia-essencial-para-o-maior-festival-de-eletronica-do-pais", "motivo": "Official campsite 'Neocamping' by the river beach, for Full Festival Pass holders with prior registration, with free shuttles to the venue (2025 guide, secondary source)." },
+  { "festival": "Neopop", "tabla": "festivales", "campo": "perfil_publico", "valor": ["mixto"],
+    "fuente_url": "https://echoboomer.pt/neopop-35-mil-pessoas-viana-castelo", "motivo": "About 35,000 people from all over Portugal and from 50 other countries (13th edition report; older figure). Secondary source." },
+
+  { "festival": "Basilar", "tabla": "festivales", "campo": "acampada", "valor": true,
+    "fuente_url": "https://www.festivalabroad.com/festivals/basilar-festival/2026", "motivo": "2026 listing: 'Camping available' at Barragem da Queimadela (Fafe). Secondary source; in 2023 camping was sold separately from the ticket." },
+
+  { "festival": "Sintra Festival", "tabla": "festivales", "campo": "acampada", "valor": false,
+    "fuente_url": "https://festivaldesintra.pt/", "motivo": "Classical concerts in palaces and churches in Sintra; no camping (inferred from the format, not stated on the site)." },
+  { "festival": "MIL Festival", "tabla": "festivales", "campo": "acampada", "valor": false,
+    "fuente_url": "https://www.visitlisboa.com/en/events/mil-lisbon-international-music-network-3", "motivo": "Urban showcase festival and conference in Lisbon venues; no camping (inferred from the format)." }
+]

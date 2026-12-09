@@ -107,3 +107,37 @@ describe('aceptarFestivalNuevo', () => {
     expect(f.contactos).toHaveLength(1);
   });
 });
+
+describe('aceptarPropuesta mantiene aforo_min ≤ aforo_max', () => {
+  function apiAforo(min: number, max: number) {
+    const edicion = { id: 'e1', festival_id: 'f1', anio: 2027, aforo_min: min, aforo_max: max } as Edicion;
+    const f = apiFalsa();
+    const escritos: Partial<Edicion>[] = [];
+    Object.assign(f.api, {
+      ediciones: async () => [{ ...edicion }],
+      actualizarEdicion: async (_id: string, c: Partial<Edicion>) => { escritos.push(c); Object.assign(edicion, c); },
+    });
+    return { api: f.api, escritos, edicion };
+  }
+  const pAforo = (campo: string, v: number): Propuesta => ({ ...base, id: campo, tipo: 'dato', tabla: 'ediciones', registro_id: 'e1', campo, valor_propuesto: v });
+
+  it('bajar el máximo por debajo del mínimo baja también el mínimo', async () => {
+    const f = apiAforo(100000, 100000);
+    await aceptarPropuesta(f.api, pAforo('aforo_max', 40000), eds);
+    expect(f.escritos[0]).toEqual({ aforo_max: 40000, aforo_min: 40000 });
+    await aceptarPropuesta(f.api, pAforo('aforo_min', 30000), eds);
+    expect([f.edicion.aforo_min, f.edicion.aforo_max]).toEqual([30000, 40000]);
+  });
+
+  it('subir el mínimo por encima del máximo sube también el máximo', async () => {
+    const f = apiAforo(10000, 10000);
+    await aceptarPropuesta(f.api, pAforo('aforo_min', 15000), eds);
+    expect(f.escritos[0]).toEqual({ aforo_min: 15000, aforo_max: 15000 });
+  });
+
+  it('si el par sigue en orden solo cambia el campo propuesto', async () => {
+    const f = apiAforo(5000, 20000);
+    await aceptarPropuesta(f.api, pAforo('aforo_max', 15000), eds);
+    expect(f.escritos[0]).toEqual({ aforo_max: 15000 });
+  });
+});
