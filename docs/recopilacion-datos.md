@@ -1,6 +1,8 @@
-# Recopilación mensual de datos
+# Recopilación semanal de datos y festivales nuevos
 
-Tarea programada el día 3 de cada mes (desde el 03/01/2027). Objetivo: completar poco a poco los datos que faltan de los festivales con mejor puntuación, igual que las tandas manuales (lotes 1–9).
+Tarea programada los jueves (desde el 10/12/2026; antes era mensual). Dos partes en cada ejecución:
+1. Completar los datos que faltan de los festivales con mejor puntuación, igual que las tandas manuales (lotes 1–9).
+2. Proponer hasta 5 festivales o eventos nuevos en Portugal y España (ver "Festivales nuevos").
 Proyecto Supabase `mabgenlzxpefappjlmgd`. Reglas generales en CLAUDE.md: no escribir datos de festivales directamente (solo propuestas con fuente), textos en inglés, sin datos de Moche Verde en las peticiones a webs externas, no rastrear Instagram, lo que no se encuentra queda en blanco y lo contradictorio no se propone. La experiencia nunca se propone.
 
 ## Qué festivales
@@ -40,5 +42,25 @@ where not exists (select 1 from propuestas where estado = 'pendiente' and regist
 
 El motivo (en inglés) dice qué dice la fuente, si es secundaria o deducida, y si el festival se parece a Somnii (fiesta de playa con público joven local) o a Vilar de Mouros (público rock). Si un festival no tiene edición el año objetivo, proponerlo en `fechas_texto` ("No edition in 2027 …") y decirlo en el informe: descartar la temporada lo deciden Rodrigo o Zac.
 
+## Festivales nuevos
+Hasta **5 por ejecución**, en Portugal o España. Prioridad: España (menos cubierta), luego Portugal. Interesan festivales de música con varios días, acampada, público internacional o foodie, y géneros bien puntuados (world, indie, electrónica no playera, alternativo, cultural); también eventos grandes no musicales con público internacional (tipo Web Summit). Evitar fiestas de playa con público joven local (como RFM Somnii) y festivales de rock / punk / metal (como Vilar de Mouros); si aun así se propone uno parecido, decirlo en `por_que`.
+
+1. Antes de buscar, leer lo que ya existe para no repetir: todos los nombres de `festivales` y todas las propuestas `festival_nuevo` (pendientes, aceptadas y rechazadas).
+   ```sql
+   select lower(nombre) from festivales
+   union select lower(valor_propuesto->>'nombre') from propuestas where tipo = 'festival_nuevo';
+   ```
+   Tampoco proponer los ya descartados en CLAUDE.md (Bons Sons, Super Bock Super Rock, Comic Con, Milhões de Festa, Festival Forte) salvo que haya una edición nueva confirmada.
+2. Buscar con pocas búsquedas web (listas de festivales del año siguiente por país o región, agendas oficiales de turismo) y confirmar cada candidato en su web oficial: que exista edición el año objetivo (o al menos la del año en curso) y que se celebre en PT/ES.
+3. Rellenar los campos de `FestivalNuevo` (`src/shared/propuestas.ts`) que se encuentren con fuente; lo demás, vacío. `por_que` en inglés: qué es, por qué encaja y la fuente si es secundaria. Validar con las reglas de `validarFestivalNuevo` (valores permitidos de `validarPropuesta`).
+4. Insertar cada uno directamente:
+   ```sql
+   insert into propuestas (tipo, valor_propuesto, motivo, fuente_url)
+   select 'festival_nuevo', '<JSON de FestivalNuevo>'::jsonb, '<por_que>', '<url>'
+   where not exists (select 1 from festivales where lower(trim(nombre)) = lower(trim('<nombre>')))
+     and not exists (select 1 from propuestas where tipo = 'festival_nuevo' and lower(trim(valor_propuesto->>'nombre')) = lower(trim('<nombre>')));
+   ```
+   En Review aparecen como tarjetas; al aceptarlas se crea el festival con su temporada en Por contactar.
+
 ## Informe
-En español, breve: festivales revisados, número de propuestas, lo importante primero (festivales sin edición, fechas confirmadas, cambios de sede o de formato) y la lista de lo que quedó sin encontrar. Si no hubo festivales que revisar, una línea.
+En español, breve: festivales revisados, número de propuestas, festivales nuevos propuestos (nombre, país y una línea de por qué), lo importante primero (festivales sin edición, fechas confirmadas, cambios de sede o de formato) y la lista de lo que quedó sin encontrar. Si no hubo festivales que revisar, una línea.

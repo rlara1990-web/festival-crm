@@ -146,8 +146,8 @@ El archivo `data/festivals_2026_original.csv` es la lista original del año pasa
 ## Vigilancia semanal de convocatorias (30/11/2026)
 - Tarea programada los lunes a partir del 07/12/2026 (procedimiento en `docs/vigilancia-convocatorias.md`): revisa las páginas de vendedores de los festivales con puntuación ≥ 55 o convocatoria conocida, deja propuestas con fechas y enlaces y avisa al móvil de las convocatorias abiertas. Petición de Rodrigo: no perder ninguna convocatoria.
 
-## Recopilación mensual de datos (07/12/2026)
-- Tarea programada el día 3 de cada mes a partir del 03/01/2027 (procedimiento en `docs/recopilacion-datos.md`): hasta 10 festivales con puntuación ≥ 55 y campos vacíos (web, ciudad, géneros, público, acampada, fechas, duración, aforo), sin propuestas en los últimos 60 días; deja propuestas con fuente directamente en Supabase. 52 festivales cumplían la condición al crearla.
+## Recopilación semanal de datos y festivales nuevos (07/12/2026, semanal desde el 09/12/2026)
+- Tarea programada los jueves a las 11:43 a partir del 10/12/2026 (procedimiento en `docs/recopilacion-datos.md`): hasta 10 festivales con puntuación ≥ 55 y campos vacíos (web, ciudad, géneros, público, acampada, fechas, duración, aforo), sin propuestas en los últimos 60 días, y hasta 5 festivales o eventos nuevos en PT/ES (prioridad España), sin repetir los existentes ni los ya propuestos o rechazados. Deja propuestas con fuente directamente en Supabase. 52 festivales cumplían la condición al crearla.
 
 ## Etapas
 1. Base: modelo v2, carga de datos, CRM web (login, lista con filtros, ficha, comentarios, propuestas, documentos), hosting.

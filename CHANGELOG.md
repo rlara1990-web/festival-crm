@@ -1,5 +1,10 @@
 # Registro de cambios
 
+## 2026-12-09 (recopilación semanal y festivales nuevos)
+
+### Cambiado
+- La recopilación de datos pasa de mensual a semanal (jueves 11:43) y en cada ejecución propone también hasta 5 festivales o eventos nuevos en PT/ES, con prioridad para España.
+
 ## 2026-12-07 (recopilación mensual)
 
 ### Añadido
