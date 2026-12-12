@@ -4,6 +4,7 @@ import type { Contacto, Edicion, Festival, Organizacion, Vinculo } from '../type
 import {
   ESTADOS, EXPERIENCIAS, GENEROS, PAISES, PENDIENTES, PUBLICOS, TIPOS, aforoTexto, fechaTexto, label, siNo,
 } from '../labels.ts';
+import { generarXlsx, type Celda, type Columna as ColumnaXlsx } from '../../../src/shared/xlsx.ts';
 
 interface Fila {
   f: Festival;
@@ -109,7 +110,9 @@ export function Lista({ api }: { api: Api }) {
     <section>
       <div className="titulo-fila">
         <h1>Festivals {anio ? <span className="tenue">· season {Math.max(...filas.map((r) => r.e?.anio ?? 0))}</span> : null}</h1>
-        <span className="tenue">{visibles.length} of {filas.length}</span>
+        <span className="tenue">{visibles.length} of {filas.length}
+          <button className="btn-sec exportar" disabled={visibles.length === 0} onClick={() => exportarExcel(visibles)}
+            title="Download the rows shown (current filters and sort) as an Excel file">Export to Excel</button></span>
       </div>
 
       <div className="filtros">
@@ -161,6 +164,39 @@ export function Lista({ api }: { api: Api }) {
       </div>
     </section>
   );
+}
+
+const COLUMNAS_XLSX: ColumnaXlsx[] = [
+  { titulo: 'Festival', ancho: 30 }, { titulo: 'Country', ancho: 10 }, { titulo: 'City', ancho: 16 },
+  { titulo: 'Season', ancho: 8 }, { titulo: 'Status', ancho: 20 }, { titulo: 'Fit score', ancho: 9 },
+  { titulo: 'Score coverage %', ancho: 10 }, { titulo: 'Genres', ancho: 28 }, { titulo: 'Camping', ancho: 9 },
+  { titulo: 'Days', ancho: 6 }, { titulo: 'Capacity', ancho: 12 }, { titulo: 'Next action date', ancho: 12, fecha: true },
+  { titulo: 'Next action', ancho: 40 }, { titulo: 'Our experience', ancho: 14 }, { titulo: 'Via organisation', ancho: 20 },
+  { titulo: 'Main contact email', ancho: 28 }, { titulo: 'Website', ancho: 30 }, { titulo: 'Out of scope', ancho: 8 },
+  { titulo: 'Missing fields', ancho: 30 },
+];
+
+function filasExcel(filas: Fila[]): Celda[][] {
+  return filas.map(({ f, e, experiencia, email, orgs }) => [
+    f.nombre, label(PAISES, f.pais), f.ciudad, e?.anio, e ? label(ESTADOS, e.estado) : null,
+    e?.puntuacion, e?.puntuacion == null ? null : e.puntuacion_cobertura,
+    f.generos.map((g) => label(GENEROS, g)).join(', '), siNo(f.acampada), e?.duracion_dias,
+    e && (e.aforo_min != null || e.aforo_max != null) ? aforoTexto(e.aforo_min, e.aforo_max) : null,
+    e?.proxima_accion_fecha, e?.proxima_accion,
+    experiencia ? label(EXPERIENCIAS, experiencia).split(' (')[0] : null,
+    orgs.map((o) => o.nombre).join(', '), email, f.web_url, f.fuera_de_alcance ? 'Yes' : null,
+    f.campos_pendientes.map((p) => label(PENDIENTES, p)).join(', '),
+  ]);
+}
+
+function exportarExcel(filas: Fila[]) {
+  const bytes = generarXlsx('Festivals', COLUMNAS_XLSX, filasExcel(filas));
+  const url = URL.createObjectURL(new Blob([bytes], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }));
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `festivals-${new Date().toISOString().slice(0, 10)}.xlsx`;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
 function armarFila(f: Festival, eds: Edicion[], cs: Contacto[], orgs: Organizacion[], vs: Vinculo[]): Fila {

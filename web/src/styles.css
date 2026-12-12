@@ -267,3 +267,4 @@ a.cifra:hover { text-decoration: none; border-color: var(--verde); }
 .tarea-respuesta, .tarea-apertura { background: var(--azul-claro); color: var(--azul); }
 .tarea-experiencia, .tarea-postulacion { background: var(--verde-claro); color: var(--verde); }
 .tarea-accion, .tarea-espera { background: var(--gris-claro); color: var(--tenue); }
+.exportar { margin-left: 12px; }

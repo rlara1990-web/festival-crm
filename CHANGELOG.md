@@ -1,5 +1,11 @@
 # Registro de cambios
 
+## 2026-12-12 (exportar a Excel)
+
+### Añadido
+- Botón "Export to Excel" en la lista de festivales: descarga un .xlsx con las filas visibles (filtros y orden actuales), sin el detalle de cada ficha. Columnas: las de la tabla más temporada, cobertura de la puntuación, fecha de próxima acción (como fecha de Excel), organización, email del contacto principal, web y fuera de alcance. Cabecera fija y con filtros.
+- `src/shared/xlsx.ts`: generador mínimo de .xlsx sin dependencias (el paquete `xlsx` de npm está desactualizado y tiene vulnerabilidades conocidas). Pruebas en `tests/xlsx.test.ts`.
+
 ## 2026-12-07 (recopilación mensual)
 
 ### Añadido
