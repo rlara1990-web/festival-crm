@@ -73,6 +73,13 @@ describe('inicio de temporada', () => {
     expect(t({ estado: 'sin_respuesta', mes: 1 })).toEqual([]);
   });
 
+  it('no avisa si ya hay una postulación abierta (Waking Life)', () => {
+    const r = (estado: string) => tareasSemana({ hoy, festivales: [{ ...fest[0], mes_contacto: 1 }], ediciones: [ed({})], respuestas: [], senales: [senal('2027-01-10')],
+      postulaciones: [{ id: 'p', edicion_id: 'e', festival_id: 'f', estado, fecha_limite: '2027-03-31', respuestas: [] }] }).filter((y) => y.tipo === 'temporada');
+    expect(r('preparando')).toEqual([]);
+    expect(r('descartada')).toHaveLength(1);
+  });
+
   it('mes habitual de contacto', () => {
     expect(t({ mes: 1 })[0]).toMatchObject({ urgencia: 'semana', texto: 'January is the usual time to write to them' });
     expect(t({ mes: 12 })[0]).toMatchObject({ urgencia: 'vencida', texto: 'The usual time to write was December: write now' });

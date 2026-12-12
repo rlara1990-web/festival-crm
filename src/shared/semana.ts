@@ -91,10 +91,11 @@ export function tareasSemana(p: {
     if (e.proxima_accion && e.proxima_accion_fecha && e.proxima_accion_fecha <= sumar(p.hoy, 7) && !n && !AVANZADOS.has(e.estado)) {
       add(e, { tipo: 'accion', fecha: e.proxima_accion_fecha, urgencia: urgencia(p.hoy, e.proxima_accion_fecha), texto: e.proxima_accion });
     }
-    // Inicio de temporada: señal en su web o el mes en que suelen responder
+    // Inicio de temporada: señal en su web o el mes en que suelen responder (no si ya hay postulación: se entra por el formulario)
+    const conPostulacion = !!post && post.estado !== 'descartada';
     const s = senal.get(e.festival_id);
     const mes = fest.get(e.festival_id)?.mes_contacto;
-    if (e.estado === 'por_contactar') {
+    if (!conPostulacion && e.estado === 'por_contactar') {
       if (s) {
         const d = diasEntre(s.fecha, p.hoy);
         add(e, d <= DIAS_SENAL
@@ -105,7 +106,7 @@ export function tareasSemana(p: {
       } else if (mes && mesHoy === (mes % 12) + 1) {
         add(e, { tipo: 'temporada', fecha: null, urgencia: 'vencida', texto: `The usual time to write was ${MESES[mes - 1]}: write now` });
       }
-    } else if (e.estado === 'sin_respuesta' && s && diasEntre(s.fecha, p.hoy) <= DIAS_SENAL) {
+    } else if (!conPostulacion && e.estado === 'sin_respuesta' && s && diasEntre(s.fecha, p.hoy) <= DIAS_SENAL) {
       add(e, { tipo: 'temporada', fecha: s.fecha, urgencia: 'semana', texto: `New activity on their website: worth one more try · ${s.detalle}` });
     }
     // Postulación en preparación (sin plazo cercano: va a "en curso")
