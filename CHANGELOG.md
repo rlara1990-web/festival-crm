@@ -7,7 +7,7 @@
 - Sin web encontrada: North (dominio caducado), O Sol da Caparica (dominio ahora de un casino), Sudoeste, DHB, Festival da Comida Continente y Sacred Soul (no parece existir).
 
 ### Cambiado
-- Recopilación mensual (`docs/recopilacion-datos.md`): primero web y contacto de todos los portugueses que no los tengan, sin tope ni puntuación mínima; comprobación de que las webs guardadas siguen siendo del festival; regla de proponer la web oficial cuando se usa como fuente, con consulta de control.
+- Recopilación semanal (`docs/recopilacion-datos.md`): primero web y contacto de todos los portugueses que no los tengan, sin tope ni puntuación mínima; comprobación de que las webs guardadas siguen siendo del festival; regla de proponer la web oficial cuando se usa como fuente, con consulta de control.
 - `scripts/generar-propuestas.ts` avisa cuando un lote usa la web oficial como fuente y el festival no tiene web (`pareceWebOficial` en `src/shared/propuestas.ts`, con pruebas).
 
 ## 2026-12-12 (señales de inicio de temporada)
@@ -37,6 +37,16 @@
 ### Añadido
 - Botón "Export to Excel" en la lista de festivales: descarga un .xlsx con las filas visibles (filtros y orden actuales), sin el detalle de cada ficha. Columnas: las de la tabla más temporada, cobertura de la puntuación, fecha de próxima acción (como fecha de Excel), organización, email del contacto principal, web y fuera de alcance. Cabecera fija y con filtros.
 - `src/shared/xlsx.ts`: generador mínimo de .xlsx sin dependencias (el paquete `xlsx` de npm está desactualizado y tiene vulnerabilidades conocidas). Pruebas en `tests/xlsx.test.ts`.
+
+## 2026-12-09 (España en pausa)
+
+### Cambiado
+- Las tareas automáticas de vigilancia de convocatorias y de recopilación de datos y festivales nuevos solo trabajan con Portugal (decisión de Rodrigo). La revisión de Outlook no cambia.
+
+## 2026-12-09 (recopilación semanal y festivales nuevos)
+
+### Cambiado
+- La recopilación de datos pasa de mensual a semanal (jueves 11:43) y en cada ejecución propone también hasta 5 festivales o eventos nuevos en PT/ES, con prioridad para España.
 
 ## 2026-12-07 (recopilación mensual)
 
