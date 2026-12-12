@@ -93,7 +93,7 @@ export async function crearApiDemo(): Promise<Api> {
     async actualizarContacto(i, c) { parchear(d.contactos, i, c); },
     async crearFestival(fila) {
       const nuevo: Festival = { pais: null, ciudad: null, generos: [], perfil_publico: [], notas_publico: null, web_url: null, formulario_contacto_url: null,
-        instagram_url: null, idioma_correo: null, fuera_de_alcance: false, campos_pendientes: [], notas: null, acampada: null, parecido_a: [], ...fila, id: id() };
+        instagram_url: null, newsletter_url: null, newsletter_suscrito: false, idioma_correo: null, fuera_de_alcance: false, campos_pendientes: [], notas: null, acampada: null, parecido_a: [], ...fila, id: id() };
       d.festivales.push(nuevo); return nuevo.id;
     },
     async crearEdicion(fila) {

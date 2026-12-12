@@ -58,11 +58,11 @@ Descartado: decisión nuestra, en cualquier momento.
 Rechazado = lo deciden ellos. Descartado = lo decidimos nosotros. Sin respuesta = nos ignoraron.
 
 ## Modelo de datos
-Fuente de verdad: `supabase/migrations/` (cinco migraciones del 24/11/2026 y una del 28/11/2026, aplicadas en Supabase).
+Fuente de verdad: `supabase/migrations/` (cinco migraciones del 24/11/2026, una del 28/11/2026 y una del 12/12/2026, aplicadas en Supabase).
 Acceso: registro de usuarios desactivado en Supabase; un único usuario compartido, info@mocheverde.com. Las políticas RLS solo dejan pasar a los emails de `es_equipo()` (para añadir a alguien, nueva migración que actualice esa lista). Lo marcado **(v2)** está implementado en la base y en la interfaz (comentarios, Ask Claude y documentos desde el 27/11/2026).
 Datos cargados en Supabase el 24/11/2026 (`supabase/seed.sql`): 72 festivales, 143 ediciones, 31 contactos, 45 interacciones, 2 comentarios, 72 fuentes. La carga se niega a ejecutarse si ya hay festivales.
 
-- `festivales`: nombre, país ISO, ciudad, tipo, géneros, perfil de público, web, formulario de contacto, redes, idioma de correo, `fuera_de_alcance`, `campos_pendientes`, notas. **(v2)** `acampada` (sí / no / desconocido), `parecido_a` (lista de festivales, solo referencia, no puntúa).
+- `festivales`: nombre, país ISO, ciudad, tipo, géneros, perfil de público, web, formulario de contacto, redes, idioma de correo, `fuera_de_alcance`, `campos_pendientes`, notas. **(v2)** `acampada` (sí / no / desconocido), `parecido_a` (lista de festivales, solo referencia, no puntúa). `newsletter_url` y `newsletter_suscrito` (12/12/2026): Claude propone el enlace; Rodrigo o Zac se suscriben con info@ y marcan la casilla (Claude nunca se suscribe).
 - `ediciones`: una por festival y año. Fechas (o `fechas_texto`), duración, aforo min/max, estado, próxima acción, convocatoria (apertura, cierre, método, URL, exclusividad, coste, prioridad a antiguos, food trucks, fuente y fecha de revisión), puntuación con detalle. **(v2)** quitar ventas/resultado/margen/notas de resultados; añadir `experiencia` (muy positiva, positiva, neutra, negativa, muy negativa) y `comentario_experiencia`; nuevos estados del pipeline; contador de recontactos y fecha del próximo recontacto.
 - `contactos`: nombre, rol, email, teléfono, canal preferido, primer contacto, baja, `verificar` + motivo. **(v2)** `principal` (a quién escribir cuando hay varios).
 - `interacciones`: tipo, fecha, asunto, cuerpo, enlace a Outlook, estado resultante. **(v2)** tipo `reunion` (con hora y enlace); identificadores de mensaje e hilo de Outlook; origen (detectado por Claude / manual).
@@ -142,6 +142,14 @@ El archivo `data/festivals_2026_original.csv` es la lista original del año pasa
 
 - Contactos de los 14 aceptados (`data/propuestas/lote-07-contactos.json`, 27/11/2026): 10 contactos para 9 eventos, cargados directamente en Supabase (el generador solo conoce los festivales del CSV). Sin contacto público: Festival MED (lo organiza la Câmara de Loulé), Web Summit (vendedores elegidos vía su partner hub), Iminente, Festival da Comida Continente y O Sol da Caparica.
 - Contactos de festivales portugueses de la lista (`data/propuestas/lote-08-contactos.json`, 30/11/2026): 7 contactos (Coala, FMM Sines, Out Fest, Festival Vapor, Avante, Sudoeste vía su promotora, Kalorama con fuente débil) y el formulario de vendedores de Afronation. Sin correo público: ZNA Gathering, Festival de Sintra, MIL, Yard (solo formulario web), Festival F, Guimarães Jazz (solo teléfono del CCVF), DHB Portugal.
+
+## Calendario de la temporada 2026 (revisado en Outlook el 12/12/2026)
+Para decidir cuándo escribir a cada festival. Correos de acercamiento: tanda del 02/12/2025 (unos 20, PT y ES), segunda tanda el 06/01/2026 (reenvío a los portugueses sin respuesta y primeros correos a Coala, Suncébeat, Elétrico, Jardins do Marquês, OperaFest), recontacto general el 09/03/2026 y correos nuevos el 09/04/2026 (FMM Sines, Lisb-On).
+- Respuden pronto (diciembre): Waking Life (proceso el mismo día, aceptados en febrero), NOS Alive (prioridad a antiguos), Aquasella ("convocatoria en abril"), Him Dub (sin food trucks).
+- Enero–marzo, casi siempre tras un recontacto: Vinculum (06/01, "chegou na altura certa", reunión), Marés Vivas vía PEV Entertainment (~14/01), SPOT (gestora de NOS Primavera y Paredes, enero; Primavera aceptado a principios de marzo, inscripciones de Paredes el 14/05), Ebrovision (11/02), Low vía Producciones Baltimore (febrero, llegó a spam), Jardins do Marquês (~09/03, fechas incompatibles), Vida (13/03), Basilar (marzo, escribiendo a una persona concreta; rechazo el 14/04).
+- Nos escribieron ellos: Braver / MOT (Somnii y conciertos, marzo), SPOT (Serralves em Festa, abril), Elétrico (finales de abril).
+- Sin respuesta vista: Neopop, Rock in Rio, North, MOGA, FIB, Holika, Parallel, Transition, Coala, Suncébeat, OperaFest y los correos genéricos de Lisb-On y Somnii.
+Lecciones: diciembre es temprano para la mayoría pero no para todos (el momento va por festival); los correos genéricos (info@, geral@) rara vez contestan, una persona concreta o la gestora sí; reenviar el mismo correo como nuevo no sirve más que un recontacto.
 
 ## Vigilancia semanal de convocatorias (30/11/2026)
 - Tarea programada los lunes a partir del 07/12/2026 (procedimiento en `docs/vigilancia-convocatorias.md`): revisa las páginas de vendedores de los festivales con puntuación ≥ 55 o convocatoria conocida, deja propuestas con fechas y enlaces y avisa al móvil de las convocatorias abiertas. Petición de Rodrigo: no perder ninguna convocatoria.

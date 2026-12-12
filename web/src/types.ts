@@ -18,6 +18,8 @@ export interface Festival {
   web_url: string | null;
   formulario_contacto_url: string | null;
   instagram_url: string | null;
+  newsletter_url: string | null;
+  newsletter_suscrito: boolean;
   idioma_correo: string | null;
   fuera_de_alcance: boolean;
   campos_pendientes: string[];

@@ -20,7 +20,7 @@ limit 10;
 ```
 
 ## Qué buscar
-Solo los campos vacíos: `web_url`, `ciudad`, `generos`, `perfil_publico`, `acampada` (tabla `festivales`); `fecha_inicio`, `fecha_fin`, `duracion_dias`, `aforo_min`, `aforo_max` (tabla `ediciones`, la temporada objetivo). Si no hay fechas confirmadas, `fechas_texto` con lo esperable ("Mid-July 2027 (to confirm; 2026: 15–19 Jul)") solo si el texto actual está vacío o dice menos.
+Solo los campos vacíos: `web_url`, `ciudad`, `generos`, `perfil_publico`, `acampada`, `newsletter_url` (tabla `festivales`; la newsletter es la página o formulario de suscripción de la web oficial, sin suscribirse nunca); `fecha_inicio`, `fecha_fin`, `duracion_dias`, `aforo_min`, `aforo_max` (tabla `ediciones`, la temporada objetivo). Si no hay fechas confirmadas, `fechas_texto` con lo esperable ("Mid-July 2027 (to confirm; 2026: 15–19 Jul)") solo si el texto actual está vacío o dice menos.
 Valores permitidos: los de `src/shared/propuestas.ts` (`validarPropuesta`); géneros y públicos con las claves de la tabla de puntuación de CLAUDE.md y su criterio de géneros. Aforo: por día, no total. Fechas en formato `AAAA-MM-DD`.
 
 ## Cómo buscar

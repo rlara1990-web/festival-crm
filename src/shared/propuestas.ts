@@ -13,6 +13,7 @@ export const CAMPOS_PROPONIBLES: Record<string, { tipo: TipoValor; etiqueta: str
   'festivales.web_url': { tipo: 'url', etiqueta: 'Website' },
   'festivales.instagram_url': { tipo: 'url', etiqueta: 'Instagram' },
   'festivales.formulario_contacto_url': { tipo: 'url', etiqueta: 'Contact form' },
+  'festivales.newsletter_url': { tipo: 'url', etiqueta: 'Newsletter' },
   'ediciones.fecha_inicio': { tipo: 'fecha', etiqueta: 'Start date' },
   'ediciones.fecha_fin': { tipo: 'fecha', etiqueta: 'End date' },
   'ediciones.fechas_texto': { tipo: 'texto', etiqueta: 'Dates (text)' },

@@ -10,7 +10,7 @@ const ahora = '2026-11-24T12:00:00.000Z';
 const nulos = (o: object, campos: string[]) => ({ ...Object.fromEntries(campos.map((c) => [c, null])), ...o });
 
 const datos = {
-  festivales: r.festivales.map((f) => nulos(f, ['ciudad', 'instagram_url'])),
+  festivales: r.festivales.map((f) => ({ newsletter_suscrito: false, ...nulos(f, ['ciudad', 'instagram_url', 'newsletter_url']) })),
   ediciones: r.ediciones.map((e) => ({
     ...nulos(e, ['conv_apertura', 'conv_cierre', 'conv_metodo', 'conv_url', 'exclusividad', 'coste_tipo', 'coste_notas',
       'prioridad_antiguos', 'acepta_food_trucks', 'conv_notas', 'conv_fuente_url', 'conv_revisado_en', 'proxima_accion',

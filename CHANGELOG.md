@@ -1,5 +1,14 @@
 # Registro de cambios
 
+## 2026-12-12 (newsletter y fechas reales de la temporada 2026)
+
+### Añadido
+- Campos `newsletter_url` y `newsletter_suscrito` en `festivales` (migración `20261212000007_newsletter.sql`, aplicada en Supabase). En la ficha: enlace "Subscribe with info@mocheverde.com" y casilla "Subscribed". Claude puede proponer `newsletter_url` (también en la recopilación mensual); la suscripción la hacen Rodrigo o Zac.
+
+### Datos
+- Fecha real, asunto e identificador de Outlook de 27 interacciones importadas (los correos de acercamiento de la temporada 2026, comprobados en Enviados) y fecha de las respuestas de NOS Alive y Aquasella. Waking Life, Parallel y Transition pasan de "nota interna" a "correo enviado". Quedan sin fecha 15 (formularios web, mensajes de Instagram y la respuesta de Him Dub).
+- Calendario de la temporada 2026 resumido en CLAUDE.md.
+
 ## 2026-12-12 (exportar a Excel)
 
 ### Añadido

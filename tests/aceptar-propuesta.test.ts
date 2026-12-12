@@ -13,7 +13,7 @@ function apiFalsa(fallarEn?: string) {
   let fallo = fallarEn;
   const quizasFalla = (nombre: string) => { if (fallo === nombre) { fallo = undefined; throw new Error('Failed to fetch'); } };
   const festival = { id: 'f1', nombre: 'X', pais: 'PT', ciudad: null, tipo: 'musica', generos: [], perfil_publico: [], notas_publico: null, web_url: null,
-    formulario_contacto_url: null, instagram_url: null, idioma_correo: 'pt', fuera_de_alcance: false, campos_pendientes: [], notas: null, acampada: null, parecido_a: [] };
+    formulario_contacto_url: null, instagram_url: null, newsletter_url: null, newsletter_suscrito: false, idioma_correo: 'pt', fuera_de_alcance: false, campos_pendientes: [], notas: null, acampada: null, parecido_a: [] };
   const edicion = { id: 'e1', festival_id: 'f1', anio: 2027 } as Edicion;
   const api = {
     festivales: async () => [festival], ediciones: async () => [edicion], vinculos: async () => [], config: async () => CONFIG_INICIAL,

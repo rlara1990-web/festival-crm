@@ -261,7 +261,8 @@ function SeccionFestival({ f, todos, guardar, api, coms }: { f: Festival; todos:
       nombre: b.nombre.trim() || f.nombre, pais: b.pais || null, ciudad: vacio(b.ciudad ?? ''), tipo: b.tipo,
       generos: b.generos, perfil_publico: b.perfil_publico, notas_publico: vacio(b.notas_publico ?? ''),
       web_url: vacio(b.web_url ?? ''), formulario_contacto_url: vacio(b.formulario_contacto_url ?? ''),
-      instagram_url: vacio(b.instagram_url ?? ''), idioma_correo: b.idioma_correo || null,
+      instagram_url: vacio(b.instagram_url ?? ''), newsletter_url: vacio(b.newsletter_url ?? ''),
+      newsletter_suscrito: b.newsletter_suscrito, idioma_correo: b.idioma_correo || null,
       fuera_de_alcance: b.fuera_de_alcance, notas: vacio(b.notas ?? ''), acampada: b.acampada, parecido_a: b.parecido_a,
     }));
     setEditando(false);
@@ -282,6 +283,11 @@ function SeccionFestival({ f, todos, guardar, api, coms }: { f: Festival; todos:
           <Dato t="Website" c={['festivales', f.id, 'web_url']}><Enlace url={f.web_url} /></Dato>
           <Dato t="Contact form" c={['festivales', f.id, 'formulario_contacto_url']}><Enlace url={f.formulario_contacto_url} /></Dato>
           <Dato t="Instagram" c={['festivales', f.id, 'instagram_url']}><Enlace url={f.instagram_url} /></Dato>
+          <Dato t="Newsletter" c={['festivales', f.id, 'newsletter_url']}>
+            {f.newsletter_url
+              ? <>{f.newsletter_suscrito ? 'Subscribed' : <a href={f.newsletter_url} target="_blank" rel="noreferrer">Subscribe with info@mocheverde.com</a>}{f.newsletter_suscrito && <> · <Enlace url={f.newsletter_url} /></>}</>
+              : '—'}
+          </Dato>
           <Dato t="Email language" c={['festivales', f.id, 'idioma_correo']}>{label(IDIOMAS, f.idioma_correo)}</Dato>
           <Dato t="In scope" c={['festivales', f.id, 'fuera_de_alcance']}>{f.fuera_de_alcance ? 'No (outside Portugal/Spain)' : 'Yes'}</Dato>
           <Dato t="Notes" c={['festivales', f.id, 'notas']}><span className="multilinea">{f.notas ?? '—'}</span></Dato>
@@ -297,6 +303,8 @@ function SeccionFestival({ f, todos, guardar, api, coms }: { f: Festival; todos:
           <label>Website<input value={b.web_url ?? ''} onChange={(x) => set('web_url', x.target.value)} /></label>
           <label>Contact form<input value={b.formulario_contacto_url ?? ''} onChange={(x) => set('formulario_contacto_url', x.target.value)} /></label>
           <label>Instagram<input value={b.instagram_url ?? ''} onChange={(x) => set('instagram_url', x.target.value)} /></label>
+          <label>Newsletter signup<input value={b.newsletter_url ?? ''} onChange={(x) => set('newsletter_url', x.target.value)} /></label>
+          <label className="check"><input type="checkbox" checked={b.newsletter_suscrito} onChange={(x) => set('newsletter_suscrito', x.target.checked)} />Subscribed to the newsletter</label>
           <label className="check ancho"><input type="checkbox" checked={b.fuera_de_alcance} onChange={(x) => set('fuera_de_alcance', x.target.checked)} />Out of scope (outside Portugal/Spain)</label>
           <fieldset className="ancho"><legend>Genres</legend><Multiples valores={b.generos} cambiar={(v) => set('generos', v)} opciones={GENEROS} /></fieldset>
           <fieldset className="ancho"><legend>Audience</legend><Multiples valores={b.perfil_publico} cambiar={(v) => set('perfil_publico', v)} opciones={PUBLICOS} /></fieldset>
