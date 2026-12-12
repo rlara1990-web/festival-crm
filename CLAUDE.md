@@ -145,7 +145,7 @@ El archivo `data/festivals_2026_original.csv` es la lista original del año pasa
 
 ## Calendario de la temporada 2026 (revisado en Outlook el 12/12/2026)
 Para decidir cuándo escribir a cada festival. Correos de acercamiento: tanda del 02/12/2025 (unos 20, PT y ES), segunda tanda el 06/01/2026 (reenvío a los portugueses sin respuesta y primeros correos a Coala, Suncébeat, Elétrico, Jardins do Marquês, OperaFest), recontacto general el 09/03/2026 y correos nuevos el 09/04/2026 (FMM Sines, Lisb-On).
-- Respuden pronto (diciembre): Waking Life (proceso el mismo día, aceptados en febrero), NOS Alive (prioridad a antiguos), Aquasella ("convocatoria en abril"), Him Dub (sin food trucks).
+- Responden pronto (diciembre): Waking Life (proceso el mismo día, aceptados en febrero), NOS Alive (prioridad a antiguos), Aquasella ("convocatoria en abril"), Him Dub (sin food trucks).
 - Enero–marzo, casi siempre tras un recontacto: Vinculum (06/01, "chegou na altura certa", reunión), Marés Vivas vía PEV Entertainment (~14/01), SPOT (gestora de NOS Primavera y Paredes, enero; Primavera aceptado a principios de marzo, inscripciones de Paredes el 14/05), Ebrovision (11/02), Low vía Producciones Baltimore (febrero, llegó a spam), Jardins do Marquês (~09/03, fechas incompatibles), Vida (13/03), Basilar (marzo, escribiendo a una persona concreta; rechazo el 14/04).
 - Nos escribieron ellos: Braver / MOT (Somnii y conciertos, marzo), SPOT (Serralves em Festa, abril), Elétrico (finales de abril).
 - Sin respuesta vista: Neopop, Rock in Rio, North, MOGA, FIB, Holika, Parallel, Transition, Coala, Suncébeat, OperaFest y los correos genéricos de Lisb-On y Somnii.
