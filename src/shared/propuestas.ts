@@ -108,3 +108,17 @@ export function validarFestivalNuevo(v: FestivalNuevo): string | null {
   if (v.fecha_inicio && v.fecha_fin && v.fecha_fin < v.fecha_inicio) return 'End date before start date';
   return null;
 }
+
+/**
+ * ¿La URL parece de la web oficial del festival? (el dominio contiene una palabra significativa del nombre).
+ * Sirve para avisar cuando un lote usa la web oficial como fuente y el festival aún no tiene `web_url`.
+ */
+export function pareceWebOficial(nombre: string, url: string): boolean {
+  let host: string;
+  try { host = new URL(url).hostname.toLowerCase().replace(/^www\./, ''); } catch { return false; }
+  const sinAcentos = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+  const genericas = new Set(['festival', 'fest', 'music', 'musica', 'the', 'summer', 'portugal', 'lisboa', 'porto', 'gathering', 'culture', 'de', 'da', 'do', 'del', 'la', 'el']);
+  const palabras = sinAcentos(nombre).split(/[^a-z0-9]+/).filter((p) => p.length >= 3 && !genericas.has(p));
+  const h = sinAcentos(host).replace(/[^a-z0-9.]/g, '');
+  return palabras.some((p) => h.split('.')[0].includes(p));
+}

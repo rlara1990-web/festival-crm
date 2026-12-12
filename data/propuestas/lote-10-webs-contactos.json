@@ -1,0 +1,32 @@
+{
+  "fecha": "2026-12-12",
+  "nota": "Cargado directamente en Supabase (incluye eventos que no están en el CSV). Webs y contactos de festivales portugueses.",
+  "webs": {
+    "Festival MED": "https://www.festivalmed.pt/",
+    "Moga Culture": "https://mogafestival.com/",
+    "MIL Festival": "https://www.millisboa.com/",
+    "Mercado Medieval de Óbidos": "https://mercadomedievalobidos.pt/",
+    "Out Jazz": "https://www.outjazz.pt/",
+    "Coala Festival": "https://coalafestival.pt/",
+    "Ageas Cooljazz": "https://ageascooljazz.pt/",
+    "Guimarães Jazz": "https://www.guimaraesjazz.pt/",
+    "Rock in Rio": "https://rockinriolisboa.pt/",
+    "Sumol Summer Fest": "https://sumolsummerfest.com/",
+    "Avante Festival": "https://www.festadoavante.pcp.pt/"
+  },
+  "contactos": {
+    "Festival Iminente": "geral@iminente.org (genérico)",
+    "Guimarães Jazz": "geral@ccvf.pt (Centro Cultural Vila Flor, genérico)",
+    "Boom Festival": "info@boomfestival.org (genérico)"
+  },
+  "convocatoria": { "ZNA Gathering": "https://znagathering.com/more-info/contacts/ (Restaurants and Shops Form)" },
+  "sin_web": {
+    "North Music Festival": "northmusicfestival.com caducó (ahora un hotel de Cape Cod); no se encontró dominio nuevo",
+    "O Sol da Caparica": "osoldacaparica.pt es ahora un casino; sin web oficial encontrada",
+    "Sudoeste": "meosudoeste.pt no carga desde aquí y el buscador no lo confirma; promotora Música no Coração",
+    "DHB Portugal": "solo páginas de venta de entradas (Shotgun, Xceed); promotora As We Are Events",
+    "Festival da Comida Continente": "sin web propia; se anuncia en los canales de Continente",
+    "Sacred Soul": "no aparece ningún festival con ese nombre en Portugal (tampoco en el lote 4)"
+  },
+  "sin_contacto": ["Festival MED", "Sintra Festival (el correo de la web parece de plantilla)", "MIL Festival", "DHB Portugal", "Sacred Soul", "Yard Festival (solo formulario)", "O Sol da Caparica", "Afronation (formulario de vendedores ya guardado)", "Festival F", "Web Summit (partner hub)", "Festival da Comida Continente"]
+}

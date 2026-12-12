@@ -8,7 +8,7 @@
 import { readFileSync } from 'node:fs';
 import { importar, uuidDe } from '../src/import/importar.ts';
 import { CONFIG_INICIAL } from '../src/scoring/default-config.ts';
-import { validarPropuesta } from '../src/shared/propuestas.ts';
+import { pareceWebOficial, validarPropuesta } from '../src/shared/propuestas.ts';
 import { lit } from '../src/import/sql.ts';
 
 interface Entrada { festival: string; tabla: string; campo: string; valor: unknown; fuente_url: string; motivo: string }
@@ -37,6 +37,13 @@ for (const e of entradas) {
     `select 'dato', ${lit(e.tabla)}, ${lit(registro)}, ${lit(e.campo)}, ${valor}, ${actual}, ${lit(e.motivo)}, ${lit(e.fuente_url)}\n` +
     `where not exists (select 1 from propuestas where estado = 'pendiente' and registro_id = ${lit(registro)} and campo = ${lit(e.campo)} and valor_propuesto = ${valor});`,
   );
+}
+// Aviso: la fuente es la web oficial pero el festival no tiene web y el lote no la propone
+for (const nombre of new Set(entradas.map((e) => e.festival))) {
+  const f = festivales.find((x) => x.nombre === nombre);
+  if (!f || f.web_url || entradas.some((e) => e.festival === nombre && e.campo === 'web_url')) continue;
+  const oficial = entradas.find((e) => e.festival === nombre && pareceWebOficial(nombre, e.fuente_url));
+  if (oficial) console.error(`Aviso: ${nombre} no tiene web y ${oficial.fuente_url} parece la oficial: proponer festivales.web_url`);
 }
 if (errores.length) {
   console.error(errores.join('\n'));

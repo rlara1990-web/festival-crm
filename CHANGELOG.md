@@ -1,5 +1,15 @@
 # Registro de cambios
 
+## 2026-12-12 (webs y contactos de Portugal)
+
+### Datos
+- 16 propuestas (`data/propuestas/lote-10-webs-contactos.json`, cargadas en Supabase): web oficial de 11 festivales portugueses (Festival MED, MOGA, MIL, Mercado Medieval de Óbidos, Out Jazz, Coala, Ageas Cooljazz, Guimarães Jazz, Rock in Rio, Sumol Summer Fest, Avante), 3 contactos genéricos (Iminente, Guimarães Jazz, Boom) y el formulario de restaurantes de ZNA Gathering como convocatoria.
+- Sin web encontrada: North (dominio caducado), O Sol da Caparica (dominio ahora de un casino), Sudoeste, DHB, Festival da Comida Continente y Sacred Soul (no parece existir).
+
+### Cambiado
+- Recopilación mensual (`docs/recopilacion-datos.md`): primero web y contacto de todos los portugueses que no los tengan, sin tope ni puntuación mínima; comprobación de que las webs guardadas siguen siendo del festival; regla de proponer la web oficial cuando se usa como fuente, con consulta de control.
+- `scripts/generar-propuestas.ts` avisa cuando un lote usa la web oficial como fuente y el festival no tiene web (`pareceWebOficial` en `src/shared/propuestas.ts`, con pruebas).
+
 ## 2026-12-12 (señales de inicio de temporada)
 
 ### Añadido

@@ -156,6 +156,7 @@ Lecciones: diciembre es temprano para la mayoría pero no para todos (el momento
 - Señales de inicio de temporada (12/12/2026, misma tarea): para los festivales a los que se escribe por correo, Claude vigila 2–3 páginas de cada uno (`paginas_vigiladas`, respetando robots.txt) y guarda en `senales` lo nuevo: fechas 2027, entradas, cartel, información para vendedores; también las newsletters que lleguen a Outlook. "This week" muestra "Season start" cuando es buen momento para escribir (señal de menos de 21 días o `mes_contacto`) y lo marca vencido si pasa el momento sin escribir. Motivo: en 2026 escribimos demasiado pronto a la mayoría.
 
 ## Recopilación mensual de datos (07/12/2026)
+- Desde el 12/12/2026 (petición de Rodrigo: la web y un contacto no pueden faltar): cada ejecución empieza por todos los portugueses sin web o sin contacto, sin tope; comprueba que las webs guardadas siguen siendo del festival (dominios caducados: North, O Sol da Caparica); y siempre que la fuente sea la web oficial de un festival sin web, se propone también como `web_url`. Lote 10 (12/12/2026): 11 webs, 3 contactos y el formulario de restaurantes de ZNA.
 - Tarea programada el día 3 de cada mes a partir del 03/01/2027 (procedimiento en `docs/recopilacion-datos.md`): hasta 10 festivales con puntuación ≥ 55 y campos vacíos (web, ciudad, géneros, público, acampada, fechas, duración, aforo), sin propuestas en los últimos 60 días; deja propuestas con fuente directamente en Supabase. 52 festivales cumplían la condición al crearla.
 
 ## Etapas
