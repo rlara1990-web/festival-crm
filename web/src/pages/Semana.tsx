@@ -13,7 +13,7 @@ const GRUPOS: { u: Urgencia; titulo: string; vacio?: string }[] = [
 ];
 const ICONO: Record<TipoTarea, string> = {
   plazo: 'Deadline', apertura: 'Applications', recontacto: 'Follow-up', respuesta: 'Reply', accion: 'Next action',
-  experiencia: 'Experience', postulacion: 'Application', espera: 'Waiting',
+  experiencia: 'Experience', postulacion: 'Application', espera: 'Waiting', temporada: 'Season start',
 };
 
 interface Datos { tareas: Tarea[]; review: number; pedidos: number }
@@ -24,11 +24,11 @@ export function Semana({ api }: { api: Api }) {
 
   useEffect(() => {
     (async () => {
-      const [festivales, ediciones, postulaciones, propuestas, pedidos] = await Promise.all([
-        api.festivales(), api.ediciones(), api.postulaciones(), api.propuestas('pendiente'), api.solicitudesPendientes(),
+      const [festivales, ediciones, postulaciones, propuestas, pedidos, senales] = await Promise.all([
+        api.festivales(), api.ediciones(), api.postulaciones(), api.propuestas('pendiente'), api.solicitudesPendientes(), api.senales(),
       ]);
       const respuestas = propuestas.filter((p) => p.tipo === 'cambio_estado' && p.registro_id).map((p) => p.registro_id!);
-      const tareas = tareasSemana({ hoy: hoy(), festivales, ediciones, postulaciones, respuestas });
+      const tareas = tareasSemana({ hoy: hoy(), festivales, ediciones, postulaciones, respuestas, senales });
       setD({ tareas, review: propuestas.length, pedidos: pedidos.length });
     })().catch((e: Error) => setError(e.message));
   }, [api]);
@@ -65,7 +65,7 @@ export function Semana({ api }: { api: Api }) {
           </section>
         );
       })}
-      <p className="tenue">Deadlines appear here 14 days ahead. Claude also mentions them in its scheduled checks.</p>
+      <p className="tenue">Deadlines appear here 14 days ahead. "Season start" means Claude saw new dates, tickets, line-up or vendor info on their website (or it is the month they usually answer): a good moment to write. Claude also mentions these in its scheduled checks.</p>
     </section>
   );
 }

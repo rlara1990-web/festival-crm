@@ -10,7 +10,7 @@ const ahora = '2026-11-24T12:00:00.000Z';
 const nulos = (o: object, campos: string[]) => ({ ...Object.fromEntries(campos.map((c) => [c, null])), ...o });
 
 const datos = {
-  festivales: r.festivales.map((f) => ({ newsletter_suscrito: false, ...nulos(f, ['ciudad', 'instagram_url', 'newsletter_url']) })),
+  festivales: r.festivales.map((f) => ({ newsletter_suscrito: false, ...nulos(f, ['ciudad', 'instagram_url', 'newsletter_url', 'mes_contacto']) })),
   ediciones: r.ediciones.map((e) => ({
     ...nulos(e, ['conv_apertura', 'conv_cierre', 'conv_metodo', 'conv_url', 'exclusividad', 'coste_tipo', 'coste_notas',
       'prioridad_antiguos', 'acepta_food_trucks', 'conv_notas', 'conv_fuente_url', 'conv_revisado_en', 'proxima_accion',
@@ -45,5 +45,10 @@ nuevos.slice(0, 2).forEach(({ fuente_url, ...v }, i) => datos.propuestas.push({
   id: `00000000-0000-4000-8000-00000000010${i}`, tipo: 'festival_nuevo', tabla: null, registro_id: null, campo: null, valor_propuesto: v,
   valor_actual: null, motivo: v.por_que, fuente_url, obtenido_en: ahora, estado: 'pendiente', resuelto_en: null,
 }));
+// Señal de inicio de temporada de ejemplo (solo demo)
+const hoyDemo = new Date().toISOString().slice(0, 10);
+const coala = r.festivales.find((f) => f.nombre.startsWith('Coala')) ?? waking;
+(datos as Record<string, unknown>).senales = [{ id: '00000000-0000-4000-8000-000000000200', festival_id: coala.id, edicion_id: null, tipo: 'fechas',
+  detalle: 'Dates announced: "4, 5 e 6 de setembro 2027"', fuente_url: 'https://example.org/demo-source', detectada_en: `${hoyDemo}T08:00:00Z`, descartada: false }];
 writeFileSync('web/src/data/demo-data.ts', `// Generado por scripts/generar-demo.ts. No editar.\nexport const DATOS = ${JSON.stringify(datos)};\n`);
 console.log(`Demo: ${datos.festivales.length} festivales`);

@@ -2,12 +2,13 @@
 // no se incluye en la web publicada. Imita el trigger de estado de las interacciones.
 import type { PuntuacionConfig } from '../../../src/scoring/score.ts';
 import type { Api } from './api.ts';
-import type { Comentario, Contacto, Documento, Edicion, Festival, Interaccion, Organizacion, Postulacion, PostulacionResumen, Propuesta, RespuestaPost, Solicitud, Vinculo } from '../types.ts';
+import type { Comentario, Contacto, Documento, Edicion, Festival, Interaccion, Organizacion, Postulacion, PostulacionResumen, Propuesta, RespuestaPost, Senal, Solicitud, Vinculo } from '../types.ts';
 import { rutaDocumento } from './documentos.ts';
 
 interface DatosDemo {
   festivales: Festival[]; ediciones: Edicion[]; contactos: Contacto[]; interacciones: Interaccion[];
   comentarios: Comentario[]; config: PuntuacionConfig; organizaciones: Organizacion[]; vinculos: Vinculo[]; propuestas: Propuesta[];
+  senales?: Senal[];
 }
 
 export async function crearApiDemo(): Promise<Api> {
@@ -52,6 +53,10 @@ export async function crearApiDemo(): Promise<Api> {
     async propuestas(estado) { return d.propuestas.filter((p) => !estado || p.estado === estado); },
     async resolverPropuesta(i, estado) { parchear(d.propuestas, i, { estado, resuelto_en: ahora() }); },
     async crearFuente(f) { fuentes.push(JSON.stringify([f.tabla, f.registro_id, f.campo, f.valor])); },
+    async senales(f) {
+      return (d.senales ?? []).filter((x) => !x.descartada && (!f || x.festival_id === f)).sort((a, b) => b.detectada_en.localeCompare(a.detectada_en));
+    },
+    async descartarSenal(i) { parchear(d.senales ?? [], i, { descartada: true }); },
     async existeFuente(f) { return fuentes.includes(JSON.stringify([f.tabla, f.registro_id, f.campo, f.valor])); },
     async solicitudes(f) { return solicitudes.filter((x) => x.festival_id === f).sort((a, b) => b.creado_en.localeCompare(a.creado_en)); },
     async crearSolicitud(fila) { solicitudes.push({ ...fila, id: id(), estado: 'pendiente', resultado: null, creado_en: ahora(), procesado_en: null }); },
@@ -93,7 +98,7 @@ export async function crearApiDemo(): Promise<Api> {
     async actualizarContacto(i, c) { parchear(d.contactos, i, c); },
     async crearFestival(fila) {
       const nuevo: Festival = { pais: null, ciudad: null, generos: [], perfil_publico: [], notas_publico: null, web_url: null, formulario_contacto_url: null,
-        instagram_url: null, newsletter_url: null, newsletter_suscrito: false, idioma_correo: null, fuera_de_alcance: false, campos_pendientes: [], notas: null, acampada: null, parecido_a: [], ...fila, id: id() };
+        instagram_url: null, newsletter_url: null, newsletter_suscrito: false, mes_contacto: null, idioma_correo: null, fuera_de_alcance: false, campos_pendientes: [], notas: null, acampada: null, parecido_a: [], ...fila, id: id() };
       d.festivales.push(nuevo); return nuevo.id;
     },
     async crearEdicion(fila) {

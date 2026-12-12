@@ -1,5 +1,18 @@
 # Registro de cambios
 
+## 2026-12-12 (señales de inicio de temporada)
+
+### Añadido
+- Migración `20261212000008_senales_temporada.sql` (aplicada en Supabase): campo `festivales.mes_contacto` (mes en que conviene escribir), tablas `paginas_vigiladas` (2–3 páginas por festival con la última foto del texto) y `senales` (fechas, entradas, cartel, vendedores o newsletter de la temporada siguiente), con RLS del equipo.
+- `src/shared/senales.ts`: limpieza del HTML y detección de señales nuevas frente a la revisión anterior (es/pt/en; ignora copyright y lo que ya estaba). `scripts/senal-pagina.ts` para la revisión de los lunes. Pruebas en `tests/senales.test.ts`.
+- "This week": tarea "Season start" (señal reciente o mes habitual → buen momento para escribir; más de 21 días o mes pasado sin escribir → vencida; señal reciente con Sin respuesta → otro intento). Pruebas en `tests/semana.test.ts`.
+- Ficha: sección "Season signals" (con "Dismiss"), campo "Best month to write" y etiqueta "Generic" en correos info@ / geral@.
+- `mes_contacto` se puede proponer (tipo mes, 1–12).
+- Procedimiento de los lunes (`docs/vigilancia-convocatorias.md`) ampliado con la vigilancia de páginas, las newsletters y los correos genéricos.
+
+### Datos
+- 11 propuestas de `mes_contacto` a partir del calendario de 2026 en Outlook (Waking Life y NOS Alive diciembre; Vinculum, NOS Primavera, Paredes de Coura y Marés Vivas enero; Ebrovision y Low febrero; Vida y Basilar marzo; Aquasella abril).
+
 ## 2026-12-12 (newsletter y fechas reales de la temporada 2026)
 
 ### Añadido

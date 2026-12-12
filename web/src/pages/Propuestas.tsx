@@ -3,7 +3,7 @@ import type { Api } from '../data/api.ts';
 import { aceptarFestivalNuevo, aceptarPropuesta, festivalDePropuesta } from '../data/propuestas.ts';
 import { CAMPOS_PROPONIBLES, type ContactoPropuesto, type FestivalNuevo } from '../../../src/shared/propuestas.ts';
 import type { Edicion, Festival, Propuesta } from '../types.ts';
-import { ESTADOS, GENEROS, METODOS_CONV, PAISES, PUBLICOS, TIPOS, aforoTexto, fechaTexto, label, siNo } from '../labels.ts';
+import { ESTADOS, GENEROS, MESES, METODOS_CONV, PAISES, PUBLICOS, TIPOS, aforoTexto, fechaTexto, label, siNo } from '../labels.ts';
 import { Enlace } from '../components/ui.tsx';
 
 export function formatearValor(campo: string, v: unknown): string {
@@ -14,6 +14,7 @@ export function formatearValor(campo: string, v: unknown): string {
     return [c.nombre, c.rol, c.email, c.telefono].filter(Boolean).join(' · ');
   }
   if (tipo === 'booleano') return siNo(v as boolean);
+  if (tipo === 'mes') return label(MESES, String(v));
   if (tipo === 'fecha') return fechaTexto(v as string);
   if (tipo === 'generos') return (v as string[]).map((g) => label(GENEROS, g)).join(', ');
   if (tipo === 'publico') return (v as string[]).map((g) => label(PUBLICOS, g)).join(', ');

@@ -1,6 +1,6 @@
 // Capa de datos. Hay dos implementaciones: Supabase (real) y demo (solo en desarrollo).
 import type { PuntuacionConfig } from '../../../src/scoring/score.ts';
-import type { Comentario, Contacto, Documento, Edicion, Festival, Interaccion, Organizacion, Postulacion, PostulacionResumen, Propuesta, RespuestaPost, Solicitud, Vinculo } from '../types.ts';
+import type { Comentario, Contacto, Documento, Edicion, Festival, Interaccion, Organizacion, Postulacion, PostulacionResumen, Propuesta, RespuestaPost, Senal, Solicitud, Vinculo } from '../types.ts';
 
 export interface Filtro { festival_id?: string; organizacion_id?: string }
 
@@ -31,6 +31,8 @@ export interface Api {
   postulaciones(): Promise<PostulacionResumen[]>;
   /** Pedidos a Claude aún sin procesar (todos los festivales) */
   solicitudesPendientes(): Promise<Solicitud[]>;
+  /** Señales de inicio de temporada no descartadas (de un festival o de todos) */
+  senales(festivalId?: string): Promise<Senal[]>;
   /** ¿Ya existe esta fuente? (para no duplicar al reintentar) */
   existeFuente(fila: { tabla: string; registro_id: string; campo: string | null; valor: string }): Promise<boolean>;
 
@@ -52,6 +54,7 @@ export interface Api {
   resolverComentario(id: string): Promise<void>;
   crearSolicitud(fila: Pick<Solicitud, 'tipo' | 'festival_id' | 'edicion_id' | 'detalle'>): Promise<void>;
   descartarSolicitud(id: string): Promise<void>;
+  descartarSenal(id: string): Promise<void>;
   subirDocumento(archivo: File, datos: { festival_id: string | null; descripcion: string | null }): Promise<void>;
   borrarDocumento(d: Documento): Promise<void>;
   crearPostulacion(fila: Pick<Postulacion, 'edicion_id' | 'festival_id' | 'formulario_url' | 'fecha_limite'>): Promise<string>;

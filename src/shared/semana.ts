@@ -6,10 +6,12 @@ export interface EdicionS {
   proxima_accion: string | null; proxima_accion_fecha: string | null; conv_apertura: string | null; conv_cierre: string | null;
   fecha_fin: string | null; experiencia: string | null;
 }
-export interface FestivalS { id: string; nombre: string; fuera_de_alcance: boolean }
+export interface FestivalS { id: string; nombre: string; fuera_de_alcance: boolean; mes_contacto?: number | null }
+/** Señal de inicio de temporada (tabla `senales`). detectada_en: fecha o fecha y hora ISO. */
+export interface SenalS { festival_id: string; detalle: string; detectada_en: string; descartada: boolean }
 export interface PostulacionS { id: string; edicion_id: string; festival_id: string; estado: string; fecha_limite: string | null; respuestas: { estado: string }[] }
 
-export type TipoTarea = 'plazo' | 'apertura' | 'recontacto' | 'respuesta' | 'accion' | 'experiencia' | 'postulacion' | 'espera';
+export type TipoTarea = 'plazo' | 'apertura' | 'recontacto' | 'respuesta' | 'accion' | 'experiencia' | 'postulacion' | 'espera' | 'temporada';
 export type Urgencia = 'vencida' | 'semana' | 'proximas' | 'curso';
 export interface Tarea { tipo: TipoTarea; festival_id: string; festival: string; fecha: string | null; texto: string; urgencia: Urgencia }
 
@@ -25,14 +27,19 @@ const cuando = (hoy: string, fecha: string) => {
   const d = diasEntre(hoy, fecha);
   return d < 0 ? `${-d} day${d === -1 ? '' : 's'} ago` : d === 0 ? 'today' : d === 1 ? 'tomorrow' : `in ${d} days`;
 };
+const MESES = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+/** Días que una señal cuenta como "buen momento"; después, "ya vamos tarde". Pasados MAX_SENAL días, se ignora. */
+export const DIAS_SENAL = 21;
+const MAX_SENAL = 120;
 const AVANZADOS = new Set(['aceptado', 'rechazado', 'descartado', 'sin_respuesta']);
 
 /**
  * Tareas para la pantalla "This week". `horizonte` = días hacia delante para plazos (por defecto 14).
  * `respuestas` = ids de ediciones con un cambio de estado propuesto por Claude pendiente de confirmar.
+ * `senales` = señales de inicio de temporada (tabla `senales`); con `mes_contacto` del festival dan las tareas "Season start".
  */
 export function tareasSemana(p: {
-  hoy: string; festivales: FestivalS[]; ediciones: EdicionS[]; postulaciones: PostulacionS[]; respuestas: string[]; horizonte?: number;
+  hoy: string; festivales: FestivalS[]; ediciones: EdicionS[]; postulaciones: PostulacionS[]; respuestas: string[]; horizonte?: number; senales?: SenalS[];
 }): Tarea[] {
   const h = p.horizonte ?? 14;
   const limite = sumar(p.hoy, h);
@@ -46,6 +53,15 @@ export function tareasSemana(p: {
   // Temporada objetivo de cada festival = la del año más alto
   const objetivo = new Map<string, EdicionS>();
   for (const e of p.ediciones) if (!objetivo.has(e.festival_id) || objetivo.get(e.festival_id)!.anio < e.anio) objetivo.set(e.festival_id, e);
+
+  // Última señal vigente de cada festival
+  const senal = new Map<string, { fecha: string; detalle: string }>();
+  for (const x of p.senales ?? []) {
+    const fecha = x.detectada_en.slice(0, 10);
+    if (x.descartada || fecha > p.hoy || diasEntre(fecha, p.hoy) > MAX_SENAL) continue;
+    if (!senal.has(x.festival_id) || senal.get(x.festival_id)!.fecha < fecha) senal.set(x.festival_id, { fecha, detalle: x.detalle });
+  }
+  const mesHoy = Number(p.hoy.slice(5, 7));
 
   for (const e of objetivo.values()) {
     const post = postPorEdicion.get(e.id);
@@ -74,6 +90,23 @@ export function tareasSemana(p: {
     // Próxima acción con fecha cercana (si no la cubre ya otra tarea)
     if (e.proxima_accion && e.proxima_accion_fecha && e.proxima_accion_fecha <= sumar(p.hoy, 7) && !n && !AVANZADOS.has(e.estado)) {
       add(e, { tipo: 'accion', fecha: e.proxima_accion_fecha, urgencia: urgencia(p.hoy, e.proxima_accion_fecha), texto: e.proxima_accion });
+    }
+    // Inicio de temporada: señal en su web o el mes en que suelen responder
+    const s = senal.get(e.festival_id);
+    const mes = fest.get(e.festival_id)?.mes_contacto;
+    if (e.estado === 'por_contactar') {
+      if (s) {
+        const d = diasEntre(s.fecha, p.hoy);
+        add(e, d <= DIAS_SENAL
+          ? { tipo: 'temporada', fecha: s.fecha, urgencia: 'semana', texto: `Season is starting · ${s.detalle} · good time to write` }
+          : { tipo: 'temporada', fecha: s.fecha, urgencia: 'vencida', texto: `Season started ${d} days ago and we haven't written yet · ${s.detalle}` });
+      } else if (mes && mesHoy === mes) {
+        add(e, { tipo: 'temporada', fecha: null, urgencia: 'semana', texto: `${MESES[mes - 1]} is the usual time to write to them` });
+      } else if (mes && mesHoy === (mes % 12) + 1) {
+        add(e, { tipo: 'temporada', fecha: null, urgencia: 'vencida', texto: `The usual time to write was ${MESES[mes - 1]}: write now` });
+      }
+    } else if (e.estado === 'sin_respuesta' && s && diasEntre(s.fecha, p.hoy) <= DIAS_SENAL) {
+      add(e, { tipo: 'temporada', fecha: s.fecha, urgencia: 'semana', texto: `New activity on their website: worth one more try · ${s.detalle}` });
     }
     // Postulación en preparación (sin plazo cercano: va a "en curso")
     if (post?.estado === 'preparando' && !(cierre && cierre <= limite)) {

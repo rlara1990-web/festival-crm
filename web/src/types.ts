@@ -20,6 +20,7 @@ export interface Festival {
   instagram_url: string | null;
   newsletter_url: string | null;
   newsletter_suscrito: boolean;
+  mes_contacto: number | null;
   idioma_correo: string | null;
   fuera_de_alcance: boolean;
   campos_pendientes: string[];
@@ -191,3 +192,16 @@ export interface RespuestaPost {
 
 /** Postulación con el estado de sus respuestas (para el resumen de la semana) */
 export interface PostulacionResumen extends Postulacion { respuestas: { estado: RespuestaPost['estado'] }[] }
+
+export type TipoSenal = 'fechas' | 'entradas' | 'cartel' | 'vendedores' | 'newsletter' | 'otro';
+/** Señal de inicio de temporada detectada por Claude en la web del festival o en su newsletter. */
+export interface Senal {
+  id: string;
+  festival_id: string;
+  edicion_id: string | null;
+  tipo: TipoSenal;
+  detalle: string;
+  fuente_url: string | null;
+  detectada_en: string;
+  descartada: boolean;
+}

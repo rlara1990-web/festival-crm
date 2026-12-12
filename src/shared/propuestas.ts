@@ -1,7 +1,7 @@
 // Qué datos puede proponer Claude y cómo se aplican al aceptarlos.
 // La experiencia nunca se propone (solo la ponen Rodrigo o Zac).
 
-export type TipoValor = 'texto' | 'url' | 'fecha' | 'entero' | 'booleano' | 'generos' | 'publico' | 'tipo' | 'metodo';
+export type TipoValor = 'texto' | 'url' | 'fecha' | 'entero' | 'booleano' | 'mes' | 'generos' | 'publico' | 'tipo' | 'metodo';
 
 export const CAMPOS_PROPONIBLES: Record<string, { tipo: TipoValor; etiqueta: string }> = {
   'festivales.ciudad': { tipo: 'texto', etiqueta: 'City' },
@@ -14,6 +14,7 @@ export const CAMPOS_PROPONIBLES: Record<string, { tipo: TipoValor; etiqueta: str
   'festivales.instagram_url': { tipo: 'url', etiqueta: 'Instagram' },
   'festivales.formulario_contacto_url': { tipo: 'url', etiqueta: 'Contact form' },
   'festivales.newsletter_url': { tipo: 'url', etiqueta: 'Newsletter' },
+  'festivales.mes_contacto': { tipo: 'mes', etiqueta: 'Best month to write' },
   'ediciones.fecha_inicio': { tipo: 'fecha', etiqueta: 'Start date' },
   'ediciones.fecha_fin': { tipo: 'fecha', etiqueta: 'End date' },
   'ediciones.fechas_texto': { tipo: 'texto', etiqueta: 'Dates (text)' },
@@ -54,6 +55,7 @@ export function validarPropuesta(tabla: string, campo: string, valor: unknown): 
     case 'fecha': return typeof valor === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(valor) ? null : 'Expected a date YYYY-MM-DD';
     case 'entero': return Number.isInteger(valor) && (valor as number) > 0 ? null : 'Expected a positive whole number';
     case 'booleano': return typeof valor === 'boolean' ? null : 'Expected true or false';
+    case 'mes': return Number.isInteger(valor) && (valor as number) >= 1 && (valor as number) <= 12 ? null : 'Expected a month number 1–12';
     case 'generos': return Array.isArray(valor) && valor.length > 0 && valor.every((g) => GENEROS.includes(g)) ? null : 'Unknown genre';
     case 'publico': return Array.isArray(valor) && valor.length > 0 && valor.every((g) => PUBLICOS.includes(g)) ? null : 'Unknown audience';
     case 'tipo': return typeof valor === 'string' && TIPOS.includes(valor) ? null : 'Unknown event type';

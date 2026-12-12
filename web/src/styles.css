@@ -267,4 +267,9 @@ a.cifra:hover { text-decoration: none; border-color: var(--verde); }
 .tarea-respuesta, .tarea-apertura { background: var(--azul-claro); color: var(--azul); }
 .tarea-experiencia, .tarea-postulacion { background: var(--verde-claro); color: var(--verde); }
 .tarea-accion, .tarea-espera { background: var(--gris-claro); color: var(--tenue); }
+.tarea-temporada { background: var(--azul-claro); color: var(--azul); }
+.senales { list-style: none; margin: 0; padding: 0; }
+.senales li { padding: 6px 0; border-top: 1px solid var(--gris-claro); }
+.senales li:first-child { border-top: 0; }
+.btn-chico { padding: 1px 8px; font-size: 0.85em; }
 .exportar { margin-left: 12px; }

@@ -1,7 +1,7 @@
 import { createClient } from '@supabase/supabase-js';
 import type { PuntuacionConfig } from '../../../src/scoring/score.ts';
 import type { Api, Filtro } from './api.ts';
-import type { Comentario, Contacto, Documento, Edicion, Festival, Interaccion, Organizacion, Postulacion, PostulacionResumen, Propuesta, RespuestaPost, Solicitud, Vinculo } from '../types.ts';
+import type { Comentario, Contacto, Documento, Edicion, Festival, Interaccion, Organizacion, Postulacion, PostulacionResumen, Propuesta, RespuestaPost, Senal, Solicitud, Vinculo } from '../types.ts';
 import { rutaDocumento } from './documentos.ts';
 
 // Clave publicable: pensada para el navegador. La seguridad la dan las políticas RLS
@@ -147,6 +147,14 @@ export function crearApiSupabase(): Api {
       const { error } = await db.storage.from('documentos').remove([d.ruta_storage]);
       if (error) throw new Error(error.message);
       comprobar(await db.from('documentos').delete().eq('id', d.id));
+    },
+    async senales(festivalId) {
+      let q = db.from('senales').select('*').eq('descartada', false).order('detectada_en', { ascending: false });
+      if (festivalId) q = q.eq('festival_id', festivalId);
+      return comprobar(await q) as Senal[];
+    },
+    async descartarSenal(id) {
+      comprobar(await db.from('senales').update({ descartada: true }).eq('id', id));
     },
     async existeFuente(f) {
       let q = db.from('fuentes_dato').select('id', { count: 'exact', head: true })

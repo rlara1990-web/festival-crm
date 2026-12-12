@@ -69,6 +69,11 @@ export const TIPOS_INTERACCION: Record<string, string> = {
 
 export const ORIGENES: Record<string, string> = { manual: 'Team', claude: 'Claude', import_csv: '2026 list' };
 
+export const MESES: Record<string, string> = Object.fromEntries(
+  ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'].map((m, i) => [String(i + 1), m]));
+export const TIPOS_SENAL: Record<string, string> = {
+  fechas: 'Dates', entradas: 'Tickets', cartel: 'Line-up', vendedores: 'Vendors', newsletter: 'Newsletter', otro: 'Other',
+};
 export const METODOS_CONV: Record<string, string> = { email: 'Email', formulario: 'Web form', web: 'Website', redes: 'Social media' };
 
 export const COSTES: Record<string, string> = {

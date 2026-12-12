@@ -45,3 +45,37 @@ describe('tareasSemana', () => {
     expect(t[0]).toMatchObject({ tipo: 'postulacion', urgencia: 'curso' });
   });
 });
+
+describe('inicio de temporada', () => {
+  const senal = (detectada_en: string, descartada = false) => ({ festival_id: 'f', detalle: 'Dates announced: "16 – 19 July 2027"', detectada_en, descartada });
+  const t = (x: { estado?: string; senales?: ReturnType<typeof senal>[]; mes?: number | null; hoy?: string }) => tareasSemana({
+    hoy: x.hoy ?? hoy, festivales: [{ ...fest[0], mes_contacto: x.mes ?? null }], ediciones: [ed({ estado: x.estado ?? 'por_contactar' })],
+    postulaciones: [], respuestas: [], senales: x.senales,
+  }).filter((y) => y.tipo === 'temporada');
+
+  it('señal reciente: buen momento para escribir', () => {
+    expect(t({ senales: [senal('2027-01-10T09:00:00Z')] })[0]).toMatchObject({ urgencia: 'semana', fecha: '2027-01-10',
+      texto: 'Season is starting · Dates announced: "16 – 19 July 2027" · good time to write' });
+  });
+
+  it('señal de hace más de 21 días sin escribir: vencida', () => {
+    expect(t({ senales: [senal('2026-12-20')] })[0]).toMatchObject({ urgencia: 'vencida', texto: expect.stringMatching(/^Season started 31 days ago/) });
+  });
+
+  it('señales descartadas, muy antiguas o de festivales ya contactados no cuentan', () => {
+    expect(t({ senales: [senal('2027-01-10', true)] })).toEqual([]);
+    expect(t({ senales: [senal('2026-08-01')] })).toEqual([]);
+    expect(t({ estado: 'esperando_respuesta', senales: [senal('2027-01-10')] })).toEqual([]);
+  });
+
+  it('sin respuesta y actividad nueva: otro intento', () => {
+    expect(t({ estado: 'sin_respuesta', senales: [senal('2027-01-15')] })[0].texto).toMatch(/^New activity on their website/);
+    expect(t({ estado: 'sin_respuesta', mes: 1 })).toEqual([]);
+  });
+
+  it('mes habitual de contacto', () => {
+    expect(t({ mes: 1 })[0]).toMatchObject({ urgencia: 'semana', texto: 'January is the usual time to write to them' });
+    expect(t({ mes: 12 })[0]).toMatchObject({ urgencia: 'vencida', texto: 'The usual time to write was December: write now' });
+    expect(t({ mes: 3 })).toEqual([]);
+  });
+});

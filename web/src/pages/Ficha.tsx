@@ -3,7 +3,7 @@ import type { Api } from '../data/api.ts';
 import { recalcularFestival } from '../data/recalcular.ts';
 import type { Comentario, Contacto, Edicion, Estado, Experiencia, Festival, Interaccion, Organizacion, Vinculo } from '../types.ts';
 import {
-  COSTES, ESTADOS, ESTADO_AYUDA, EXPERIENCIAS, FACTORES, GENEROS, IDIOMAS, METODOS_CONV, PAISES,
+  COSTES, ESTADOS, ESTADO_AYUDA, EXPERIENCIAS, FACTORES, GENEROS, IDIOMAS, MESES, METODOS_CONV, PAISES,
   PENDIENTES, PUBLICOS, ROLES_ORG, TIPOS, TIPOS_ORG, aforoTexto, fechaTexto, label, siNo,
 } from '../labels.ts';
 import { Puntuacion } from './Lista.tsx';
@@ -16,6 +16,7 @@ import { ComentariosCtx, Nota, type CtxComentarios } from '../components/Notas.t
 import { SeccionPedirClaude } from '../components/PedirClaude.tsx';
 import { SeccionDocumentos } from '../components/Documentos.tsx';
 import { SeccionPostulacion } from '../components/Postulacion.tsx';
+import { SeccionSenales } from '../components/Senales.tsx';
 
 interface Datos {
   f: Festival;
@@ -117,6 +118,7 @@ export function Ficha({ api, id }: { api: Api; id: string }) {
         </div>
         <aside>
           <SeccionPedirClaude api={api} festivalId={d.f.id} edicionId={objetivo?.id ?? null} />
+          <SeccionSenales api={api} festivalId={d.f.id} />
           {objetivo && <SeccionPuntuacion e={objetivo} />}
           <SeccionPasadas pasadas={pasadas} guardar={guardar} api={api} coms={coms} />
           <SeccionDocumentos api={api} festivalId={d.f.id} />
@@ -262,7 +264,7 @@ function SeccionFestival({ f, todos, guardar, api, coms }: { f: Festival; todos:
       generos: b.generos, perfil_publico: b.perfil_publico, notas_publico: vacio(b.notas_publico ?? ''),
       web_url: vacio(b.web_url ?? ''), formulario_contacto_url: vacio(b.formulario_contacto_url ?? ''),
       instagram_url: vacio(b.instagram_url ?? ''), newsletter_url: vacio(b.newsletter_url ?? ''),
-      newsletter_suscrito: b.newsletter_suscrito, idioma_correo: b.idioma_correo || null,
+      newsletter_suscrito: b.newsletter_suscrito, mes_contacto: b.mes_contacto, idioma_correo: b.idioma_correo || null,
       fuera_de_alcance: b.fuera_de_alcance, notas: vacio(b.notas ?? ''), acampada: b.acampada, parecido_a: b.parecido_a,
     }));
     setEditando(false);
@@ -288,6 +290,7 @@ function SeccionFestival({ f, todos, guardar, api, coms }: { f: Festival; todos:
               ? <>{f.newsletter_suscrito ? 'Subscribed' : <a href={f.newsletter_url} target="_blank" rel="noreferrer">Subscribe with info@mocheverde.com</a>}{f.newsletter_suscrito && <> · <Enlace url={f.newsletter_url} /></>}</>
               : '—'}
           </Dato>
+          <Dato t="Best month to write" c={['festivales', f.id, 'mes_contacto']}>{label(MESES, f.mes_contacto == null ? null : String(f.mes_contacto))}</Dato>
           <Dato t="Email language" c={['festivales', f.id, 'idioma_correo']}>{label(IDIOMAS, f.idioma_correo)}</Dato>
           <Dato t="In scope" c={['festivales', f.id, 'fuera_de_alcance']}>{f.fuera_de_alcance ? 'No (outside Portugal/Spain)' : 'Yes'}</Dato>
           <Dato t="Notes" c={['festivales', f.id, 'notas']}><span className="multilinea">{f.notas ?? '—'}</span></Dato>
@@ -300,6 +303,7 @@ function SeccionFestival({ f, todos, guardar, api, coms }: { f: Festival; todos:
           <label>Event type<Opciones valor={b.tipo} cambiar={(v) => set('tipo', v || 'musica')} opciones={TIPOS} /></label>
           <label>Camping<Opciones valor={deTri(b.acampada)} cambiar={(v) => set('acampada', triEstado(v))} opciones={TRI} vacioTexto="Unknown" /></label>
           <label>Email language<Opciones valor={b.idioma_correo ?? ''} cambiar={(v) => set('idioma_correo', v || null)} opciones={IDIOMAS} /></label>
+          <label>Best month to write<Opciones valor={b.mes_contacto == null ? '' : String(b.mes_contacto)} cambiar={(v) => set('mes_contacto', v ? Number(v) : null)} opciones={MESES} vacioTexto="Unknown" /></label>
           <label>Website<input value={b.web_url ?? ''} onChange={(x) => set('web_url', x.target.value)} /></label>
           <label>Contact form<input value={b.formulario_contacto_url ?? ''} onChange={(x) => set('formulario_contacto_url', x.target.value)} /></label>
           <label>Instagram<input value={b.instagram_url ?? ''} onChange={(x) => set('instagram_url', x.target.value)} /></label>

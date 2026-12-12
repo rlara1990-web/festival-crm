@@ -31,10 +31,35 @@ order by e.puntuacion desc nulls last;
 - Convocatoria **abierta** y sin postulación → además dejar un comentario de Claude en el campo `estado` de la temporada: "Applications are open (deadline …): start the application." Aparecerá en la ficha; la pantalla This week lo mostrará cuando se acepte la fecha.
 - No crear postulaciones ni pedir nada a Outlook en esta tarea.
 
+## Señales de inicio de temporada (desde el 12/12/2026)
+Para los festivales a los que se escribe por correo (sin convocatoria publicada): saber cuándo empiezan a mover la temporada siguiente, para no escribir demasiado pronto (lo que pasó en 2026). Se hace en la misma revisión, después de las convocatorias.
+
+**Qué festivales.** Temporada objetivo en `por_contactar` o `sin_respuesta`, dentro de alcance, con puntuación ≥ 55 o experiencia positiva / muy positiva en alguna temporada anterior (sin Somnii ni Vilar de Mouros).
+
+**Qué páginas.** La primera vez, elegir 2 o 3 páginas por festival y guardarlas en `paginas_vigiladas` (`tipo`: `inicio`, `info` —fechas, lugar, FAQ—, `entradas`, `vendedores`). Preferir páginas de texto (info, FAQ, entradas) a una portada con solo imágenes. Antes de añadir una página, leer el `robots.txt` del dominio; si la prohíbe, no se vigila (dejar `error = 'robots.txt'`). Una petición por página y semana, con identificación genérica (sin datos de Moche Verde).
+
+**Cómo comparar.** Para cada página:
+1. Descargar con `curl -sL -A 'Mozilla/5.0 (compatible; festival-calendar-check)'` a un directorio nuevo (si el texto sale casi vacío, `"vacia": true`, la web carga con JavaScript: guardar el HTML renderizado con Playwright).
+2. Escribir el `texto` guardado de la revisión anterior en un archivo (si es nulo, usar `-`) y ejecutar
+   `node scripts/senal-pagina.ts pagina.html anterior.txt 2027 <tipo> actual.txt`.
+   Devuelve el hash, si cambió y las señales (fechas 2027, entradas a la venta, cartel, información para vendedores; en la primera revisión solo cuenta lo que menciona 2027).
+3. Actualizar la página: `texto` = contenido de `actual.txt`, `hash`, `revisado_en = now()`, `cambiado_en = now()` si cambió, `error = null` (o el error si falló: 404, bloqueo, tiempo de espera).
+4. Por cada señal, leer la frase en su contexto: si es ruido (fechas de otro evento, un menú, el año del copyright), no se guarda. Si vale, insertar en `senales` (`festival_id`, `edicion_id` de la temporada objetivo, `tipo`, `detalle` en inglés tal como lo da el script o mejorado, `fuente_url`). No repetir una señal del mismo tipo para el mismo festival si hay otra no descartada de los últimos 60 días.
+5. Si la señal trae un dato (fechas 2027, aforo), además dejar la propuesta correspondiente (`ediciones.fecha_inicio`, `fecha_fin`…), como siempre.
+
+**Newsletters.** En las revisiones de Outlook, un correo de la newsletter de un festival (remitente con el dominio de su web) que anuncie fechas, entradas o cartel de 2027 también es una señal (`tipo = 'newsletter'`, `fuente_url` = enlace del correo si lo hay, si no el `newsletter_url` del festival). Si un festival no tiene `newsletter_url` y su web tiene formulario de suscripción, proponerlo (`festivales.newsletter_url`); nunca suscribirse.
+
+**Mes de contacto.** `festivales.mes_contacto` (1–12) es el mes en que conviene escribir según la temporada anterior. Lo propone Claude con fuente (el correo de respuesta en Outlook) y lo aceptan Rodrigo o Zac.
+
+**Qué muestra la web.** En "This week", tarea "Season start": señal de los últimos 21 días y temporada en Por contactar → buen momento para escribir; más de 21 días sin escribir → vencida; mes de contacto actual → buen momento; mes siguiente sin escribir → vencida; señal reciente y temporada en Sin respuesta → otro intento. Las señales se ven y se descartan en la ficha ("Season signals").
+
+**Correos genéricos.** Al preparar un correo para un festival que solo tiene info@ / geral@ (la web los marca como "Generic"), buscar antes una persona concreta o la gestora de comida: en 2026 los genéricos casi nunca contestaron.
+
 ## Informe
 En español, breve, ordenado por urgencia:
 1. **Abiertas ahora** (con fecha límite y enlace) — al principio, para que llegue en la notificación.
 2. **Anunciadas** (abren pronto, con fecha).
-3. Cambios menores (enlaces nuevos, método).
-4. Festivales sin información (solo el número; la lista completa solo si alguno de puntuación ≥ 65 sigue sin web de vendedores).
+3. **Buen momento para escribir**: festivales con señales nuevas esta semana (qué se vio y dónde).
+4. Cambios menores (enlaces nuevos, método) y páginas vigiladas que fallaron.
+5. Festivales sin información (solo el número; la lista completa solo si alguno de puntuación ≥ 65 sigue sin web de vendedores).
 Si no hay novedades: una línea.
