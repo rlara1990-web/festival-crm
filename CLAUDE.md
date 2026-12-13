@@ -180,6 +180,8 @@ Lecciones: diciembre es temprano para la mayoría pero no para todos (el momento
 ## Pendiente de decidir
 - Activar el agente al momento (29/11/2026, idea de Rodrigo, aplazada): que un pedido nuevo en el CRM ("Ask Claude", "Start application") despierte a Claude sin esperar a la revisión de las 9:39 / 14:39 / 17:39. Opciones: webhook de Supabase que dispare la tarea programada (no está claro que claude.ai lo permita de forma segura) o un agente propio con la API de Anthropic (pago por uso aparte, acceso a Outlook por otra vía, un par de días de trabajo). Decidir tras unas semanas de uso real; mientras tanto, "Run now" en la tarea programada para lo urgente.
 
+- Newsletters como señal en la revisión de Outlook (12/12/2026, aplazado por Rodrigo): que `docs/revision-outlook.md` registre en `senales` (tipo `newsletter`) las newsletters de festivales que anuncien fechas, entradas o cartel de la temporada siguiente. Hoy solo lo dice el procedimiento de los lunes, que no lee Outlook.
+
 ## Preferencias de trabajo
 - Antes de cambiar la estructura de datos, explicar el cambio y su motivo.
 - Avanzar por pasos y confirmar con Rodrigo antes de cada paso relevante.
