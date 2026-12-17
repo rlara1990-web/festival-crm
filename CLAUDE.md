@@ -23,7 +23,7 @@ Idiomas:
 - Alcance: Portugal y España. **España en pausa desde el 09/12/2026** (decisión de Rodrigo): las tareas automáticas (vigilancia de convocatorias, recopilación de datos y festivales nuevos) solo trabajan con Portugal hasta nuevo aviso; los festivales españoles siguen en el CRM. La revisión de Outlook sigue registrando correos y respuestas de cualquier festival. Festivales de música y también otros eventos (p. ej. Web Summit). Fuera de PT/ES se marca `fuera_de_alcance` (desmarcable).
 - Nada se envía sin confirmación explícita. Claude prepara borradores en Outlook; Rodrigo o Zac los revisan y envían.
 - Ventas y márgenes viven en el ERP, no en el CRM. El CRM solo guarda la experiencia (clasificación) y comentarios.
-- La clasificación de experiencia la ponen solo Rodrigo o Zac. Claude nunca la propone ni la modifica.
+- La clasificación de experiencia y el ajuste manual de la puntuación los ponen solo Rodrigo o Zac. Claude nunca los propone ni los modifica.
 - Claude no escribe directamente datos de festivales: deja propuestas con fuente y fecha, que se aprueban en el CRM. Lo que no encuentra queda en blanco.
 - Scraping y búsquedas: respetar robots.txt, frecuencia baja, guardar URL y fecha de cada dato.
 - Datos de contacto: guardar la fecha del primer contacto y permitir marcar baja en cualquier momento.
@@ -58,7 +58,7 @@ Descartado: decisión nuestra, en cualquier momento.
 Rechazado = lo deciden ellos. Descartado = lo decidimos nosotros. Sin respuesta = nos ignoraron.
 
 ## Modelo de datos
-Fuente de verdad: `supabase/migrations/` (cinco migraciones del 24/11/2026, una del 28/11/2026 y dos del 12/12/2026, aplicadas en Supabase).
+Fuente de verdad: `supabase/migrations/` (cinco migraciones del 24/11/2026, una del 28/11/2026, dos del 12/12/2026 y una del 17/12/2026, aplicadas en Supabase).
 Acceso: registro de usuarios desactivado en Supabase; un único usuario compartido, info@mocheverde.com. Las políticas RLS solo dejan pasar a los emails de `es_equipo()` (para añadir a alguien, nueva migración que actualice esa lista). Lo marcado **(v2)** está implementado en la base y en la interfaz (comentarios, Ask Claude y documentos desde el 27/11/2026).
 Datos cargados en Supabase el 24/11/2026 (`supabase/seed.sql`): 72 festivales, 143 ediciones, 31 contactos, 45 interacciones, 2 comentarios, 72 fuentes. La carga se niega a ejecutarse si ya hay festivales.
 
@@ -79,6 +79,7 @@ Datos cargados en Supabase el 24/11/2026 (`supabase/seed.sql`): 72 festivales, 1
 
 ## Puntuación de ajuste (implementada)
 Media ponderada 0–100. Un factor sin dato cuenta como neutro (50, `valor_faltante` en `puntuacion_config`): ni suma ni resta. Se guarda la cobertura (% del peso con datos reales) como indicador de confianza. Sin experiencia, género, público ni aforo no se puntúa. Solo se puntúa la edición objetivo (2027), con la experiencia más reciente.
+Ajuste manual (17/12/2026): `festivales.ajuste_puntuacion` (−30 a +30) con nota obligatoria en `ajuste_motivo`, para lo que los factores no recogen (p. ej. O Sol da Caparica, cartel mainstream nacional en la playa, parecido a Somnii). Se suma a lo calculado y el resultado queda en 0–100; `ediciones.puntuacion` es la final (la que usan la lista, los filtros, "This week" y los umbrales de las tareas) y `puntuacion_sin_ajuste` la calculada. Va en el festival y sigue valiendo en ediciones siguientes. Se pone en la ficha (sección Fit score); la lista lo marca con ✎.
 Motivo del neutro (24/11/2026): repartiendo el peso, festivales con pocos datos (p. ej. Him Dub, solo aforo y duración) quedaban por encima de Waking Life.
 
 | Factor | Peso | Valores |

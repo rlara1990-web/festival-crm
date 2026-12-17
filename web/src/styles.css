@@ -129,6 +129,8 @@ main { padding: 20px; max-width: 1400px; margin: 0 auto; }
 .punt-alta { color: var(--verde); }
 .punt-media { color: var(--ambar); }
 .punt-baja { color: var(--rojo); }
+.punt-ajuste { font-size: 0.6em; margin-left: 2px; vertical-align: super; color: var(--tenue); }
+.ajuste-nota { background: #fff8e6; border-left: 3px solid var(--ambar); padding: 6px 10px; margin: 8px 0; }
 
 /* Comentarios (estilo Google Docs) */
 .comentario {

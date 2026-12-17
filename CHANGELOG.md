@@ -1,5 +1,12 @@
 # Registro de cambios
 
+## 2026-12-17 (ajuste manual de la puntuación)
+
+### Añadido
+- Ajuste manual de la puntuación por festival (−30 a +30) con nota obligatoria, solo para Rodrigo o Zac. Migración `20261217000009_ajuste_puntuacion.sql` (aplicada en Supabase): `festivales.ajuste_puntuacion`, `festivales.ajuste_motivo` y `ediciones.puntuacion_sin_ajuste`.
+- `calcularPuntuacion` acepta el ajuste y devuelve también la puntuación base (`aplicarAjuste`, con pruebas). `ediciones.puntuacion` guarda la final.
+- Ficha: la sección Fit score se puede editar para poner el ajuste y su nota, y muestra "calculated X → Y". Lista: marca ✎ y la nota en el tooltip.
+
 ## 2026-12-17 (público a partir del cartel)
 
 ### Cambiado

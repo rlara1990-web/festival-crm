@@ -7,6 +7,7 @@ import {
   PENDIENTES, PUBLICOS, ROLES_ORG, TIPOS, TIPOS_ORG, aforoTexto, fechaTexto, label, siNo,
 } from '../labels.ts';
 import { Puntuacion } from './Lista.tsx';
+import { AJUSTE_MAXIMO } from '../../../src/scoring/score.ts';
 import {
   Comentarios, Dato, Enlace, Multiples, Opciones, Seccion, TRI, deTri, num, triEstado, vacio, type Coms, type Guardar,
 } from '../components/ui.tsx';
@@ -119,7 +120,7 @@ export function Ficha({ api, id }: { api: Api; id: string }) {
         <aside>
           <SeccionPedirClaude api={api} festivalId={d.f.id} edicionId={objetivo?.id ?? null} />
           <SeccionSenales api={api} festivalId={d.f.id} />
-          {objetivo && <SeccionPuntuacion e={objetivo} />}
+          {objetivo && <SeccionPuntuacion e={objetivo} f={d.f} guardar={guardar} api={api} />}
           <SeccionPasadas pasadas={pasadas} guardar={guardar} api={api} coms={coms} />
           <SeccionDocumentos api={api} festivalId={d.f.id} />
         </aside>
@@ -330,14 +331,49 @@ function SeccionFestival({ f, todos, guardar, api, coms }: { f: Festival; todos:
 // Puntuación
 // ---------------------------------------------------------------------------
 
-function SeccionPuntuacion({ e }: { e: Edicion }) {
+function SeccionPuntuacion({ e, f, guardar, api }: { e: Edicion; f: Festival; guardar: Guardar; api: Api }) {
   const detalle = e.puntuacion_detalle ?? {};
+  const [editando, setEditando] = useState(false);
+  const [ajuste, setAjuste] = useState('');
+  const [motivo, setMotivo] = useState('');
+  const [aviso, setAviso] = useState<string | null>(null);
+  useEffect(() => { setAjuste(f.ajuste_puntuacion ? String(f.ajuste_puntuacion) : ''); setMotivo(f.ajuste_motivo ?? ''); setAviso(null); }, [f, editando]);
+  const ajustada = e.puntuacion_sin_ajuste != null && e.puntuacion_sin_ajuste !== e.puntuacion;
+
+  async function enviar() {
+    const n = ajuste.trim() === '' ? 0 : Number(ajuste);
+    if (!Number.isInteger(n) || n < -AJUSTE_MAXIMO || n > AJUSTE_MAXIMO) { setAviso(`Adjustment must be a whole number between −${AJUSTE_MAXIMO} and +${AJUSTE_MAXIMO}.`); return; }
+    if (n !== 0 && !motivo.trim()) { setAviso('Add a note explaining the adjustment.'); return; }
+    await guardar(() => api.actualizarFestival(f.id, { ajuste_puntuacion: n === 0 ? null : n, ajuste_motivo: n === 0 ? null : motivo.trim() }), 'Score adjustment saved');
+    setEditando(false);
+  }
+
   return (
-    <Seccion titulo="Fit score">
-      <div className="punt-grande"><Puntuacion e={e} /></div>
+    <Seccion titulo="Fit score" editando={editando} setEditando={setEditando} guardar={enviar}>
+      <div className="punt-grande"><Puntuacion e={e} f={f} /></div>
       <p className="tenue">{e.puntuacion == null
         ? 'Not enough data: add experience, genres, audience or capacity.'
         : `${e.puntuacion_cobertura ?? 0}% of the weight is based on real data. Missing factors count as neutral (50).`}</p>
+      {!editando && f.ajuste_puntuacion ? (
+        <p className="ajuste-nota">
+          <b>Manual adjustment {f.ajuste_puntuacion > 0 ? '+' : '−'}{Math.abs(f.ajuste_puntuacion)}</b>
+          {ajustada && <> (calculated {e.puntuacion_sin_ajuste} → {e.puntuacion})</>}
+          <Nota tabla="festivales" registro={f.id} campo="ajuste_puntuacion" />
+          {f.ajuste_motivo && <><br /><span className="multilinea">{f.ajuste_motivo}</span></>}
+        </p>
+      ) : null}
+      {editando && (
+        <div className="form">
+          <label>Adjustment (−{AJUSTE_MAXIMO} to +{AJUSTE_MAXIMO})
+            <input type="number" min={-AJUSTE_MAXIMO} max={AJUSTE_MAXIMO} step={1} value={ajuste} onChange={(x) => setAjuste(x.target.value)} placeholder="0 = none" />
+          </label>
+          <label className="ancho">Why (required)
+            <textarea value={motivo} onChange={(x) => setMotivo(x.target.value)} placeholder="e.g. Mainstream national line-up on the beach, similar to RFM Somnii." />
+          </label>
+          <small className="tenue ancho">Added to the calculated score and kept for future seasons. Set by Rodrigo or Zac only.</small>
+          {aviso && <p className="error ancho">{aviso}</p>}
+        </div>
+      )}
       <table className="desglose">
         <thead><tr><th>Factor</th><th>Value</th><th>Weight</th></tr></thead>
         <tbody>

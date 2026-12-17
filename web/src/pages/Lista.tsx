@@ -148,7 +148,7 @@ export function Lista({ api }: { api: Api }) {
                 <td>{label(PAISES, f.pais)}</td>
                 <td>{f.ciudad ?? <span className="tenue">—</span>}</td>
                 <td>{e ? <span className={`estado estado-${e.estado}`}>{label(ESTADOS, e.estado)}</span> : '—'}</td>
-                <td><Puntuacion e={e} /></td>
+                <td><Puntuacion e={e} f={f} /></td>
                 <td className="generos">{f.generos.map((g) => label(GENEROS, g)).join(', ') || '—'}</td>
                 <td>{siNo(f.acampada)}</td>
                 <td>{e?.duracion_dias ?? '—'}</td>
@@ -211,12 +211,15 @@ function armarFila(f: Festival, eds: Edicion[], cs: Contacto[], orgs: Organizaci
   };
 }
 
-export function Puntuacion({ e }: { e: Edicion | undefined }) {
+export function Puntuacion({ e, f }: { e: Edicion | undefined; f?: Festival }) {
   if (!e || e.puntuacion == null) return <span className="tenue" title="Not enough data to score">—</span>;
   const nivel = e.puntuacion >= 70 ? 'alta' : e.puntuacion >= 55 ? 'media' : 'baja';
+  const ajustada = e.puntuacion_sin_ajuste != null && e.puntuacion_sin_ajuste !== e.puntuacion;
+  const titulo = `Based on ${e.puntuacion_cobertura ?? 0}% real data; missing factors count as neutral`
+    + (ajustada ? `\nManually adjusted: calculated ${e.puntuacion_sin_ajuste} → ${e.puntuacion}${f?.ajuste_motivo ? `\n${f.ajuste_motivo}` : ''}` : '');
   return (
-    <span className={`punt punt-${nivel}`} title={`Based on ${e.puntuacion_cobertura ?? 0}% real data; missing factors count as neutral`}>
-      {e.puntuacion}<small>{e.puntuacion_cobertura ?? 0}%</small>
+    <span className={`punt punt-${nivel}`} title={titulo}>
+      {e.puntuacion}{ajustada && <span className="punt-ajuste">✎</span>}<small>{e.puntuacion_cobertura ?? 0}%</small>
     </span>
   );
 }

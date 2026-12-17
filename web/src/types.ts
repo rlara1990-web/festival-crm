@@ -27,6 +27,9 @@ export interface Festival {
   notas: string | null;
   acampada: boolean | null;
   parecido_a: string[];
+  /** Corrección manual de la puntuación (−30 a +30), solo Rodrigo o Zac. */
+  ajuste_puntuacion: number | null;
+  ajuste_motivo: string | null;
 }
 
 export interface Edicion {
@@ -55,6 +58,8 @@ export interface Edicion {
   conv_fuente_url: string | null;
   conv_revisado_en: string | null;
   puntuacion: number | null;
+  /** Calculada con los factores, antes del ajuste manual. */
+  puntuacion_sin_ajuste?: number | null;
   puntuacion_detalle: Record<string, { valor: number | null; peso: number; desconocidos?: string[] }> | null;
   puntuacion_incompleta: boolean;
   puntuacion_cobertura: number | null;

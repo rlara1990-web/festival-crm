@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
-  aforoRepresentativo, calcularPuntuacion, validarConfig, valorTramo, type EntradaPuntuacion,
+  aforoRepresentativo, aplicarAjuste, calcularPuntuacion, validarConfig, valorTramo, type EntradaPuntuacion,
 } from '../src/scoring/score.ts';
 import { CONFIG_INICIAL as cfg } from '../src/scoring/default-config.ts';
 
@@ -111,5 +111,30 @@ describe('calcularPuntuacion', () => {
       expect(p).toBeGreaterThanOrEqual(0);
       expect(p).toBeLessThanOrEqual(100);
     }
+  });
+});
+
+describe('ajuste manual', () => {
+  const datos: EntradaPuntuacion = { ...base, generos: ['pop', 'latino'], perfil_publico: ['joven_local', 'familias'], tipo: 'musica', acampada: false, duracion_dias: 4 };
+  it('se suma a la puntuación calculada y guarda la base', () => {
+    const sin = calcularPuntuacion(datos, cfg);
+    const con = calcularPuntuacion({ ...datos, ajuste: -20 }, cfg);
+    expect(con.puntuacion_base).toBe(sin.puntuacion);
+    expect(con.puntuacion).toBe(sin.puntuacion! - 20);
+    expect(con.cobertura).toBe(sin.cobertura);
+  });
+  it('sin ajuste, final y base coinciden', () => {
+    const r = calcularPuntuacion({ ...datos, ajuste: null }, cfg);
+    expect(r.puntuacion).toBe(r.puntuacion_base);
+  });
+  it('limita el ajuste a ±30 y el resultado a 0–100', () => {
+    expect(aplicarAjuste(60, -50)).toBe(30);
+    expect(aplicarAjuste(90, 30)).toBe(100);
+    expect(aplicarAjuste(20, -30)).toBe(0);
+  });
+  it('no puntúa si no hay datos suficientes, aunque haya ajuste', () => {
+    const r = calcularPuntuacion({ ...base, ajuste: 10 }, cfg);
+    expect(r.puntuacion).toBeNull();
+    expect(r.puntuacion_base).toBeNull();
   });
 });

@@ -32,7 +32,11 @@ export interface EntradaPuntuacion {
   tipo: string | null;
   aforo_min: number | null;
   aforo_max: number | null;
+  /** Ajuste manual del festival (−30 a +30), puesto solo por Rodrigo o Zac. */
+  ajuste?: number | null;
 }
+
+export const AJUSTE_MAXIMO = 30;
 
 export interface DetalleFactor {
   valor: number | null; // afinidad 0–100, null si falta el dato (cuenta como valor_faltante)
@@ -41,7 +45,10 @@ export interface DetalleFactor {
 }
 
 export interface ResultadoPuntuacion {
+  /** Puntuación final: la calculada más el ajuste manual, limitada a 0–100. */
   puntuacion: number | null;
+  /** Puntuación calculada solo con los factores, sin el ajuste manual. */
+  puntuacion_base: number | null;
   incompleta: boolean;
   cobertura: number; // % del peso total con datos reales
   detalle: Record<Factor, DetalleFactor>;
@@ -100,12 +107,21 @@ export function calcularPuntuacion(e: EntradaPuntuacion, cfg: PuntuacionConfig):
   }
 
   const suficiente = FACTORES_SUFICIENTES.some((f) => crudo[f].valor != null);
+  const base = suficiente ? Math.round(total) : null;
   return {
-    puntuacion: suficiente ? Math.round(total) : null,
+    puntuacion: base == null ? null : aplicarAjuste(base, e.ajuste),
+    puntuacion_base: base,
     incompleta: FACTORES.some((f) => crudo[f].valor == null),
     cobertura: pesoTotal > 0 ? Math.round((pesoConDatos / pesoTotal) * 100) : 0,
     detalle,
   };
+}
+
+/** Suma el ajuste manual (limitado a ±AJUSTE_MAXIMO) y deja el resultado en 0–100. */
+export function aplicarAjuste(base: number, ajuste: number | null | undefined): number {
+  if (!ajuste) return base;
+  const a = Math.max(-AJUSTE_MAXIMO, Math.min(AJUSTE_MAXIMO, Math.round(ajuste)));
+  return Math.max(0, Math.min(100, base + a));
 }
 
 function validarTramos(nombre: string, t: Tramo[], errores: string[]) {

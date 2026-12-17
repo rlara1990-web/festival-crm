@@ -22,9 +22,10 @@ export async function recalcularFestival(api: Api, festivalId: string): Promise<
   const r = calcularPuntuacion({
     experiencia, generos: f.generos, perfil_publico: f.perfil_publico, acampada: f.acampada,
     duracion_dias: objetivo.duracion_dias, tipo: f.tipo, aforo_min: objetivo.aforo_min, aforo_max: objetivo.aforo_max,
+    ajuste: f.ajuste_puntuacion,
   }, cfg);
   await api.actualizarEdicion(objetivo.id, {
-    puntuacion: r.puntuacion, puntuacion_detalle: r.detalle, puntuacion_incompleta: r.incompleta,
+    puntuacion: r.puntuacion, puntuacion_sin_ajuste: r.puntuacion_base, puntuacion_detalle: r.detalle, puntuacion_incompleta: r.incompleta,
     puntuacion_cobertura: r.cobertura, puntuacion_calculada_en: new Date().toISOString(),
   });
 
