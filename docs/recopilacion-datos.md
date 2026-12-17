@@ -54,8 +54,17 @@ where f.web_url is null and p.fuente_url is not null and p.obtenido_en > now() -
 `scripts/generar-propuestas.ts` avisa de lo mismo en los lotes (función `pareceWebOficial`).
 
 ## Qué buscar
-Solo los campos vacíos: `web_url`, `ciudad`, `generos`, `perfil_publico`, `acampada`, `newsletter_url` (tabla `festivales`; la newsletter es la página o formulario de suscripción de la web oficial, sin suscribirse nunca); `fecha_inicio`, `fecha_fin`, `duracion_dias`, `aforo_min`, `aforo_max` (tabla `ediciones`, la temporada objetivo). Si no hay fechas confirmadas, `fechas_texto` con lo esperable ("Mid-July 2027 (to confirm; 2026: 15–19 Jul)") solo si el texto actual está vacío o dice menos.
+Solo los campos vacíos: `web_url`, `ciudad`, `generos`, `perfil_publico`, `notas_publico` (ver "Público a partir del cartel"), `acampada`, `newsletter_url` (tabla `festivales`; la newsletter es la página o formulario de suscripción de la web oficial, sin suscribirse nunca); `fecha_inicio`, `fecha_fin`, `duracion_dias`, `aforo_min`, `aforo_max` (tabla `ediciones`, la temporada objetivo). Si no hay fechas confirmadas, `fechas_texto` con lo esperable ("Mid-July 2027 (to confirm; 2026: 15–19 Jul)") solo si el texto actual está vacío o dice menos.
 Valores permitidos: los de `src/shared/propuestas.ts` (`validarPropuesta`); géneros y públicos con las claves de la tabla de puntuación de CLAUDE.md y su criterio de géneros. Aforo: por día, no total. Fechas en formato `AAAA-MM-DD`.
+
+## Público a partir del cartel (desde el 17/12/2026)
+Cuando falte `perfil_publico` o `notas_publico`, y siempre al proponer un festival nuevo, leer el cartel más reciente (web oficial) y deducir el público:
+- Idioma y origen de los artistas: todo lusófono o hispano mainstream → público nacional; artistas extranjeros de nicho → internacional.
+- Éxitos de radio y streaming frente a curaduría con criterio (como Waking Life o Basilar).
+- Géneros (criterio de CLAUDE.md), patrocinadores de consumo masivo, escenarios de DJ en la playa o hasta el amanecer.
+- Señales de mal ajuste: fiesta de playa con público joven local (Somnii) o público rock / pop punk (Vilar de Mouros).
+
+Proponer `perfil_publico` y una nota en `notas_publico` (inglés, dos o tres frases). El motivo nombra los artistas que lo justifican, dice que es deducido del cartel y si se parece a Somnii o Vilar; la fuente es la URL del cartel. El cartel dice qué música escucha el público, no si le interesa la comida (Paredes de Coura es joven y local y fue de los mejores): es una señal, no un dato cerrado. Primer caso: O Sol da Caparica (17/12/2026).
 
 ## Cómo buscar
 1. Web oficial primero: `curl -sL --compressed` con una identificación genérica y `python3 -I scripts/frases_web.py pagina.html 'patrón'` (muchas webs guardan el texto en scripts). Si carga con JavaScript, Playwright.

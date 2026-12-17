@@ -1,5 +1,13 @@
 # Registro de cambios
 
+## 2026-12-17 (público a partir del cartel)
+
+### Cambiado
+- Recopilación semanal (`docs/recopilacion-datos.md`): nuevo paso "Público a partir del cartel" para deducir `perfil_publico` y `notas_publico` del cartel más reciente (idioma y origen de los artistas, mainstream frente a curaduría, patrocinadores, señales tipo Somnii o Vilar de Mouros), siempre como dato deducido con la URL del cartel como fuente.
+
+### Datos
+- Propuesta de `notas_publico` para O Sol da Caparica a partir del cartel de 2026: público nacional y lusófono, mainstream, ambiente de playa parecido a RFM Somnii.
+
 ## 2026-12-12 (webs y contactos de Portugal)
 
 ### Datos
