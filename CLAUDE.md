@@ -31,7 +31,7 @@ Idiomas:
 
 ## Workflow
 1. Completar datos: Claude busca y deja propuestas; se aprueban o rechazan en el CRM.
-2. Priorizar: lista con búsqueda, orden y filtros por cualquier campo. La web abre en "This week" (30/11/2026): plazos de convocatorias a 14 días, aperturas, recontactos por enviar, respuestas por confirmar, próximas acciones, experiencias sin valorar y postulaciones en curso (`src/shared/semana.ts`). La revisión de las 9:39 avisa de lo mismo.
+2. Priorizar: lista con búsqueda, orden y filtros por cualquier campo. La web abre en "This week" (30/11/2026): plazos de convocatorias a 14 días, aperturas, recontactos por enviar, respuestas por confirmar, próximas acciones, experiencias sin valorar y postulaciones en curso (`src/shared/semana.ts`). La revisión de las 9:39 avisa de lo mismo. Pestaña "Pipeline" (28/12/2026, idea tomada de Atomic CRM): tablero con una columna por estado; arrastrar una tarjeta (o "Move to…" en el móvil) cambia el estado con una nota interna, igual que en la ficha. Búsqueda global en la barra (Ctrl/Cmd+K, `src/shared/busqueda.ts`): festivales, organizaciones, contactos, interacciones y comentarios, sin acentos ni mayúsculas.
 3. Preparar correo: Claude redacta un borrador personalizado por festival (idioma del país, algo propio del festival) a partir del mensaje base, y lo deja en Borradores de Outlook. No hay plantillas fijas.
 4. Envío: Rodrigo o Zac editan y envían desde Outlook (cualquier dispositivo).
 5. Detección: Claude revisa Outlook (Enviados y Bandeja de entrada) a las 10:00, 15:00 y 18:00 (hora de Lisboa). Reconoce los correos por la dirección del contacto del festival y el identificador del hilo de Outlook.

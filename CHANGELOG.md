@@ -1,5 +1,12 @@
 # Registro de cambios
 
+## 2026-12-28 (tablero del pipeline y búsqueda global)
+
+### Añadido
+- Pestaña "Pipeline": tablero con una columna por estado y una tarjeta por festival (temporada objetivo) con estrella, puntuación y próxima acción. Arrastrar una tarjeta a otra columna, o elegir "Move to…" (pensado para el móvil), cambia el estado creando la misma nota interna que "Change status" en la ficha. Filtros por país, favoritos y puntuación mínima; "No reply" y "Discarded" ocultos por defecto. Sin cambios en la base.
+- Búsqueda global en la barra superior (Ctrl/Cmd+K): festivales, organizaciones, contactos, interacciones (asunto y texto) y comentarios abiertos, sin distinguir acentos ni mayúsculas, con resultados agrupados, extracto y navegación con teclado (`src/shared/busqueda.ts`, con pruebas).
+- La API acepta leer todas las interacciones y todos los comentarios (sin filtro) para el índice de búsqueda.
+
 ## 2026-12-28 (favoritos)
 
 ### Añadido

@@ -42,10 +42,10 @@ export function crearApiSupabase(): Api {
       if (filtro?.organizacion_id) q = q.eq('organizacion_id', filtro.organizacion_id);
       return comprobar(await q) as Contacto[];
     },
-    async interacciones(filtro: Filtro) {
+    async interacciones(filtro?: Filtro) {
       let q = db.from('interacciones').select('*');
-      if (filtro.festival_id) q = q.eq('festival_id', filtro.festival_id);
-      if (filtro.organizacion_id) q = q.eq('organizacion_id', filtro.organizacion_id);
+      if (filtro?.festival_id) q = q.eq('festival_id', filtro.festival_id);
+      if (filtro?.organizacion_id) q = q.eq('organizacion_id', filtro.organizacion_id);
       return comprobar(await q.order('fecha', { ascending: false, nullsFirst: false }).order('creado_en', { ascending: false })) as Interaccion[];
     },
     async organizaciones() {
@@ -63,6 +63,7 @@ export function crearApiSupabase(): Api {
       return comprobar(await q) as Propuesta[];
     },
     async comentarios(registroIds) {
+      if (!registroIds) return comprobar(await db.from('comentarios').select('*').order('creado_en')) as Comentario[];
       if (registroIds.length === 0) return [];
       return comprobar(await db.from('comentarios').select('*').in('registro_id', registroIds).order('creado_en')) as Comentario[];
     },

@@ -8,6 +8,8 @@ import { Organizacion } from './pages/Organizacion.tsx';
 import { Propuestas } from './pages/Propuestas.tsx';
 import { Documentos } from './pages/Documentos.tsx';
 import { Semana } from './pages/Semana.tsx';
+import { Pipeline } from './pages/Pipeline.tsx';
+import { Busqueda } from './components/Busqueda.tsx';
 
 /** Rutas con hash (#/ y #/festival/<id>): funcionan en hosting estático sin configuración. */
 function useRuta(): string {
@@ -45,6 +47,7 @@ export function App() {
   const enRevision = ruta === '/propuestas';
   const enDocs = ruta === '/documentos';
   const enSemana = ruta === '/semana';
+  const enPipeline = ruta === '/pipeline';
   return (
     <div className="app">
       <header className="barra">
@@ -52,13 +55,15 @@ export function App() {
           <a href="#/semana" className="marca">Moche Verde <span>Festival CRM</span></a>
           <nav>
             <a href="#/semana" className={enSemana ? 'activo' : ''}>This week</a>
-            <a href="#/" className={!enOrgs && !enRevision && !enDocs && !enSemana ? 'activo' : ''}>Festivals</a>
+            <a href="#/" className={!enOrgs && !enRevision && !enDocs && !enSemana && !enPipeline ? 'activo' : ''}>Festivals</a>
+            <a href="#/pipeline" className={enPipeline ? 'activo' : ''}>Pipeline</a>
             <a href="#/organizaciones" className={enOrgs ? 'activo' : ''}>Organisations</a>
             <a href="#/documentos" className={enDocs ? 'activo' : ''}>Documents</a>
             <a href="#/propuestas" className={enRevision ? 'activo' : ''}>Review{pendientes > 0 && <span className="contador">{pendientes}</span>}</a>
           </nav>
         </div>
         <div className="barra-der">
+          <Busqueda api={api} />
           <span className="tenue">{usuario}</span>
           <button className="btn-sec" onClick={async () => { await api.salir(); setUsuario(null); }}>Sign out</button>
         </div>
@@ -67,6 +72,7 @@ export function App() {
         : org ? <Organizacion key={org[1]} api={api} id={org[1]!} />
         : ruta === '/organizaciones' ? <Organizaciones api={api} />
         : enSemana ? <Semana api={api} />
+        : enPipeline ? <Pipeline api={api} />
         : enDocs ? <Documentos api={api} />
         : enRevision ? <Propuestas api={api} alCambiar={contarPendientes} />
         : <Lista api={api} />}</main>

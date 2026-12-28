@@ -14,10 +14,12 @@ export interface Api {
   festivales(): Promise<Festival[]>;
   ediciones(festivalId?: string): Promise<Edicion[]>;
   contactos(filtro?: Filtro): Promise<Contacto[]>;
-  interacciones(filtro: Filtro): Promise<Interaccion[]>;
+  /** Sin filtro: todas (búsqueda global) */
+  interacciones(filtro?: Filtro): Promise<Interaccion[]>;
   organizaciones(): Promise<Organizacion[]>;
   vinculos(filtro?: Filtro): Promise<Vinculo[]>;
-  comentarios(registroIds: string[]): Promise<Comentario[]>;
+  /** Sin ids: todos (búsqueda global) */
+  comentarios(registroIds?: string[]): Promise<Comentario[]>;
   config(): Promise<PuntuacionConfig>;
   propuestas(estado?: Propuesta['estado']): Promise<Propuesta[]>;
   solicitudes(festivalId: string): Promise<Solicitud[]>;

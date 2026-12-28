@@ -44,11 +44,11 @@ export async function crearApiDemo(): Promise<Api> {
     async vinculos(f) {
       return d.vinculos.filter((v) => (!f?.festival_id || v.festival_id === f.festival_id) && (!f?.organizacion_id || v.organizacion_id === f.organizacion_id));
     },
-    async interacciones(f) {
+    async interacciones(f = {}) {
       return d.interacciones.filter((i) => (!f.festival_id || i.festival_id === f.festival_id) && (!f.organizacion_id || i.organizacion_id === f.organizacion_id))
         .sort((a, b) => (b.fecha ?? '').localeCompare(a.fecha ?? '') || b.creado_en.localeCompare(a.creado_en));
     },
-    async comentarios(ids) { return d.comentarios.filter((c) => ids.includes(c.registro_id)); },
+    async comentarios(ids) { return ids ? d.comentarios.filter((c) => ids.includes(c.registro_id)) : [...d.comentarios]; },
     async config() { return d.config; },
     async propuestas(estado) { return d.propuestas.filter((p) => !estado || p.estado === estado); },
     async resolverPropuesta(i, estado) { parchear(d.propuestas, i, { estado, resuelto_en: ahora() }); },
