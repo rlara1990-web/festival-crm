@@ -19,7 +19,19 @@ if (!url || !/^https?:\/\//.test(url) || !salida) {
 
 // Playwright está instalado globalmente en el entorno de Claude Code (no es dependencia del proyecto)
 const require = createRequire(import.meta.url);
-const { chromium } = require('playwright') as typeof import('playwright');
+// Tipos mínimos de lo que se usa (Playwright no es dependencia del proyecto)
+interface Ruta { request(): { resourceType(): string }; abort(): Promise<void>; continue(): Promise<void> }
+interface Respuesta { ok(): boolean; text(): Promise<string>; status(): number }
+interface Pagina {
+  route(patron: string, f: (r: Ruta) => unknown): Promise<void>;
+  goto(url: string, o: object): Promise<Respuesta | null>;
+  waitForLoadState(estado: string, o: object): Promise<void>;
+  waitForTimeout(ms: number): Promise<void>;
+  content(): Promise<string>;
+  url(): string;
+}
+interface Contexto { request: { get(url: string, o: object): Promise<Respuesta> }; newPage(): Promise<Pagina> }
+const { chromium } = require('playwright') as { chromium: { launch(): Promise<{ newContext(o: object): Promise<Contexto>; close(): Promise<void> }> } };
 
 const navegador = await chromium.launch();
 try {
