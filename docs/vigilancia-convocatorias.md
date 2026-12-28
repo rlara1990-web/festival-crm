@@ -23,7 +23,7 @@ order by e.puntuacion desc nulls last;
 ```
 
 ## Cómo revisar cada festival
-1. Si hay `conv_url`, abrirla primero. Si no, buscar en la web oficial la página de vendedores (palabras: food, vendors, traders, food shops, restauração, comida, expositores, participate, get involved, work with us). Usar `curl` + `scripts/frases_web.py`; si la web carga con JavaScript, Playwright.
+1. Si hay `conv_url`, abrirla primero. Si no, buscar en la web oficial la página de vendedores (palabras: food, vendors, traders, food shops, restauração, comida, expositores, participate, get involved, work with us). Leer con el navegador: `node scripts/leer-pagina.ts <url> pagina.html` (ver "Cómo comparar") y buscar frases con `scripts/frases_web.py`.
 2. Si no hay web o no aparece nada, una búsqueda web corta ("<festival> 2027 food vendors application" en el idioma del país). No más de una búsqueda por festival.
 3. Instagram no se rastrea (bloqueado y prohibido por sus condiciones); solo se siguen enlaces públicos de la bio (Linktree y similares) si aparecen en la web.
 4. Determinar: ¿la convocatoria está abierta, anunciada (con fecha de apertura) o sin novedades? Fechas de apertura y cierre, método (formulario / email) y enlace.
@@ -41,7 +41,9 @@ Para los festivales a los que se escribe por correo (sin convocatoria publicada)
 **Qué páginas.** La primera vez, elegir 2 o 3 páginas por festival y guardarlas en `paginas_vigiladas` (`tipo`: `inicio`, `info` —fechas, lugar, FAQ—, `entradas`, `vendedores`). Preferir páginas de texto (info, FAQ, entradas) a una portada con solo imágenes. Antes de añadir una página, leer el `robots.txt` del dominio; si la prohíbe, no se vigila (dejar `error = 'robots.txt'`). Una petición por página y semana, con identificación genérica (sin datos de Moche Verde).
 
 **Cómo comparar.** Para cada página:
-1. Descargar con `curl -sL -A 'Mozilla/5.0 (compatible; festival-calendar-check)'` a un directorio nuevo (si el texto sale casi vacío, `"vacia": true`, la web carga con JavaScript: guardar el HTML renderizado con Playwright).
+1. Abrir la página con el navegador sin pantalla, en un directorio nuevo: `node scripts/leer-pagina.ts <url> pagina.html` (desde el 28/12/2026; antes era `curl`, que dejaba vacías las webs que pintan el texto con JavaScript). El script lee antes el `robots.txt` y no abre la página si la prohíbe a nuestro lector o a Claude-User (código 3: `error = 'robots.txt'`); no descarga imágenes, vídeo ni fuentes. Una carga por página y semana.
+   - Estado 403 o 429, o una página de "verificando que eres humano": la web no quiere lectores automáticos. No insistir ni intentar saltarlo (otro agente, reintentos): guardar `error = '403 blocked'` y, si el festival importa, mirar si hay otra página suya o una fuente secundaria (prensa, agenda cultural).
+   - Texto casi vacío (`"vacia": true`) con estado 200: la portada es solo imagen. Elegir otra página con texto (info, FAQ, entradas) y, si la web usa un subdominio por año (p. ej. `2026.wakinglife.pt`), vigilar el del año objetivo aunque aún no exista: que aparezca es la señal.
 2. Escribir el `texto` guardado de la revisión anterior en un archivo (si es nulo, usar `-`) y ejecutar
    `node scripts/senal-pagina.ts pagina.html anterior.txt 2027 <tipo> actual.txt`.
    Devuelve el hash, si cambió y las señales (fechas 2027, entradas a la venta, cartel, información para vendedores; en la primera revisión solo cuenta lo que menciona 2027).

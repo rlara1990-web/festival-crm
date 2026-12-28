@@ -1,5 +1,12 @@
 # Registro de cambios
 
+## 2026-12-28 (vigilancia con navegador)
+
+### Cambiado
+- La vigilancia de los lunes abre las páginas con el navegador sin pantalla (`scripts/leer-pagina.ts`, Chromium de Playwright) en lugar de `curl`, para leer las webs que pintan el texto con JavaScript. Sin Firecrawl (decisión de Rodrigo): sin cuenta ni coste. El texto y su huella ya se guardaban en `paginas_vigiladas`; no hay cambios en la base.
+- Antes de abrir cada página se comprueba su `robots.txt` para nuestro lector y para Claude-User (`src/shared/robots.ts`, con pruebas). Las webs que bloquean lectores automáticos (403) se respetan: no se insiste.
+- Prueba con las 9 páginas que fallaban: Marés Vivas pasa de vacía a 4.500 caracteres y Sónar Lisboa de 300 a 560; Basilar, Vinculum, DHB y Sonic Blast casi igual (portadas con poco texto); Afronation y Suncébeat siguen bloqueando (403). Waking Life tiene portada de solo imagen y un subdominio por año: se vigila `2027.wakinglife.pt`, que aún no existe.
+
 ## 2026-12-28 (móvil y accesibilidad)
 
 ### Cambiado
