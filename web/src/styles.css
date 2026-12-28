@@ -306,4 +306,40 @@ a.cifra:hover { text-decoration: none; border-color: var(--verde); }
 .tarjeta-kb-accion { font-size: 12px; margin-top: 6px; }
 .tarjeta-kb-mover { margin-top: 6px; width: 100%; font-size: 12px; padding: 2px 4px; }
 @media (hover: hover) { .tarjeta-kb-mover { display: none; } .tarjeta-kb:hover .tarjeta-kb-mover { display: block; } }
-@media (max-width: 700px) { .busqueda input { width: 160px; } }
+
+
+/* Accesibilidad: foco visible con teclado y menos movimiento si el sistema lo pide */
+a:focus-visible, button:focus-visible, [tabindex]:focus-visible, summary:focus-visible, input[type=checkbox]:focus-visible {
+  outline: 2px solid var(--verde); outline-offset: 2px; border-radius: 4px;
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }
+
+/* Filtros plegables: el botón solo se ve en el móvil */
+.btn-filtros { display: none; }
+.btn-filtros .contador { margin-left: 6px; }
+
+@media (max-width: 700px) {
+  /* Barra superior compacta: navegación en una línea con desplazamiento, búsqueda a lo ancho */
+  .barra { gap: 8px; padding: 8px 12px; }
+  .barra-izq { gap: 6px; width: 100%; flex-direction: column; align-items: flex-start; }
+  .barra-izq nav { flex-wrap: nowrap; overflow-x: auto; max-width: 100%; scrollbar-width: none; }
+  .barra-izq nav::-webkit-scrollbar { display: none; }
+  .barra-izq nav a { white-space: nowrap; }
+  .barra-der { width: 100%; gap: 8px; }
+  .barra-der .usuario { display: none; }
+  .busqueda { flex: 1; min-width: 0; }
+  .busqueda input { width: 100%; }
+  .busqueda-panel { position: fixed; left: 8px; right: 8px; top: auto; width: auto; }
+  main { padding: 12px; }
+
+  /* Filtros: en el móvil solo la búsqueda y el botón, el resto al pulsar "Filters" */
+  .btn-filtros { display: inline-flex; align-items: center; }
+  .filtros.plegable:not(.abiertos) > :not(:first-child):not(.btn-filtros) { display: none; }
+  .filtros.plegable.sin-busqueda:not(.abiertos) > :first-child { display: none; }
+  .filtros > select, .filtros > input:not([type=checkbox]) { flex: 1 1 140px; min-width: 0; }
+
+  /* Lista: solo las columnas principales */
+  .tabla .col-sec { display: none; }
+}
+/* Enlaces y textos largos (URLs) no deben ensanchar la página */
+main a, main p, main dd { overflow-wrap: break-word; }

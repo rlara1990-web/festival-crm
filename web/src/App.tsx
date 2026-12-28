@@ -64,7 +64,7 @@ export function App() {
         </div>
         <div className="barra-der">
           <Busqueda api={api} />
-          <span className="tenue">{usuario}</span>
+          <span className="tenue usuario">{usuario}</span>
           <button className="btn-sec" onClick={async () => { await api.salir(); setUsuario(null); }}>Sign out</button>
         </div>
       </header>

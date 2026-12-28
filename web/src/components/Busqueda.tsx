@@ -95,11 +95,12 @@ export function Busqueda({ api }: { api: Api }) {
   useEffect(() => setActivo(0), [consulta]);
 
   const ir = (enlace: string) => { location.hash = enlace; setAbierta(false); setConsulta(''); };
+  const tactil = typeof matchMedia !== 'undefined' && matchMedia('(hover: none)').matches;
   const mac = typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test(navigator.platform);
 
   return (
     <div className="busqueda" ref={caja}>
-      <input ref={entrada} type="search" placeholder={`Search everything… (${mac ? '⌘' : 'Ctrl'}+K)`} value={consulta}
+      <input ref={entrada} type="search" placeholder={tactil ? 'Search everything…' : `Search everything… (${mac ? '⌘' : 'Ctrl'}+K)`} value={consulta}
         onFocus={abrir} onChange={(e) => { setConsulta(e.target.value); setAbierta(true); }}
         onKeyDown={(e) => {
           if (e.key === 'ArrowDown') { e.preventDefault(); setActivo((a) => Math.min(a + 1, resultados.length - 1)); }

@@ -16,11 +16,12 @@ interface Fila {
 
 type Columna = 'favorito' | 'nombre' | 'pais' | 'ciudad' | 'estado' | 'puntuacion' | 'generos' | 'acampada' | 'duracion' | 'aforo' | 'proxima' | 'experiencia' | 'pendientes';
 
-const COLUMNAS: { k: Columna; t: string }[] = [
-  { k: 'favorito', t: '★' }, { k: 'nombre', t: 'Festival' }, { k: 'pais', t: 'Country' }, { k: 'ciudad', t: 'City' }, { k: 'estado', t: 'Status' },
-  { k: 'puntuacion', t: 'Fit score' }, { k: 'generos', t: 'Genres' }, { k: 'acampada', t: 'Camping' },
-  { k: 'duracion', t: 'Days' }, { k: 'aforo', t: 'Capacity' }, { k: 'proxima', t: 'Next action' },
-  { k: 'experiencia', t: 'Our experience' }, { k: 'pendientes', t: 'Missing' },
+/** En el móvil solo se ven las columnas sin `secundaria`. */
+const COLUMNAS: { k: Columna; t: string; secundaria?: boolean }[] = [
+  { k: 'favorito', t: '★' }, { k: 'nombre', t: 'Festival' }, { k: 'pais', t: 'Country', secundaria: true }, { k: 'ciudad', t: 'City', secundaria: true }, { k: 'estado', t: 'Status' },
+  { k: 'puntuacion', t: 'Fit score' }, { k: 'generos', t: 'Genres', secundaria: true }, { k: 'acampada', t: 'Camping', secundaria: true },
+  { k: 'duracion', t: 'Days', secundaria: true }, { k: 'aforo', t: 'Capacity', secundaria: true }, { k: 'proxima', t: 'Next action' },
+  { k: 'experiencia', t: 'Our experience', secundaria: true }, { k: 'pendientes', t: 'Missing', secundaria: true },
 ];
 
 interface Filtros {
@@ -68,6 +69,7 @@ export function Lista({ api }: { api: Api }) {
   const [filtros, setFiltros] = useState<Filtros>({ ...FILTROS_INICIALES, ...guardado?.filtros });
   const [orden, setOrden] = useState<Columna>(guardado?.orden ?? 'puntuacion');
   const [asc, setAsc] = useState<boolean>(guardado?.asc ?? false);
+  const [verFiltros, setVerFiltros] = useState(false);
 
   useEffect(() => {
     Promise.all([api.festivales(), api.ediciones(), api.contactos(), api.organizaciones(), api.vinculos()])
@@ -123,7 +125,7 @@ export function Lista({ api }: { api: Api }) {
             title="Download the rows shown (current filters and sort) as an Excel file">Export to Excel</button></span>
       </div>
 
-      <div className="filtros">
+      <div className={`filtros plegable${verFiltros ? ' abiertos' : ''}`}>
         <input placeholder="Search name, city or email…" value={filtros.texto} onChange={(e) => set('texto', e.target.value)} />
         <Selector valor={filtros.pais} cambiar={(v) => set('pais', v)} vacio="All countries" opciones={PAISES} />
         <Selector valor={filtros.estado} cambiar={(v) => set('estado', v)} vacio="All statuses" opciones={ESTADOS} />
@@ -138,13 +140,14 @@ export function Lista({ api }: { api: Api }) {
         <label className="check"><input type="checkbox" checked={filtros.sinNoFoodTrucks} onChange={(e) => set('sinNoFoodTrucks', e.target.checked)} />Hide “no food trucks”</label>
         <label className="check"><input type="checkbox" checked={filtros.fuera} onChange={(e) => set('fuera', e.target.checked)} />Show out of scope</label>
         <button className="btn-sec" onClick={() => setFiltros(FILTROS_INICIALES)}>Clear</button>
+        <BotonFiltros abiertos={verFiltros} activos={contarActivos(filtros, FILTROS_INICIALES, ['texto'])} cambiar={setVerFiltros} />
       </div>
 
       <div className="tabla-scroll">
         <table className="tabla">
           <thead>
-            <tr>{COLUMNAS.map(({ k, t }) => (
-              <th key={k} onClick={() => clicOrden(k)} className={orden === k ? 'activa' : ''}>
+            <tr>{COLUMNAS.map(({ k, t, secundaria }) => (
+              <th key={k} onClick={() => clicOrden(k)} className={[orden === k ? 'activa' : '', secundaria ? 'col-sec' : ''].join(' ').trim() || undefined}>
                 {t}{orden === k ? (asc ? ' ▲' : ' ▼') : ''}
               </th>
             ))}</tr>
@@ -155,17 +158,17 @@ export function Lista({ api }: { api: Api }) {
                 <td className="estrella-celda"><Estrella activa={f.favorito} cambiar={(v) => alternarFavorito(f.id, v)} /></td>
                 <td><a href={`#/festival/${f.id}`}>{f.nombre}</a>{f.fuera_de_alcance && <span className="etiqueta gris">Out of scope</span>}
                   {orgs.length > 0 && <div className="tenue via">via {orgs.map((o) => o.nombre).join(', ')}</div>}</td>
-                <td>{label(PAISES, f.pais)}</td>
-                <td>{f.ciudad ?? <span className="tenue">—</span>}</td>
+                <td className="col-sec">{label(PAISES, f.pais)}</td>
+                <td className="col-sec">{f.ciudad ?? <span className="tenue">—</span>}</td>
                 <td>{e ? <span className={`estado estado-${e.estado}`}>{label(ESTADOS, e.estado)}</span> : '—'}</td>
                 <td><Puntuacion e={e} f={f} /></td>
-                <td className="generos">{f.generos.map((g) => label(GENEROS, g)).join(', ') || '—'}</td>
-                <td>{siNo(f.acampada)}</td>
-                <td>{e?.duracion_dias ?? '—'}</td>
-                <td>{e ? aforoTexto(e.aforo_min, e.aforo_max) : '—'}</td>
+                <td className="generos col-sec">{f.generos.map((g) => label(GENEROS, g)).join(', ') || '—'}</td>
+                <td className="col-sec">{siNo(f.acampada)}</td>
+                <td className="col-sec">{e?.duracion_dias ?? '—'}</td>
+                <td className="col-sec">{e ? aforoTexto(e.aforo_min, e.aforo_max) : '—'}</td>
                 <td className="proxima">{e?.proxima_accion ? <>{e.proxima_accion_fecha && <b>{fechaTexto(e.proxima_accion_fecha)} </b>}{e.proxima_accion}</> : '—'}</td>
-                <td>{experiencia ? <span className={`exp exp-${experiencia}`}>{label(EXPERIENCIAS, experiencia).split(' (')[0]}</span> : '—'}</td>
-                <td title={f.campos_pendientes.map((p) => label(PENDIENTES, p)).join(', ')}>{f.campos_pendientes.length || '✓'}</td>
+                <td className="col-sec">{experiencia ? <span className={`exp exp-${experiencia}`}>{label(EXPERIENCIAS, experiencia).split(' (')[0]}</span> : '—'}</td>
+                <td className="col-sec" title={f.campos_pendientes.map((p) => label(PENDIENTES, p)).join(', ')}>{f.campos_pendientes.length || '✓'}</td>
               </tr>
             ))}
           </tbody>
@@ -241,6 +244,20 @@ export function Estrella({ activa, cambiar }: { activa: boolean; cambiar: (v: bo
       title={activa ? 'Remove from favourites' : 'Add to favourites'}
       onClick={(ev) => { ev.stopPropagation(); ev.preventDefault(); cambiar(!activa); }}>
       {activa ? '★' : '☆'}
+    </button>
+  );
+}
+
+/** Cuántos filtros difieren de los iniciales (sin contar los de `ignorar`). */
+export function contarActivos<T extends object>(f: T, iniciales: T, ignorar: (keyof T)[] = []): number {
+  return (Object.keys(iniciales) as (keyof T)[]).filter((k) => !ignorar.includes(k) && f[k] !== iniciales[k]).length;
+}
+
+/** Botón que en el móvil muestra u oculta los filtros (en escritorio no se ve). */
+export function BotonFiltros({ abiertos, activos, cambiar }: { abiertos: boolean; activos: number; cambiar: (v: boolean) => void }) {
+  return (
+    <button type="button" className="btn-sec btn-filtros" aria-expanded={abiertos} onClick={() => cambiar(!abiertos)}>
+      {abiertos ? 'Hide filters' : 'Filters'}{activos > 0 && <span className="contador">{activos}</span>}
     </button>
   );
 }

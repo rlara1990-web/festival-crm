@@ -1,5 +1,13 @@
 # Registro de cambios
 
+## 2026-12-28 (móvil y accesibilidad)
+
+### Cambiado
+- Móvil (≤ 700 px): ninguna página es ya más ancha que la pantalla (antes "Sign out" quedaba cortado y los enlaces largos de Review ensanchaban la página). Barra superior compacta: navegación en una línea con desplazamiento, búsqueda a lo ancho y sin el email del usuario.
+- Filtros plegables en el móvil (Festivals y Pipeline): se ve la búsqueda y un botón "Filters" con el número de filtros activos; el resto aparece al pulsarlo.
+- Lista en el móvil: solo estrella, festival, estado, puntuación y próxima acción; el resto de columnas sigue en escritorio y en la exportación.
+- Foco visible con teclado en enlaces, botones, estrellas y casillas; se respeta "reducir movimiento" del sistema. Revisión hecha con la checklist de UI UX Pro Max.
+
 ## 2026-12-28 (tablero del pipeline y búsqueda global)
 
 ### Añadido

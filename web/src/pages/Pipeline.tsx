@@ -5,7 +5,7 @@ import { useEffect, useMemo, useState } from 'react';
 import type { Api } from '../data/api.ts';
 import type { Edicion, Estado, Festival } from '../types.ts';
 import { ESTADOS, PAISES, fechaTexto, label } from '../labels.ts';
-import { Estrella, Puntuacion } from './Lista.tsx';
+import { BotonFiltros, Estrella, Puntuacion, contarActivos } from './Lista.tsx';
 
 interface Tarjeta { f: Festival; e: Edicion }
 
@@ -26,6 +26,7 @@ export function Pipeline({ api }: { api: Api }) {
   const [filtros, setFiltros] = useState<Filtros>(leerLocal);
   const [arrastrando, setArrastrando] = useState<string | null>(null);
   const [sobre, setSobre] = useState<Estado | null>(null);
+  const [verFiltros, setVerFiltros] = useState(false);
 
   useEffect(() => {
     Promise.all([api.festivales(), api.ediciones()]).then(([fs, eds]) => {
@@ -86,7 +87,7 @@ export function Pipeline({ api }: { api: Api }) {
         <h1>Pipeline <span className="tenue">· season {anio}</span></h1>
         <span className="tenue">{total} festivals</span>
       </div>
-      <div className="filtros">
+      <div className={`filtros plegable sin-busqueda${verFiltros ? ' abiertos' : ''}`}>
         <select value={filtros.pais} onChange={(e) => set('pais', e.target.value)}>
           <option value="">All countries</option>
           {Object.entries(PAISES).map(([k, t]) => <option key={k} value={k}>{t}</option>)}
@@ -95,6 +96,7 @@ export function Pipeline({ api }: { api: Api }) {
         <label className="check"><input type="checkbox" checked={filtros.favoritos} onChange={(e) => set('favoritos', e.target.checked)} />★ Favourites only</label>
         <label className="check"><input type="checkbox" checked={filtros.cerrados} onChange={(e) => set('cerrados', e.target.checked)} />Show “No reply” and “Discarded”</label>
         <button className="btn-sec" onClick={() => setFiltros(FILTROS_INICIALES)}>Clear</button>
+        <BotonFiltros abiertos={verFiltros} activos={contarActivos(filtros, FILTROS_INICIALES)} cambiar={setVerFiltros} />
       </div>
       {aviso && <p className="ok">{aviso}</p>}
       {error && <p className="error">{error}</p>}
