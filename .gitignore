@@ -3,3 +3,6 @@ node_modules/
 .env.*
 dist/
 web/src/data/demo-data.ts
+
+# Capturas sueltas en la raíz (pruebas locales)
+/*.png
