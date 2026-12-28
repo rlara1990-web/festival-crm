@@ -100,6 +100,11 @@ main { padding: 20px; max-width: 1400px; margin: 0 auto; }
 .tabla tbody tr { cursor: pointer; }
 .tabla tbody tr:hover { background: #f8faf8; }
 .tabla td.generos { max-width: 200px; }
+.tabla td.estrella-celda { width: 28px; padding-right: 0; }
+.estrella { background: none; border: none; padding: 0 2px; font-size: 18px; line-height: 1; cursor: pointer; color: #b9bfb9; }
+.estrella:hover { color: var(--ambar); }
+.estrella.activa { color: #e0a800; }
+h1 .estrella { font-size: 0.8em; vertical-align: middle; }
 .tabla td.proxima { max-width: 260px; }
 .tabla-scroll.sin-marco { border: 0; border-radius: 0; margin-bottom: 8px; }
 .tabla.compacta tbody tr { cursor: default; }

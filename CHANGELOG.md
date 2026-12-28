@@ -1,5 +1,11 @@
 # Registro de cambios
 
+## 2026-12-28 (favoritos)
+
+### Añadido
+- Estrella de favorito en cada festival de la lista (primera columna, ordenable) y junto al nombre en la ficha; filtro "★ Favourites only" y columna Favourite en la exportación a Excel.
+- Migración `20261228000010_favoritos.sql` (aplicada en Supabase): `festivales.favorito`, booleano, por defecto falso. Va en el festival para que siga marcado en las temporadas siguientes.
+
 ## 2026-12-17 (ajuste manual de la puntuación)
 
 ### Añadido

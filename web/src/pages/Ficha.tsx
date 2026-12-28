@@ -6,7 +6,7 @@ import {
   COSTES, ESTADOS, ESTADO_AYUDA, EXPERIENCIAS, FACTORES, GENEROS, IDIOMAS, MESES, METODOS_CONV, PAISES,
   PENDIENTES, PUBLICOS, ROLES_ORG, TIPOS, TIPOS_ORG, aforoTexto, fechaTexto, label, siNo,
 } from '../labels.ts';
-import { Puntuacion } from './Lista.tsx';
+import { Estrella, Puntuacion } from './Lista.tsx';
 import { AJUSTE_MAXIMO } from '../../../src/scoring/score.ts';
 import {
   Comentarios, Dato, Enlace, Multiples, Opciones, Seccion, TRI, deTri, num, triEstado, vacio, type Coms, type Guardar,
@@ -92,7 +92,7 @@ export function Ficha({ api, id }: { api: Api; id: string }) {
     <article className="ficha">
       <a href="#/" className="volver">← All festivals</a>
       <div className="titulo-fila">
-        <h1>{d.f.nombre}</h1>
+        <h1><Estrella activa={d.f.favorito} cambiar={(v) => guardar(() => api.actualizarFestival(d.f.id, { favorito: v }), v ? 'Added to favourites' : 'Removed from favourites')} /> {d.f.nombre}</h1>
         <div className="titulo-chips">
           {objetivo && <span className={`estado estado-${objetivo.estado}`}>{label(ESTADOS, objetivo.estado)}</span>}
           {d.f.fuera_de_alcance && <span className="etiqueta gris">Out of scope</span>}

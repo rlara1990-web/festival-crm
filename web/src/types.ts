@@ -30,6 +30,8 @@ export interface Festival {
   /** Corrección manual de la puntuación (−30 a +30), solo Rodrigo o Zac. */
   ajuste_puntuacion: number | null;
   ajuste_motivo: string | null;
+  /** Marcado con estrella en la lista. */
+  favorito: boolean;
 }
 
 export interface Edicion {

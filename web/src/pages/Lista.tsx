@@ -14,10 +14,10 @@ interface Fila {
   orgs: Organizacion[]; // organizaciones vinculadas
 }
 
-type Columna = 'nombre' | 'pais' | 'ciudad' | 'estado' | 'puntuacion' | 'generos' | 'acampada' | 'duracion' | 'aforo' | 'proxima' | 'experiencia' | 'pendientes';
+type Columna = 'favorito' | 'nombre' | 'pais' | 'ciudad' | 'estado' | 'puntuacion' | 'generos' | 'acampada' | 'duracion' | 'aforo' | 'proxima' | 'experiencia' | 'pendientes';
 
 const COLUMNAS: { k: Columna; t: string }[] = [
-  { k: 'nombre', t: 'Festival' }, { k: 'pais', t: 'Country' }, { k: 'ciudad', t: 'City' }, { k: 'estado', t: 'Status' },
+  { k: 'favorito', t: '★' }, { k: 'nombre', t: 'Festival' }, { k: 'pais', t: 'Country' }, { k: 'ciudad', t: 'City' }, { k: 'estado', t: 'Status' },
   { k: 'puntuacion', t: 'Fit score' }, { k: 'generos', t: 'Genres' }, { k: 'acampada', t: 'Camping' },
   { k: 'duracion', t: 'Days' }, { k: 'aforo', t: 'Capacity' }, { k: 'proxima', t: 'Next action' },
   { k: 'experiencia', t: 'Our experience' }, { k: 'pendientes', t: 'Missing' },
@@ -26,11 +26,12 @@ const COLUMNAS: { k: Columna; t: string }[] = [
 interface Filtros {
   texto: string; pais: string; estado: string; genero: string; publico: string; tipo: string;
   acampada: string; experiencia: string; minimo: string; sinNoFoodTrucks: boolean; fuera: boolean; org: string;
+  favoritos: boolean;
 }
 
 const FILTROS_INICIALES: Filtros = {
   texto: '', pais: '', estado: '', genero: '', publico: '', tipo: '', acampada: '', experiencia: '', minimo: '',
-  sinNoFoodTrucks: false, fuera: false, org: '',
+  sinNoFoodTrucks: false, fuera: false, org: '', favoritos: false,
 };
 
 const CLAVE_LOCAL = 'crm.lista.v1';
@@ -43,6 +44,7 @@ function guardarLocal(v: unknown) {
 
 function valorOrden(r: Fila, c: Columna): string | number {
   switch (c) {
+    case 'favorito': return r.f.favorito ? 0 : 1;
     case 'nombre': return r.f.nombre.toLowerCase();
     case 'pais': return label(PAISES, r.f.pais);
     case 'ciudad': return (r.f.ciudad ?? '\uffff').toLowerCase();
@@ -81,6 +83,7 @@ export function Lista({ api }: { api: Api }) {
     const min = filtros.minimo === '' ? null : Number(filtros.minimo);
     const r = filas.filter(({ f, e, experiencia, email, orgs }) =>
       (filtros.fuera || !f.fuera_de_alcance) &&
+      (!filtros.favoritos || f.favorito) &&
       (!t || f.nombre.toLowerCase().includes(t) || (f.ciudad ?? '').toLowerCase().includes(t) || (email ?? '').includes(t)) &&
       (!filtros.pais || f.pais === filtros.pais) &&
       (!filtros.estado || e?.estado === filtros.estado) &&
@@ -100,7 +103,12 @@ export function Lista({ api }: { api: Api }) {
   }, [filas, filtros, orden, asc]);
 
   const set = <K extends keyof Filtros>(k: K, v: Filtros[K]) => setFiltros((p) => ({ ...p, [k]: v }));
-  const clicOrden = (c: Columna) => { if (c === orden) setAsc(!asc); else { setOrden(c); setAsc(c === 'nombre' || c === 'pais' || c === 'ciudad' || c === 'proxima'); } };
+  async function alternarFavorito(id: string, valor: boolean) {
+    const cambiar = (v: boolean) => setFilas((p) => p && p.map((r) => (r.f.id === id ? { ...r, f: { ...r.f, favorito: v } } : r)));
+    cambiar(valor);
+    try { await api.actualizarFestival(id, { favorito: valor }); } catch (e) { cambiar(!valor); setError((e as Error).message); }
+  }
+  const clicOrden = (c: Columna) => { if (c === orden) setAsc(!asc); else { setOrden(c); setAsc(c === 'favorito' || c === 'nombre' || c === 'pais' || c === 'ciudad' || c === 'proxima'); } };
   const anio = filas?.[0]?.e?.anio;
 
   if (error) return <p className="error">{error}</p>;
@@ -126,6 +134,7 @@ export function Lista({ api }: { api: Api }) {
         <Selector valor={filtros.experiencia} cambiar={(v) => set('experiencia', v)} vacio="Any experience" opciones={EXPERIENCIAS} />
         {organizaciones.length > 0 && <Selector valor={filtros.org} cambiar={(v) => set('org', v)} vacio="Any organisation" opciones={Object.fromEntries(organizaciones.map((o) => [o.id, o.nombre]))} />}
         <input className="corto" type="number" min={0} max={100} placeholder="Min score" value={filtros.minimo} onChange={(e) => set('minimo', e.target.value)} />
+        <label className="check"><input type="checkbox" checked={filtros.favoritos} onChange={(e) => set('favoritos', e.target.checked)} />★ Favourites only</label>
         <label className="check"><input type="checkbox" checked={filtros.sinNoFoodTrucks} onChange={(e) => set('sinNoFoodTrucks', e.target.checked)} />Hide “no food trucks”</label>
         <label className="check"><input type="checkbox" checked={filtros.fuera} onChange={(e) => set('fuera', e.target.checked)} />Show out of scope</label>
         <button className="btn-sec" onClick={() => setFiltros(FILTROS_INICIALES)}>Clear</button>
@@ -143,6 +152,7 @@ export function Lista({ api }: { api: Api }) {
           <tbody>
             {visibles.map(({ f, e, experiencia, orgs }) => (
               <tr key={f.id} onClick={() => { location.hash = `#/festival/${f.id}`; }}>
+                <td className="estrella-celda"><Estrella activa={f.favorito} cambiar={(v) => alternarFavorito(f.id, v)} /></td>
                 <td><a href={`#/festival/${f.id}`}>{f.nombre}</a>{f.fuera_de_alcance && <span className="etiqueta gris">Out of scope</span>}
                   {orgs.length > 0 && <div className="tenue via">via {orgs.map((o) => o.nombre).join(', ')}</div>}</td>
                 <td>{label(PAISES, f.pais)}</td>
@@ -167,7 +177,7 @@ export function Lista({ api }: { api: Api }) {
 }
 
 const COLUMNAS_XLSX: ColumnaXlsx[] = [
-  { titulo: 'Festival', ancho: 30 }, { titulo: 'Country', ancho: 10 }, { titulo: 'City', ancho: 16 },
+  { titulo: 'Favourite', ancho: 9 }, { titulo: 'Festival', ancho: 30 }, { titulo: 'Country', ancho: 10 }, { titulo: 'City', ancho: 16 },
   { titulo: 'Season', ancho: 8 }, { titulo: 'Status', ancho: 20 }, { titulo: 'Fit score', ancho: 9 },
   { titulo: 'Score coverage %', ancho: 10 }, { titulo: 'Genres', ancho: 28 }, { titulo: 'Camping', ancho: 9 },
   { titulo: 'Days', ancho: 6 }, { titulo: 'Capacity', ancho: 12 }, { titulo: 'Next action date', ancho: 12, fecha: true },
@@ -178,7 +188,7 @@ const COLUMNAS_XLSX: ColumnaXlsx[] = [
 
 function filasExcel(filas: Fila[]): Celda[][] {
   return filas.map(({ f, e, experiencia, email, orgs }) => [
-    f.nombre, label(PAISES, f.pais), f.ciudad, e?.anio, e ? label(ESTADOS, e.estado) : null,
+    f.favorito ? 'Yes' : null, f.nombre, label(PAISES, f.pais), f.ciudad, e?.anio, e ? label(ESTADOS, e.estado) : null,
     e?.puntuacion, e?.puntuacion == null ? null : e.puntuacion_cobertura,
     f.generos.map((g) => label(GENEROS, g)).join(', '), siNo(f.acampada), e?.duracion_dias,
     e && (e.aforo_min != null || e.aforo_max != null) ? aforoTexto(e.aforo_min, e.aforo_max) : null,
@@ -221,6 +231,17 @@ export function Puntuacion({ e, f }: { e: Edicion | undefined; f?: Festival }) {
     <span className={`punt punt-${nivel}`} title={titulo}>
       {e.puntuacion}{ajustada && <span className="punt-ajuste">✎</span>}<small>{e.puntuacion_cobertura ?? 0}%</small>
     </span>
+  );
+}
+
+/** Estrella de favorito; no abre la ficha al hacer clic. */
+export function Estrella({ activa, cambiar }: { activa: boolean; cambiar: (v: boolean) => void }) {
+  return (
+    <button type="button" className={`estrella${activa ? ' activa' : ''}`} aria-pressed={activa}
+      title={activa ? 'Remove from favourites' : 'Add to favourites'}
+      onClick={(ev) => { ev.stopPropagation(); ev.preventDefault(); cambiar(!activa); }}>
+      {activa ? '★' : '☆'}
+    </button>
   );
 }
 
