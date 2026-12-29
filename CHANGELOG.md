@@ -1,5 +1,13 @@
 # Registro de cambios
 
+## 2026-12-29 (revisión de portadas con captura)
+
+### Datos
+- Revisadas con captura las 31 portadas vigiladas (petición de Rodrigo). Novedad: Lisb-On 2027 el 25–26 de junio (propuesta de fechas en Review y señal "Season start"). Confirmadas, ya en el CRM: Basilar, Coala, Him Dub, Insomnia, Marés Vivas, Neopop, NOS Alive, NOS Primavera Sound, Paredes de Coura, Web Summit. Siguen con la edición 2026 en la portada: Out.Fest, Iminente, MIL, Óbidos, Sintra. FMM Sines y ZNA bloquean lectores automáticos (marcado en `paginas_vigiladas`, sin reintentar).
+
+### Corregido
+- `leer-pagina.ts` fallaba con enlaces dentro de un SVG (Lisb-On).
+
 ## 2026-12-28 (vigilancia con navegador)
 
 ### Cambiado
