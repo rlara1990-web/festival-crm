@@ -47,6 +47,7 @@ Idiomas:
 
 ### Mensaje base para los correos
 Correo de acercamiento: presentarnos, explicar el concepto y la comida, que entregamos un buen producto, que no hacemos esperar a los clientes (quieren aprovechar el tiempo viendo a sus artistas) sin descuidar el servicio, y la sostenibilidad (envases biodegradables, cubiertos de madera, ingredientes locales cuando es posible). Incluir web, Instagram y teléfono de contacto (ver "Datos de Moche Verde para los correos").
+Estilo (29/12/2026, decisión de Rodrigo tras ver un ejemplo para Lisb-On): primer correo corto (50–80 palabras) que empieza por algo real del festival citado de su web, una prueba concreta (dónde estuvimos) y una sola pregunta; los demás puntos van en los recontactos, cada uno con algo nuevo (menú o dossier, sostenibilidad, y una salida amable). Datos de contacto en la firma. Detalle en `docs/revision-outlook.md` ("Estilo de los correos"), tomado de la skill cold-email de marketingskills.
 
 ## Pipeline (estados de cada edición)
 ```

@@ -1,5 +1,10 @@
 # Registro de cambios
 
+## 2026-12-29 (estilo de los correos)
+
+### Cambiado
+- Borradores de correo (`docs/revision-outlook.md`, "Estilo de los correos", y CLAUDE.md): primer correo de 50–80 palabras que empieza por algo real del festival citado de su web, una prueba concreta y una sola pregunta; los puntos del mensaje base se reparten entre el primer correo y los dos recontactos, cada uno con algo nuevo. Basado en la skill cold-email de marketingskills (MIT), adaptada a festivales; ejemplo aprobado por Rodrigo para Lisb-On. El mensaje base de `ajustes` no cambia.
+
 ## 2026-12-29 (opiniones de asistentes en Reddit)
 
 ### Cambiado
