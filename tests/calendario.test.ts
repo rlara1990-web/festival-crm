@@ -19,36 +19,24 @@ describe('clasificar', () => {
 
 describe('fechasDe', () => {
   it('fecha exacta, y sin fin usa la duración', () => {
-    expect(fechasDe(fechas('a', '2027-07-18', '2027-07-25'))).toEqual({ inicio: '2027-07-18', fin: '2027-07-25', estimada: false });
+    expect(fechasDe(fechas('a', '2027-07-18', '2027-07-25'))).toEqual({ inicio: '2027-07-18', fin: '2027-07-25' });
     expect(fechasDe(ed('a', { fecha_inicio: '2027-07-30', duracion_dias: 4 }))!.fin).toBe('2027-08-02');
   });
-  it('estima con la edición anterior en el mismo día de la semana', () => {
-    expect(fechasDe(ed('a', { fechas_texto: 'TBC (2026: 03/07–05/07)' }), fechas('a', '2026-07-03', '2026-07-05', { anio: 2026 })))
-      .toEqual({ inicio: '2027-07-02', fin: '2027-07-04', estimada: true });
-  });
-  it('un rango de 2027 en el texto gana a la edición anterior', () => {
-    const previa = fechas('a', '2026-06-21', '2026-07-08', { anio: 2026 });
-    expect(fechasDe(ed('a', { fechas_texto: '28 Jun – 7 Jul 2027 (to confirm)' }), previa)).toEqual({ inicio: '2027-06-28', fin: '2027-07-07', estimada: true });
-    expect(fechasDe(ed('a', { fechas_texto: '21–24 May 2027 (to confirm)' }))).toMatchObject({ inicio: '2027-05-21', fin: '2027-05-24' });
-  });
-  it('lee los días de 2026 del texto si no hay edición anterior', () => {
-    expect(fechasDe(ed('a', { fechas_texto: 'Early September 2027 (to confirm; 2026: 3–5 Sep)' }))).toEqual({ inicio: '2027-09-02', fin: '2027-09-04', estimada: true });
-  });
-  it('sin días concretos no inventa nada', () => {
-    expect(fechasDe(ed('a', { fechas_texto: 'July 2027 (concert nights; Jack Johnson on 15 July)' }))).toBeNull();
-    expect(fechasDe(ed('a'))).toBeNull();
+  it('sin fecha exacta no estima, aunque el texto dé un rango', () => {
+    expect(fechasDe(ed('a', { fechas_texto: '21–24 May 2027 (to confirm)' }))).toBeNull();
+    expect(fechasDe(ed('a', { fechas_texto: 'TBC (2026: 03/07–05/07)' }))).toBeNull();
   });
 });
 
 describe('agenda', () => {
-  it('separa los que no tienen día y quita los que no tienen edición, rechazados o fuera de alcance', () => {
+  it('separa los que no tienen fecha confirmada (aunque haya edición anterior) y quita los que no tienen edición, rechazados o fuera de alcance', () => {
     const r = agenda([fe('a'), fe('b'), fe('c'), fe('d'), fe('e'), fe('g')], [
-      fechas('a', '2027-07-01', '2027-07-03'), ed('b', { fechas_texto: 'Sundays from May to September' }),
+      fechas('a', '2027-07-01', '2027-07-03'), ed('b', { fechas_texto: 'TBC' }), fechas('b', '2026-07-01', '2026-07-03', { anio: 2026 }),
       ed('c', { fechas_texto: 'No edition in 2027 (biennial)' }), fechas('d', '2027-07-01', '2027-07-03', { estado: 'rechazado' }),
-      ed('e', { fechas_texto: 'dates may move' }),
+      ed('e'),
     ], 2027);
     expect(r.eventos.map((x) => x.f.id)).toEqual(['a']);
-    expect(r.sinFecha.map((x) => [x.f.id, x.mes])).toEqual([['b', 5], ['e', null]]);
+    expect(r.sinFecha.map((x) => x.f.id)).toEqual(['b', 'e']);
     expect(agenda([fe('a', { fuera_de_alcance: true })], [fechas('a', '2027-07-01', '2027-07-03')], 2027).eventos).toHaveLength(0);
   });
 });

@@ -26,9 +26,8 @@ const choqueTexto = (c: Choque) => `${c.con.f.nombre} (${rangoTexto(c)}, ${plura
 
 function detalle(ev: Evento, choques: Choque[]): string {
   return [
-    `${ev.f.nombre} · ${rangoTexto(ev)}${ev.estimada ? ' (estimated)' : ''}`,
+    `${ev.f.nombre} · ${rangoTexto(ev)}`,
     [ev.f.ciudad, label(ESTADOS, ev.e.estado), ev.e.puntuacion != null && `score ${Math.round(ev.e.puntuacion)}`].filter(Boolean).join(' · '),
-    ev.estimada && ev.e.fechas_texto,
     choques.length > 0 && `Overlaps with ${choques.map(choqueTexto).join(', ')}`,
   ].filter(Boolean).join('\n');
 }
@@ -65,7 +64,6 @@ export function Calendario({ api }: { api: Api }) {
   if (error) return <p className="error">{error}</p>;
   if (!v || !datos || anio == null) return <p className="tenue">Loading calendar…</p>;
   const anios = [...new Set(datos.eds.map((e) => e.anio))].sort();
-  const sinMes = v.sinFecha.filter((x) => x.mes == null || !v.meses.includes(x.mes));
 
   return (
     <section className="calendario">
@@ -73,7 +71,6 @@ export function Calendario({ api }: { api: Api }) {
         <h1>Calendar <span className="tenue">· season {anio}</span></h1>
         <div className="cal-leyenda">
           {(Object.keys(CLASES) as Clase[]).filter((c) => c !== 'otro' || filtros.otros).map((c) => <span key={c} className={`cal-barra cal-${c}`}>{CLASES[c]}</span>)}
-          <span className="cal-barra cal-otro cal-estimada">Estimated dates</span>
         </div>
       </div>
       <div className={`filtros plegable sin-busqueda${verFiltros ? ' abiertos' : ''}`}>
@@ -94,21 +91,20 @@ export function Calendario({ api }: { api: Api }) {
           <ul>{v.pares.map((c) => (
             <li key={`${c.ev.f.id}${c.con.f.id}`}>
               <a href={`#/festival/${c.ev.f.id}`}>{c.ev.f.nombre}</a> and <a href={`#/festival/${c.con.f.id}`}>{c.con.f.nombre}</a>: {rangoTexto(c)}, {plural(c.dias, 'day')}
-              {(c.ev.estimada || c.con.estimada) && <span className="tenue"> (estimated dates)</span>}
             </li>
           ))}</ul>
         </div>
       )}
       <div className="cal-meses">
-        {v.meses.map((m) => <Mes key={m} anio={anio} mes={m} eventos={v.vistos} todos={v.eventos} choques={v.choques} sinFecha={v.sinFecha.filter((x) => x.mes === m)} />)}
+        {v.meses.map((m) => <Mes key={m} anio={anio} mes={m} eventos={v.vistos} todos={v.eventos} choques={v.choques} />)}
       </div>
-      {sinMes.length > 0 && <SinDia titulo="No date yet" lista={sinMes} />}
+      {v.sinFecha.length > 0 && <SinConfirmar lista={v.sinFecha} />}
     </section>
   );
 }
 
-function Mes({ anio, mes, eventos, todos, choques, sinFecha }: {
-  anio: number; mes: number; eventos: Evento[]; todos: Evento[]; choques: Map<string, Choque[]>; sinFecha: SinFecha[];
+function Mes({ anio, mes, eventos, todos, choques }: {
+  anio: number; mes: number; eventos: Evento[]; todos: Evento[]; choques: Map<string, Choque[]>;
 }) {
   const r = resumenMes(anio, mes, todos);
   const semanas = semanasMes(anio, mes, eventos);
@@ -131,7 +127,7 @@ function Mes({ anio, mes, eventos, todos, choques, sinFecha }: {
             ))}
             {s.segmentos.map(({ ev, desde, hasta, carril, viene, sigue }) => (
               <a key={ev.f.id} href={`#/festival/${ev.f.id}`} title={detalle(ev, choques.get(ev.f.id) ?? [])}
-                className={`cal-barra cal-${ev.clase}${ev.estimada ? ' cal-estimada' : ''}${viene ? ' viene' : ''}${sigue ? ' sigue' : ''}`}
+                className={`cal-barra cal-${ev.clase}${viene ? ' viene' : ''}${sigue ? ' sigue' : ''}`}
                 style={{ gridColumn: `${desde + 1} / ${hasta + 2}`, gridRow: carril + 2 }}>
                 {(choques.get(ev.f.id)?.length ?? 0) > 0 && '⚠ '}{nombre(ev)}
               </a>
@@ -144,24 +140,23 @@ function Mes({ anio, mes, eventos, todos, choques, sinFecha }: {
           const c = choques.get(ev.f.id) ?? [];
           return (
             <li key={ev.f.id}>
-              <a href={`#/festival/${ev.f.id}`} className={`cal-barra cal-${ev.clase}${ev.estimada ? ' cal-estimada' : ''}`}>{nombre(ev)}</a>
-              <span className="tenue">{rangoTexto(ev)}{ev.estimada && ' (estimated)'}</span>
+              <a href={`#/festival/${ev.f.id}`} className={`cal-barra cal-${ev.clase}`}>{nombre(ev)}</a>
+              <span className="tenue">{rangoTexto(ev)}</span>
               {c.length > 0 && <span className="cal-aviso">⚠ {c.map(choqueTexto).join(', ')}</span>}
             </li>
           );
         })}
         {delMes.length === 0 && <li className="tenue">Nothing on the agenda</li>}
       </ul>
-      {sinFecha.length > 0 && <SinDia titulo="Exact days unknown" lista={sinFecha} />}
     </section>
   );
 }
 
-function SinDia({ titulo, lista }: { titulo: string; lista: SinFecha[] }) {
+function SinConfirmar({ lista }: { lista: SinFecha[] }) {
   return (
     <div className="cal-sin-dia">
-      <span className="tenue">{titulo}:</span>
-      {lista.map((x) => <a key={x.f.id} href={`#/festival/${x.f.id}`} className={`cal-barra cal-${x.clase} cal-estimada`} title={x.e.fechas_texto ?? 'Dates unknown'}>{nombre(x)}</a>)}
+      <span className="tenue">No confirmed dates yet:</span>
+      {lista.map((x) => <a key={x.f.id} href={`#/festival/${x.f.id}`} className={`cal-barra cal-${x.clase}`}>{nombre(x)}</a>)}
     </div>
   );
 }
@@ -174,14 +169,14 @@ export function AvisoChoques({ api, festivales, edicion }: { api: Api; festivale
     api.ediciones().then((eds) => {
       const { eventos } = agenda(festivales, eds, edicion.anio);
       const ev = eventos.find((x) => x.f.id === edicion.festival_id);
-      if (vigente) setChoques(ev ? choquesDe(ev, eventos).map((c) => ({ ...c, con: { ...c.con, estimada: c.con.estimada || ev.estimada } })) : []);
+      if (vigente) setChoques(ev ? choquesDe(ev, eventos) : []);
     }).catch(() => { /* el aviso es secundario: la ficha sigue funcionando */ });
     return () => { vigente = false; };
   }, [api, festivales, edicion]);
   if (choques.length === 0) return null;
   return (
     <p className="cal-choques">⚠ Overlaps with {choques.map((c, i) => (
-      <span key={c.con.f.id}>{i > 0 && ' · '}<a href={`#/festival/${c.con.f.id}`}>{c.con.f.nombre}</a> ({CLASES[c.con.clase].split(',')[0]!.toLowerCase()}): {rangoTexto(c)}, {plural(c.dias, 'day')}{c.con.estimada && ', estimated dates'}</span>
+      <span key={c.con.f.id}>{i > 0 && ' · '}<a href={`#/festival/${c.con.f.id}`}>{c.con.f.nombre}</a> ({CLASES[c.con.clase].split(',')[0]!.toLowerCase()}): {rangoTexto(c)}, {plural(c.dias, 'day')}</span>
     ))}. <a href="#/calendario">Calendar</a></p>
   );
 }
