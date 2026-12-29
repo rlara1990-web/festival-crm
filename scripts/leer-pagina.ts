@@ -79,8 +79,13 @@ try {
       await pagina.screenshot({ path: captura });
     }
     // Enlaces de la misma web; si hay pocos, probar a abrir el menú (botones de la cabecera)
+    // getAttribute + URL: en los enlaces dentro de un SVG, .href no es texto (Lisb-On, 29/12/2026)
     const enlacesDe = () => pagina.evaluate(() => [...document.querySelectorAll('a[href]')]
-      .map((a) => ({ texto: ((a as HTMLElement).innerText || a.getAttribute('aria-label') || '').trim().replace(/\s+/g, ' ').slice(0, 60), href: (a as HTMLAnchorElement).href }))
+      .map((a) => {
+        let href = '';
+        try { href = new URL(a.getAttribute('href') ?? '', location.href).href; } catch { /* enlace roto */ }
+        return { texto: ((a as HTMLElement).innerText || a.getAttribute('aria-label') || '').trim().replace(/\s+/g, ' ').slice(0, 60), href };
+      })
       .filter((x) => x.href.startsWith(location.origin) && !x.href.includes('#')));
     let enlaces = await enlacesDe();
     if (enlaces.length < 3) {
