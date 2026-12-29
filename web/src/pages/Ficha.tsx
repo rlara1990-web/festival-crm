@@ -17,6 +17,7 @@ import { ComentariosCtx, Nota, type CtxComentarios } from '../components/Notas.t
 import { SeccionPedirClaude } from '../components/PedirClaude.tsx';
 import { SeccionDocumentos } from '../components/Documentos.tsx';
 import { SeccionPostulacion } from '../components/Postulacion.tsx';
+import { AvisoChoques } from './Calendario.tsx';
 import { SeccionSenales } from '../components/Senales.tsx';
 
 interface Datos {
@@ -102,6 +103,7 @@ export function Ficha({ api, id }: { api: Api; id: string }) {
       {d.f.campos_pendientes.length > 0 && (
         <p className="pendientes">Missing: {d.f.campos_pendientes.map((p) => label(PENDIENTES, p)).join(' · ')}</p>
       )}
+      {objetivo && <AvisoChoques api={api} festivales={d.todos} edicion={objetivo} />}
       {d.propuestas > 0 && <p className="aviso-prop">Claude found {d.propuestas} new data point{d.propuestas > 1 ? 's' : ''} for this festival. <a href="#/propuestas">Review</a></p>}
       {aviso && <p className="ok">{aviso}</p>}
       {error && <p className="error">{error}</p>}

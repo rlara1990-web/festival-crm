@@ -308,6 +308,38 @@ a.cifra:hover { text-decoration: none; border-color: var(--verde); }
 @media (hover: hover) { .tarjeta-kb-mover { display: none; } .tarjeta-kb:hover .tarjeta-kb-mover { display: block; } }
 
 
+/* Calendario */
+.cal-leyenda { display: flex; gap: 6px; flex-wrap: wrap; }
+.cal-meses { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); gap: 14px; }
+.cal-mes { min-width: 0; padding: 12px; }
+.cal-mes h2 { margin: 0; }
+.cal-resumen { margin: 2px 0 8px; font-size: 12px; }
+.cal-semana { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); row-gap: 2px; border-top: 1px solid var(--borde); padding-bottom: 3px; }
+.cal-cab { border-top: 0; font-size: 11px; color: var(--tenue); text-align: center; }
+.cal-dia { font-size: 11px; color: var(--tenue); padding: 2px 4px; margin-bottom: -3px; border-left: 1px solid var(--gris-claro); }
+.cal-dia.finde { background: #f6f8f6; }
+.cal-dia.fuera { background: repeating-linear-gradient(135deg, #fafbfa 0 4px, #f3f5f3 4px 8px); }
+.cal-dia.hoy { color: var(--verde); font-weight: 700; box-shadow: inset 0 2px 0 var(--verde); }
+.cal-barra { display: block; min-width: 0; margin: 0 2px; padding: 1px 6px; border: 1px solid transparent; border-radius: 5px; font-size: 12px; line-height: 18px;
+  font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; z-index: 1; }
+a.cal-barra:hover { filter: brightness(0.95); }
+.cal-barra.viene { border-top-left-radius: 0; border-bottom-left-radius: 0; margin-left: 0; }
+.cal-barra.sigue { border-top-right-radius: 0; border-bottom-right-radius: 0; margin-right: 0; }
+.cal-aceptado { background-color: var(--verde); color: #fff; }
+.cal-en_curso { background-color: #bcd8f3; color: #123f68; }
+.cal-favorito { background-color: #ffdf5e; color: #4d3a00; }
+.cal-otro { background-color: var(--gris-claro); color: var(--texto); }
+.cal-estimada { border: 1px dashed currentColor; background-image: repeating-linear-gradient(135deg, transparent 0 5px, rgb(255 255 255 / 0.4) 5px 10px); }
+.cal-choques { color: var(--ambar); background: var(--ambar-claro); padding: 8px 12px; border-radius: 6px; margin: 0 0 12px; }
+.cal-choques ul { margin: 4px 0 0; padding-left: 20px; }
+.cal-choques a { color: inherit; text-decoration: underline; }
+.cal-aviso { color: var(--ambar); font-size: 12px; }
+.cal-sin-dia { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; margin-top: 10px; font-size: 12px; }
+.cal-lista { display: none; }
+
+/* Con siete pestañas la barra no cabe en una línea en portátiles: se oculta el email (usuario único) */
+@media (max-width: 1500px) { .barra-der .usuario { display: none; } }
+
 /* Accesibilidad: foco visible con teclado y menos movimiento si el sistema lo pide */
 a:focus-visible, button:focus-visible, [tabindex]:focus-visible, summary:focus-visible, input[type=checkbox]:focus-visible {
   outline: 2px solid var(--verde); outline-offset: 2px; border-radius: 4px;
@@ -340,6 +372,10 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible, summary:focus-v
 
   /* Lista: solo las columnas principales */
   .tabla .col-sec { display: none; }
+
+  /* Calendario: lista por mes en lugar de la rejilla */
+  .cal-rejilla { display: none; }
+  .cal-lista { display: block; }
 }
 /* Enlaces y textos largos (URLs) no deben ensanchar la página */
 main a, main p, main dd { overflow-wrap: break-word; }

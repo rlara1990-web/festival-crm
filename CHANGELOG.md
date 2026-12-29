@@ -1,5 +1,16 @@
 # Registro de cambios
 
+## 2026-12-29 (calendario)
+
+### Añadido
+- Pestaña "Calendar": un mes por tarjeta (mayo a octubre, o el año completo) con una barra por festival. Verde = aceptado, azul = en curso (contactado, en conversación o postulado), amarillo = favorito sin contactar; los demás con puntuación de 55 o más, en gris y solo al marcar "Show other festivals". Rechazados, descartados y fuera de alcance no aparecen. En el móvil, lista por mes.
+- Aviso cuando dos festivales aceptados, en curso o favoritos coinciden al menos un día, en el calendario y en la ficha. Solo solapamientos (decisión de Rodrigo): los pocos días entre dos festivales los valoran Rodrigo y Zac según las distancias.
+- Fechas estimadas con borde discontinuo cuando no hay fecha exacta: el rango escrito en el texto o los días del año anterior movidos 52 semanas (mismo día de la semana). No se guardan en la base. Si no se conocen los días, el festival va en una lista al pie del mes.
+- Resumen por mes: días comprometidos, días posibles y fines de semana libres. Lógica en `src/shared/calendario.ts`, con pruebas. Sin cambios en la base.
+
+### Cambiado
+- El email del usuario se oculta en la barra superior por debajo de 1500 px, para que quepa en una línea con la pestaña nueva.
+
 ## 2026-12-28 (vigilancia con navegador)
 
 ### Cambiado
