@@ -5,7 +5,8 @@
 ### Cambiado
 - La vigilancia de los lunes abre las páginas con el navegador sin pantalla (`scripts/leer-pagina.ts`, Chromium de Playwright) en lugar de `curl`, para leer las webs que pintan el texto con JavaScript. Sin Firecrawl (decisión de Rodrigo): sin cuenta ni coste. El texto y su huella ya se guardaban en `paginas_vigiladas`; no hay cambios en la base.
 - Antes de abrir cada página se comprueba su `robots.txt` para nuestro lector y para Claude-User (`src/shared/robots.ts`, con pruebas). Las webs que bloquean lectores automáticos (403) se respetan: no se insiste.
-- Prueba con las 9 páginas que fallaban: Marés Vivas pasa de vacía a 4.500 caracteres y Sónar Lisboa de 300 a 560; Basilar, Vinculum, DHB y Sonic Blast casi igual (portadas con poco texto); Afronation y Suncébeat siguen bloqueando (403). Waking Life tiene portada de solo imagen y un subdominio por año: se vigila `2027.wakinglife.pt`, que aún no existe.
+- `leer-pagina.ts` también lista los enlaces de la web (abre los menús escondidos tras un icono) y, si la página casi no tiene texto, guarda una captura con imágenes para mirarla. Motivo (Rodrigo, 28/12/2026): Waking Life tenía las fechas 2027 en la portada y no se veían, porque estaban dibujadas en la imagen. Con la captura se leyeron también las de Vinculum (16–18 julio 2027, propuesta pendiente en Review y señal "Season start"). Páginas vigiladas corregidas: Waking Life (entradas en lugar de la portada), Vinculum (`/festival/`) y DHB (`/events`).
+- Prueba con las 9 páginas que fallaban: Marés Vivas pasa de vacía a 4.500 caracteres y Sónar Lisboa de 300 a 560; Basilar, Vinculum, DHB y Sonic Blast casi igual (portadas con poco texto); Afronation y Suncébeat siguen bloqueando (403). Waking Life tiene portada de solo imagen (corregido el mismo día, ver arriba).
 
 ## 2026-12-28 (móvil y accesibilidad)
 
