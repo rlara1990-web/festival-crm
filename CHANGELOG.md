@@ -1,5 +1,10 @@
 # Registro de cambios
 
+## 2026-12-29 (opiniones de asistentes en Reddit)
+
+### Cambiado
+- Recopilación de los jueves (`docs/recopilacion-datos.md`): en el paso del público, una búsqueda web por festival para encontrar opiniones de asistentes en Reddit (si el público es local o extranjero, si valora la comida, si es más fiesta que festival). Reddit prohíbe el acceso automático en su `robots.txt`, así que solo se usa lo que devuelve el buscador, nunca se abren sus páginas; es fuente secundaria de opinión, citada en el motivo, y no sirve para fechas ni contactos.
+
 ## 2026-12-29 (calendario)
 
 ### Añadido
