@@ -1,5 +1,10 @@
 # Registro de cambios
 
+## 2026-12-31 (sin Reddit en las tareas automáticas)
+
+### Cambiado
+- Quitado de la recopilación de los jueves el paso de opiniones en Reddit (añadido el 29/12/2026). Prueba del 31/12 con Boom, Paredes de Coura, Sumol y Waking Life: Reddit bloquea al rastreador de Anthropic, así que el buscador de Claude no devuelve sus hilos, y entrar a Google o Reddit con un navegador automático sería saltarse esos bloqueos. Reddit se consulta solo en sesiones con Rodrigo usando su propio Chrome, o cuando él pasa el enlace. El resto del paso del público a partir del cartel no cambia.
+
 ## 2026-12-29 (estilo de los correos)
 
 ### Cambiado

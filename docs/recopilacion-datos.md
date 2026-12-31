@@ -66,11 +66,6 @@ Cuando falte `perfil_publico` o `notas_publico`, y siempre al proponer un festiv
 
 Proponer `perfil_publico` y una nota en `notas_publico` (inglés, dos o tres frases). El motivo nombra los artistas que lo justifican, dice que es deducido del cartel y si se parece a Somnii o Vilar; la fuente es la URL del cartel. El cartel dice qué música escucha el público, no si le interesa la comida (Paredes de Coura es joven y local y fue de los mejores): es una señal, no un dato cerrado.
 
-**Opiniones de asistentes (Reddit, desde el 29/12/2026, petición de Rodrigo).** Para completar lo que no dice el cartel (si el público es local o extranjero, si valora la comida, si es más fiesta que festival), una búsqueda web por festival del tipo `"<festival>" reddit food crowd` (o en portugués: `comida público`). Reglas:
-- Reddit prohíbe todo acceso automático en su `robots.txt` (`Disallow: /`): **no abrir nunca páginas de reddit.com** (ni con `curl`, ni con el navegador, ni con `leer-pagina.ts`). Solo se usa lo que devuelve el buscador (título y resumen del resultado).
-- Es fuente secundaria y de opinión: decirlo en el motivo ("attendees on Reddit say…", con la URL del hilo como `fuente_url`), no usarla para fechas, aforo ni datos de contacto, y no proponer nada que solo diga un comentario aislado. Si contradice al cartel o a la web oficial, contarlo en la nota sin elegir.
-- Las quejas o elogios sobre la comida y las señales de fiesta tipo Somnii (playa, público muy joven local, poco interés en comer) van en `notas_publico` y se mencionan en el informe. Primer caso: O Sol da Caparica (17/12/2026).
-
 ## Cómo buscar
 1. Web oficial primero: `curl -sL --compressed` con una identificación genérica y `python3 -I scripts/frases_web.py pagina.html 'patrón'` (muchas webs guardan el texto en scripts). Si carga con JavaScript, Playwright.
 2. Si no basta, como mucho dos búsquedas web por festival. Las fuentes secundarias se aceptan diciéndolo en el motivo.
