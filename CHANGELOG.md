@@ -3,7 +3,7 @@
 ## 2026-12-31 (sin Reddit en las tareas automáticas)
 
 ### Cambiado
-- Quitado de la recopilación de los jueves el paso de opiniones en Reddit (añadido el 29/12/2026). Prueba del 31/12 con Boom, Paredes de Coura, Sumol y Waking Life: Reddit bloquea al rastreador de Anthropic, así que el buscador de Claude no devuelve sus hilos, y entrar a Google o Reddit con un navegador automático sería saltarse esos bloqueos. Comprobado el mismo día en una sesión local con Claude en Chrome: la extensión también tiene Reddit bloqueado (solo se ven los fragmentos de Google). Reddit solo entra cuando Rodrigo pega el texto de los hilos. El resto del paso del público a partir del cartel no cambia.
+- Quitado de la recopilación de los jueves el paso de opiniones en Reddit (añadido el 29/12/2026). Prueba del 31/12 con Boom, Paredes de Coura, Sumol y Waking Life: Reddit bloquea al rastreador de Anthropic, así que el buscador de Claude no devuelve sus hilos, y entrar a Google o Reddit con un navegador automático sería saltarse esos bloqueos. Comprobado el mismo día en una sesión local con Claude en Chrome: la extensión también tiene Reddit bloqueado (solo se ven los fragmentos de Google). Reddit solo entra como matiz sobre los asistentes: texto que pegue Rodrigo o, en sesiones locales con su Chrome, el resumen de IA de Google (decisión de Rodrigo, 31/12/2026); nunca desde tareas automáticas ni como dato duro. El resto del paso del público a partir del cartel no cambia.
 
 ## 2026-12-29 (estilo de los correos)
 
